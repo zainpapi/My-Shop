@@ -27,7 +27,7 @@
           "settings": {
             "category": "orders",
             "question": "What shipping options are available?",
-            "answer": "<p>Available shipping methods and costs are shown at checkout. Check your cart and checkout page for the options for your address.</p>"
+            "answer": "<p>Available shipping methods and costs are shown at checkout. Shipping times vary by product, supplier and destination. See the shipping times section below for details.</p>"
           }
         },
         "returns_start": {
@@ -120,13 +120,43 @@
         "color_scheme": "scheme-1",
         "open_first": true,
         "eyebrow": "Questions, answered",
-        "heading": "Find a quick answer.",
+        "heading": "Find the answer you need.",
         "aside_heading": "Browse by topic",
         "aside_text": "<p>Short answers about orders, fit, skincare and care. If your question is not here, send us a message.</p>",
         "aside_link_label": "Contact us",
         "aside_link": "shopify://pages/contact"
       }
+    },
+    "shipping_returns": {
+      "type": "atelier-shipping-returns",
+      "settings": {
+        "color_scheme": "scheme-5"
+      },
+      "blocks": {
+        "processing": {
+          "type": "timing",
+          "settings": {
+            "label": "Processing time",
+            "value": "Usually 1–5 business days before dispatch. Processing can take longer at busy times."
+          }
+        },
+        "delivery": {
+          "type": "timing",
+          "settings": {
+            "label": "Estimated delivery",
+            "value": "Usually 7–20 business days after dispatch. This is an estimate, not a guarantee."
+          }
+        },
+        "tracking": {
+          "type": "timing",
+          "settings": {
+            "label": "Tracking",
+            "value": "When a tracking number is available, we send it by email with your shipping confirmation."
+          }
+        }
+      },
+      "block_order": ["processing", "delivery", "tracking"]
     }
   },
-  "order": ["page_hero", "faq"]
+  "order": ["page_hero", "faq", "shipping_returns"]
 }

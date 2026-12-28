@@ -1,0 +1,205 @@
+<section class="atelier-shipping color-{{ section.settings.color_scheme }} gradient">
+  <div class="atelier-shipping__inner page-width">
+    <div class="atelier-shipping__grid">
+      <article
+        class="atelier-shipping__card atelier-shipping__card--shipping"
+        aria-labelledby="ShippingTimesTitle-{{ section.id }}"
+        data-reveal
+      >
+        <header class="atelier-shipping__card-head">
+          <p class="atelier-shipping__tag">{{ section.settings.shipping_tag | escape }}</p>
+          <h2 id="ShippingTimesTitle-{{ section.id }}" class="atelier-shipping__card-title">
+            {{ section.settings.shipping_heading }}
+          </h2>
+        </header>
+
+        {%- if section.settings.shipping_text != blank -%}
+          <div class="atelier-shipping__text rte">{{ section.settings.shipping_text }}</div>
+        {%- endif -%}
+
+        {%- if section.blocks.size > 0 -%}
+          <dl class="atelier-shipping__times">
+            {%- for block in section.blocks -%}
+              {%- if block.type == 'timing' -%}
+                <div class="atelier-shipping__time" {{ block.shopify_attributes }}>
+                  {%- if block.settings.label != blank -%}
+                    <dt>{{ block.settings.label }}</dt>
+                  {%- endif -%}
+                  {%- if block.settings.value != blank -%}
+                    <dd>{{ block.settings.value }}</dd>
+                  {%- endif -%}
+                </div>
+              {%- endif -%}
+            {%- endfor -%}
+          </dl>
+        {%- endif -%}
+
+        {%- if section.settings.shipping_note != blank -%}
+          <p class="atelier-shipping__note">{{ section.settings.shipping_note }}</p>
+        {%- endif -%}
+      </article>
+
+      <article
+        class="atelier-shipping__card atelier-shipping__card--returns"
+        aria-labelledby="ReturnsPolicyTitle-{{ section.id }}"
+        data-reveal
+        style="--reveal-delay: 90ms;"
+      >
+        <header class="atelier-shipping__card-head">
+          <p class="atelier-shipping__tag atelier-shipping__tag--returns">
+            {{ section.settings.returns_tag | escape }}
+          </p>
+          <h2 id="ReturnsPolicyTitle-{{ section.id }}" class="atelier-shipping__card-title">
+            {{ section.settings.returns_heading }}
+          </h2>
+        </header>
+
+        {%- if section.settings.returns_text != blank -%}
+          <div class="atelier-shipping__text rte">{{ section.settings.returns_text }}</div>
+        {%- endif -%}
+
+        {%- if section.settings.returns_button_label != blank -%}
+          {%- liquid
+            assign returns_url = section.settings.returns_button_link
+            if returns_url == blank
+              assign returns_url = routes.root_url | append: 'pages/contact'
+            endif
+          -%}
+          <a href="{{ returns_url }}" class="button button--secondary atelier-button atelier-shipping__button">
+            {{ section.settings.returns_button_label }}
+          </a>
+        {%- endif -%}
+      </article>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Shipping and returns",
+  "class": "section-atelier-shipping",
+  "max_blocks": 5,
+  "disabled_on": {
+    "groups": ["header", "footer"]
+  },
+  "settings": [
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Colour",
+      "default": "scheme-5"
+    },
+    {
+      "type": "header",
+      "content": "Shipping times"
+    },
+    {
+      "type": "text",
+      "id": "shipping_tag",
+      "label": "Small label",
+      "default": "Shipping"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "shipping_heading",
+      "label": "Heading",
+      "default": "Shipping times"
+    },
+    {
+      "type": "richtext",
+      "id": "shipping_text",
+      "label": "Text",
+      "default": "<p>Items can be sent from different supplier warehouses. Shipping times depend on the item, the supplier and your address.</p>"
+    },
+    {
+      "type": "textarea",
+      "id": "shipping_note",
+      "label": "Note under the times",
+      "default": "The times above are estimates, not guarantees. Orders can take longer during busy periods, public holidays or customs checks. Check your shipping confirmation email for tracking and updates."
+    },
+    {
+      "type": "header",
+      "content": "Returns policy"
+    },
+    {
+      "type": "text",
+      "id": "returns_tag",
+      "label": "Small label",
+      "default": "Returns policy placeholder",
+      "info": "Change this label and the text below when the final returns policy is ready."
+    },
+    {
+      "type": "inline_richtext",
+      "id": "returns_heading",
+      "label": "Heading",
+      "default": "Returns policy"
+    },
+    {
+      "type": "richtext",
+      "id": "returns_text",
+      "label": "Text",
+      "default": "<p><strong>Returns policy placeholder.</strong> Replace this text with your final returns policy before you publish the store.</p><p>Until then, contact us before sending anything back so we can explain the options for your order.</p>"
+    },
+    {
+      "type": "text",
+      "id": "returns_button_label",
+      "label": "Button label",
+      "default": "Contact us"
+    },
+    {
+      "type": "url",
+      "id": "returns_button_link",
+      "label": "Button link",
+      "default": "shopify://pages/contact"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "timing",
+      "name": "Shipping time row",
+      "settings": [
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Label",
+          "default": "Processing time"
+        },
+        {
+          "type": "textarea",
+          "id": "value",
+          "label": "Time or details",
+          "default": "Add your supplier's processing or delivery time."
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Shipping and returns",
+      "blocks": [
+        {
+          "type": "timing",
+          "settings": {
+            "label": "Processing time",
+            "value": "Usually 1–5 business days before dispatch. Processing can take longer at busy times."
+          }
+        },
+        {
+          "type": "timing",
+          "settings": {
+            "label": "Estimated delivery",
+            "value": "Usually 7–20 business days after dispatch. This is an estimate, not a guarantee."
+          }
+        },
+        {
+          "type": "timing",
+          "settings": {
+            "label": "Tracking",
+            "value": "When a tracking number is available, we send it by email with your shipping confirmation."
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

@@ -94,19 +94,23 @@ Behaviour:
 
 Avoid medical or outcome claims in ingredient and usage text. Describe what a product is and how to use it.
 
-## 6. Review the size and fit guide
+## 6. Edit the size tables and review the fit guide
 
 The fit guide appears on the Size & fit guide page and in the drawer on bra and panty product templates.
 
 The bra calculator uses inches or centimetres. It rounds the underbust to the nearest even band and estimates a starting cup size from the difference between the bust and band. It also shows sister sizes. It is a starting point, not a guarantee of fit.
 
-The bra cup chart, sister-size examples and panty size table are starter defaults. Edit them in:
+The bra cup table, sister-size table and panty size table are editable in the theme editor. Go to **Online Store → Themes → Customise → Theme settings → Size guide tables**.
 
-```
-snippets/atelier-size-guide-content.liquid
-```
+How to edit a table:
 
-The drawer uses the same snippet with `id_prefix: 'drawer'`. Edit the snippet once to update both places. Have the tables checked against your actual garments before launch.
+- Write one row on each line.
+- Separate columns with a vertical bar (`|`).
+- The first line is the header row.
+- Leave a table empty to hide it.
+- Change the captions and the note under the tables as needed.
+
+The same tables appear on the size guide page and in the size guide drawer. Update them when your supplier or size chart changes. Sizes can differ between suppliers, styles and cuts. Keep the note under the tables clear so customers know the table is a starting point.
 
 The calculator logic is in `assets/fit-calculator.js`. Run its tests from the repository root:
 
@@ -146,12 +150,35 @@ The header is the Dawn header with its main menu left empty. The separate **Cate
 
 The footer is the custom **Atelier footer** section. Its Shop column shows the default category links unless you choose a menu. Its Help column shows the page links from the section settings.
 
-## 9. Launch checks
+## 9. Set shipping times and the returns policy
+
+This is a dropshipping store that uses DSers. Do not promise fast delivery or easy returns in your store text.
+
+The **Shipping and returns** section is included on all product templates and on the FAQ page. It has two clearly marked panels:
+
+- **Shipping times** shows editable time rows and a note that the times are estimates, not guarantees.
+- **Returns policy** is a clearly marked placeholder. Replace it before you publish the store.
+
+The default shipping times are cautious examples. They are not promises. Change the rows to match the suppliers and warehouses you use. Tell customers that times can change by product, supplier, destination, public holidays and customs checks.
+
+To finish the returns policy:
+
+1. Write your final returns policy in Shopify admin under **Settings → Policies → Return and refund policy**.
+2. In the theme editor, open the **Shipping and returns** section.
+3. Change the small label from **Returns policy placeholder** to **Returns**.
+4. Replace the placeholder text with a short summary of your real policy and link to the full policy if needed.
+
+The footer shows store policies when they exist. Check the FAQ return answers too. They should match your final policy.
+
+Product pages and product cards use consistent frames with `contain`, so supplier photos with different shapes are not cropped. Add clear photos where you can, and replace poor or confusing images before launch.
+
+## 10. Launch checks
 
 - Check every collection handle and menu link.
 - Check the four pages and their templates.
 - Check each product template and metafield.
-- Check the size guide tables against your garments.
+- Check the size guide tables against your supplier and garments.
+- Replace the returns policy placeholder and review every shipping time.
 - Add real product, collection and campaign images.
 - Fill in store policies in Shopify admin. The footer shows policies when they exist.
 - Connect a social media menu if you want social icons in the footer.
@@ -159,7 +186,7 @@ The footer is the custom **Atelier footer** section. Its Shop column shows the d
 - Test keyboard use in the header, size drawer, calculator and footer.
 - Review the theme in the Shopify theme editor before publishing.
 
-## 10. Development checks
+## 11. Development checks
 
 ```bash
 npm test

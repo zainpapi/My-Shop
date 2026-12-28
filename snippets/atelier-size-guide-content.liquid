@@ -113,7 +113,7 @@
         </div>
         <div class="fit-calc__result" data-fit-result role="status" aria-live="polite" hidden></div>
         <p class="fit-calc__note">
-          This estimate is a starting point. Bra sizing changes between brands and styles. Use the fit notes below to check the result.
+          This estimate is a starting point. Bra sizing changes between brands, styles and suppliers. Use the fit notes below to check the result.
         </p>
         <noscript>
           <p class="fit-calc__note">Turn on JavaScript to use the calculator. The measurement and fit guide below still works.</p>
@@ -145,50 +145,20 @@
 
       <div>
         <h3 class="atelier-fitguide__subheading">Starting cup guide</h3>
-        <div class="fit-table-wrap">
-          <table class="fit-table">
-            <caption>Difference between bust and band measurement</caption>
-            <thead>
-              <tr>
-                <th scope="col">Difference (inches)</th>
-                <th scope="col">Cup</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr><td>Less than 1</td><td>AA</td></tr>
-              <tr><td>1</td><td>A</td></tr>
-              <tr><td>2</td><td>B</td></tr>
-              <tr><td>3</td><td>C</td></tr>
-              <tr><td>4</td><td>D</td></tr>
-              <tr><td>5</td><td>DD/E</td></tr>
-              <tr><td>6</td><td>F</td></tr>
-              <tr><td>7</td><td>G</td></tr>
-              <tr><td>8 or more</td><td>H</td></tr>
-            </tbody>
-          </table>
-        </div>
+        {% render 'atelier-fit-table',
+          table: settings.fit_bra_cup_table,
+          caption: settings.fit_bra_cup_caption
+        %}
       </div>
     </div>
 
     <h3 class="atelier-fitguide__subheading">Sister sizes</h3>
     <p class="atelier-fitguide__body-text">Sister sizes keep a similar cup volume on a different band. If one size feels close but not right, try its sister size as your next step.</p>
-    <div class="fit-table-wrap fit-table-wrap--narrow">
-      <table class="fit-table">
-        <caption>Examples of sister sizes</caption>
-        <thead>
-          <tr>
-            <th scope="col">Size</th>
-            <th scope="col">Sister sizes</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr><td>32B</td><td>30C, 34A</td></tr>
-          <tr><td>32D</td><td>30DD/E, 34C</td></tr>
-          <tr><td>34C</td><td>32D, 36B</td></tr>
-          <tr><td>36DD/E</td><td>34F, 38D</td></tr>
-        </tbody>
-      </table>
-    </div>
+    {% render 'atelier-fit-table',
+      table: settings.fit_sister_table,
+      caption: settings.fit_sister_caption,
+      narrow: true
+    %}
     <p class="atelier-fitguide__small">Available band and cup sizes are shown on each product page. If you are between sizes, check the product details or contact us for help.</p>
   </section>
 
@@ -201,29 +171,15 @@
       </div>
     </div>
 
-    <div class="fit-table-wrap">
-      <table class="fit-table fit-table--panty">
-        <caption>Panty size guide</caption>
-        <thead>
-          <tr>
-            <th scope="col">Size</th>
-            <th scope="col">Waist (in)</th>
-            <th scope="col">Hip (in)</th>
-            <th scope="col">Waist (cm)</th>
-            <th scope="col">Hip (cm)</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr><th scope="row">XS</th><td>24–25</td><td>34–35</td><td>61–64</td><td>86–89</td></tr>
-          <tr><th scope="row">S</th><td>26–27</td><td>36–37</td><td>66–69</td><td>91–94</td></tr>
-          <tr><th scope="row">M</th><td>28–29</td><td>38–39</td><td>71–74</td><td>97–99</td></tr>
-          <tr><th scope="row">L</th><td>30–32</td><td>40–42</td><td>76–81</td><td>102–107</td></tr>
-          <tr><th scope="row">XL</th><td>33–35</td><td>43–45</td><td>84–89</td><td>109–114</td></tr>
-          <tr><th scope="row">2XL</th><td>36–38</td><td>46–48</td><td>91–97</td><td>117–122</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <p class="atelier-fitguide__small">This table is a starting point. Cuts and fabrics can change how a style fits, so check each product page for specific fit notes. If you are between sizes, choose the fit you prefer: closer for a second-skin feel, roomier for more coverage.</p>
+    {% render 'atelier-fit-table',
+      table: settings.fit_panty_table,
+      caption: settings.fit_panty_caption,
+      table_class: 'fit-table--panty'
+    %}
+    <p class="atelier-fitguide__small">If you are between sizes, choose the fit you prefer: closer for a second-skin feel, roomier for more coverage.</p>
+    {%- if settings.fit_table_note != blank -%}
+      <p class="atelier-fitguide__small">{{ settings.fit_table_note }}</p>
+    {%- endif -%}
   </section>
 
   <div class="atelier-fitguide__help">

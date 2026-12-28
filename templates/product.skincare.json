@@ -113,6 +113,36 @@
         "padding_bottom": 0
       }
     },
+    "shipping_returns": {
+      "type": "atelier-shipping-returns",
+      "settings": {
+        "color_scheme": "scheme-5"
+      },
+      "blocks": {
+        "processing": {
+          "type": "timing",
+          "settings": {
+            "label": "Processing time",
+            "value": "Usually 1–5 business days before dispatch. Processing can take longer at busy times."
+          }
+        },
+        "delivery": {
+          "type": "timing",
+          "settings": {
+            "label": "Estimated delivery",
+            "value": "Usually 7–20 business days after dispatch. This is an estimate, not a guarantee."
+          }
+        },
+        "tracking": {
+          "type": "timing",
+          "settings": {
+            "label": "Tracking",
+            "value": "When a tracking number is available, we send it by email with your shipping confirmation."
+          }
+        }
+      },
+      "block_order": ["processing", "delivery", "tracking"]
+    },
     "related-products": {
       "type": "related-products",
       "settings": {
@@ -139,5 +169,5 @@
       }
     }
   },
-  "order": ["main", "ingredients", "how_to_use", "routine", "disclosures", "related-products", "sticky_buy"]
+  "order": ["main", "ingredients", "how_to_use", "routine", "disclosures", "shipping_returns", "related-products", "sticky_buy"]
 }
