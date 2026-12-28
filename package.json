@@ -1,0 +1,9 @@
+{
+  "name": "atelier-shopify-theme",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests/fit-calculator.test.mjs",
+    "check": "shopify theme check"
+  }
+}

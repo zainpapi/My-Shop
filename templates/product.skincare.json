@@ -1,0 +1,143 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-product",
+      "blocks": {
+        "title": {
+          "type": "title",
+          "settings": {}
+        },
+        "price": {
+          "type": "price",
+          "settings": {}
+        },
+        "variant_picker": {
+          "type": "variant_picker",
+          "settings": {
+            "picker_type": "button",
+            "swatch_shape": "circle"
+          }
+        },
+        "quantity_selector": {
+          "type": "quantity_selector",
+          "settings": {}
+        },
+        "buy_buttons": {
+          "type": "buy_buttons",
+          "settings": {
+            "show_dynamic_checkout": false,
+            "show_gift_card_recipient": false
+          }
+        },
+        "description": {
+          "type": "description",
+          "settings": {}
+        }
+      },
+      "block_order": ["title", "price", "variant_picker", "quantity_selector", "buy_buttons", "description"],
+      "settings": {
+        "enable_sticky_info": true,
+        "color_scheme": "scheme-1",
+        "media_position": "left",
+        "gallery_layout": "stacked",
+        "media_size": "large",
+        "constrain_to_viewport": true,
+        "media_fit": "contain",
+        "image_zoom": "lightbox",
+        "mobile_thumbnails": "hide",
+        "hide_variants": true,
+        "enable_video_looping": false,
+        "padding_top": 24,
+        "padding_bottom": 12
+      }
+    },
+    "ingredients": {
+      "type": "atelier-ingredients",
+      "settings": {
+        "color_scheme": "scheme-1",
+        "eyebrow": "Formula notes",
+        "heading": "Ingredients",
+        "intro": "<p>A closer look at what goes into this product. Use the same ingredient names as the product packaging.</p>",
+        "note": "Always review the full ingredient list on the product packaging before use."
+      }
+    },
+    "how_to_use": {
+      "type": "atelier-how-to-use",
+      "settings": {
+        "color_scheme": "scheme-2",
+        "eyebrow": "The ritual",
+        "heading": "How to use",
+        "intro": "<p>Follow the directions on the product packaging. Use these steps as a clear, simple guide.</p>",
+        "note": "For external use only. Avoid contact with the eyes. Stop use if irritation occurs."
+      }
+    },
+    "routine": {
+      "type": "atelier-ritual",
+      "blocks": {
+        "cleanse": {
+          "type": "step",
+          "settings": {
+            "title": "Cleanse",
+            "text": "<p>Begin with a gentle cleanser. Massage it over damp skin, then rinse well.</p>"
+          }
+        },
+        "hydrate": {
+          "type": "step",
+          "settings": {
+            "title": "Hydrate",
+            "text": "<p>Apply a hydrating serum or essence to clean skin. Use a small amount and let it settle.</p>"
+          }
+        },
+        "seal": {
+          "type": "step",
+          "settings": {
+            "title": "Seal",
+            "text": "<p>Finish with moisturiser to soften the skin. In the morning, add sunscreen as the last step.</p>"
+          }
+        }
+      },
+      "block_order": ["cleanse", "hydrate", "seal"],
+      "settings": {
+        "color_scheme": "scheme-5",
+        "eyebrow": "Build your ritual",
+        "heading": "Where this fits in your routine.",
+        "text": "<p>Place this product in the step that matches its directions. Keep the rest of your routine simple and steady.</p>",
+        "link_label": "Shop all skincare",
+        "link": "shopify://collections/skincare"
+      }
+    },
+    "disclosures": {
+      "type": "disclosures",
+      "settings": {
+        "padding_top": 12,
+        "padding_bottom": 0
+      }
+    },
+    "related-products": {
+      "type": "related-products",
+      "settings": {
+        "heading": "Pairs well with",
+        "heading_size": "h2",
+        "products_to_show": 4,
+        "columns_desktop": 4,
+        "color_scheme": "scheme-1",
+        "image_ratio": "portrait",
+        "image_shape": "default",
+        "show_secondary_image": true,
+        "show_vendor": false,
+        "show_rating": false,
+        "columns_mobile": "2",
+        "padding_top": 28,
+        "padding_bottom": 40
+      }
+    },
+    "sticky_buy": {
+      "type": "product-sticky-buy",
+      "settings": {
+        "color_scheme": "scheme-1",
+        "button_label": "Add to bag"
+      }
+    }
+  },
+  "order": ["main", "ingredients", "how_to_use", "routine", "disclosures", "related-products", "sticky_buy"]
+}

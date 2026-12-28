@@ -1,0 +1,169 @@
+# Atelier theme setup
+
+This theme is built on Dawn 16.2.0 for the My Shop women’s skincare, body care, clothing, bras and panties store. The theme files are at the repository root. The working branch is `development`.
+
+The theme was built and checked locally. It has not been uploaded to, previewed in, or published to a Shopify store.
+
+## 1. Preview the theme
+
+From the repository root, run:
+
+```bash
+shopify theme dev --store your-store.myshopify.com
+```
+
+To upload it as an unpublished theme, run:
+
+```bash
+shopify theme push --unpublished --store your-store.myshopify.com
+```
+
+You can also upload a zip of the theme in Shopify admin under **Online Store → Themes → Add theme → Upload zip file**. Do not publish the theme until the content, collections and menus below are ready.
+
+The custom files are:
+
+- `assets/atelier.css`, `assets/atelier.js`, `assets/fit-calculator.js`
+- `sections/atelier-*.liquid`, `sections/category-nav.liquid`, `sections/product-sticky-buy.liquid`
+- `snippets/atelier-size-guide-content.liquid`, `snippets/atelier-size-guide-drawer.liquid`
+- `templates/page.*.json`, `templates/product.*.json`
+- `sections/header-group.json`, `sections/footer-group.json`, `config/settings_data.json`
+
+## 2. Create collections
+
+Create these five collections and use these exact handles:
+
+| Menu label | Collection title | Handle |
+| --- | --- | --- |
+| Skincare | Skincare | `skincare` |
+| Body Care | Body Care | `body-care` |
+| Clothing | Clothing | `clothing` |
+| Bras | Bras | `bras` |
+| Panties | Panties | `panties` |
+
+The category bar in the header finds collections by handle. It uses the collection URL when the collection exists. If a collection is missing, it falls back to the link set in the block, such as `/collections/skincare`. Create the collections before you publish.
+
+Use the default `collection` template for these collections. You can edit the collection banner text in the theme editor.
+
+## 3. Create pages and assign templates
+
+Create four pages. Use the suggested handles below so the footer links work.
+
+| Page | Suggested handle | Template to assign |
+| --- | --- | --- |
+| About | `about` | `page.about` |
+| FAQ | `faq` | `page.faq` |
+| Size & fit guide | `size-guide` | `page.size-guide` |
+| Contact | `contact` | `page.contact` |
+
+In Shopify admin, open the page, go to **Theme template** and choose the matching template.
+
+The footer links use `shopify://pages/about`, `shopify://pages/size-guide`, `shopify://pages/faq` and `shopify://pages/contact`. If you use different handles, update the links in **Theme editor → Footer → Help links**.
+
+The contact page uses the standard Dawn contact form. Check that the store email address that receives messages is correct. The footer newsletter uses Shopify’s customer form; configure double opt-in or privacy settings as needed for your market.
+
+## 4. Assign product templates
+
+Four product templates are included:
+
+- `product` – the default for general products.
+- `product.skincare` – adds the Ingredients and How to use sections.
+- `product.bra` – adds the fit callout and the size guide drawer.
+- `product.panties` – adds the fit callout, size guide drawer and fit notes.
+
+In the product editor, choose the template on the right side under **Theme template**.
+
+Set up product options before launch. For bras, use band and cup options such as `32B`, `32C`, `34B`. For panties, use letter sizes such as `XS` to `2XL`. The theme does not enforce option names.
+
+The custom product templates do not show star ratings, review counts or dynamic checkout buttons.
+
+## 5. Add product metafields
+
+The skincare Ingredients and How to use sections use two product metafields:
+
+- Namespace: `custom`, key: `ingredients`
+- Namespace: `custom`, key: `how_to_use`
+
+In Shopify admin, go to **Settings → Custom data → Products → Add definition**. Use a multi-line text field or a rich text field. The theme renders both with Shopify’s `metafield_tag` filter.
+
+Behaviour:
+
+- If `custom.ingredients` has content, the Ingredients section shows it and hides the optional manual blocks.
+- If `custom.how_to_use` has content, the How to use section shows it and hides the optional manual steps.
+- If a metafield is empty, the section uses its manual blocks. If the blocks are empty too, the section stays hidden on the storefront. In the theme editor, a hint explains what to add.
+- You can add the sections to other product templates in the theme editor if needed.
+
+Avoid medical or outcome claims in ingredient and usage text. Describe what a product is and how to use it.
+
+## 6. Review the size and fit guide
+
+The fit guide appears on the Size & fit guide page and in the drawer on bra and panty product templates.
+
+The bra calculator uses inches or centimetres. It rounds the underbust to the nearest even band and estimates a starting cup size from the difference between the bust and band. It also shows sister sizes. It is a starting point, not a guarantee of fit.
+
+The bra cup chart, sister-size examples and panty size table are starter defaults. Edit them in:
+
+```
+snippets/atelier-size-guide-content.liquid
+```
+
+The drawer uses the same snippet with `id_prefix: 'drawer'`. Edit the snippet once to update both places. Have the tables checked against your actual garments before launch.
+
+The calculator logic is in `assets/fit-calculator.js`. Run its tests from the repository root:
+
+```bash
+npm test
+```
+
+## 7. Customise the home page
+
+Open the theme editor and select **Customise** on the home page. The home template includes:
+
+- Hero with optional image and two buttons.
+- Category tiles for the five collections or custom links. Each tile can use an image or the built-in CSS artwork.
+- Featured collection or product grid.
+- Editorial split section.
+- Three-step routine section.
+- Fit callout with the size guide button.
+- Footer.
+
+Most text, colours, links, images and visibility switches are editable in the theme editor. The hero, category tiles and editorial section fall back to CSS artwork when no image is selected. Add your product and campaign photos before launch.
+
+The theme palette is set in **Theme settings → Colours**:
+
+- Milk `#F7F4F1`
+- Rosewater `#EADFE0`
+- Plum `#2E2228`
+- Mulberry `#6B3F52`
+- Blush `#C88779`
+- Sage `#73806B`
+- Sage pale `#DDE3D5`
+
+Fonts are Newsreader for headings and Manrope for body text. If the font handles are not available in a store, select the fonts again in **Theme settings → Typography**.
+
+## 8. Header and footer menus
+
+The header is the Dawn header with its main menu left empty. The separate **Category bar** section under the header holds Skincare, Body Care, Clothing, Bras and Panties. With no main menu set, Dawn does not show the hamburger or desktop menu links.
+
+The footer is the custom **Atelier footer** section. Its Shop column shows the default category links unless you choose a menu. Its Help column shows the page links from the section settings.
+
+## 9. Launch checks
+
+- Check every collection handle and menu link.
+- Check the four pages and their templates.
+- Check each product template and metafield.
+- Check the size guide tables against your garments.
+- Add real product, collection and campaign images.
+- Fill in store policies in Shopify admin. The footer shows policies when they exist.
+- Connect a social media menu if you want social icons in the footer.
+- Test the cart, search, contact form, newsletter signup and product purchase flow on a real device.
+- Test keyboard use in the header, size drawer, calculator and footer.
+- Review the theme in the Shopify theme editor before publishing.
+
+## 10. Development checks
+
+```bash
+npm test
+shopify theme check
+```
+
+`npm test` runs the fit-calculator tests. `shopify theme check` inspects Liquid, JSON and theme structure. At handover it reports 0 errors and 27 warnings, all from unchanged Dawn files.

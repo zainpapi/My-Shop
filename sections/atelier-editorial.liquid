@@ -1,0 +1,146 @@
+{%- liquid
+  assign image_alt = section.settings.image.alt | default: section.settings.heading | strip_html
+  assign first_letter = section.settings.monogram | default: section.settings.heading | strip_html | slice: 0
+-%}
+
+<section class="atelier-editorial atelier-editorial--{{ section.settings.layout }} color-{{ section.settings.color_scheme }} gradient">
+  <div class="atelier-editorial__inner page-width">
+    <div class="atelier-editorial__media" data-reveal>
+      {%- if section.settings.image != blank -%}
+        {{
+          section.settings.image
+          | image_url: width: 1400
+          | image_tag:
+            loading: 'lazy',
+            widths: '400,600,800,1000,1200,1400',
+            sizes: '(min-width: 990px) 48vw, 100vw',
+            class: 'atelier-editorial__image',
+            alt: image_alt
+        }}
+      {%- else -%}
+        <div class="atelier-editorial__placeholder" role="img" aria-label="{{ image_alt | default: 'Decorative monogram' | escape }}">
+          <span class="atelier-editorial__orb" aria-hidden="true"></span>
+          <span class="atelier-editorial__monogram" aria-hidden="true">{{ first_letter | upcase }}</span>
+          {%- if request.design_mode -%}
+            <span class="atelier-editorial__placeholder-note">Choose a photo in the theme editor</span>
+          {%- endif -%}
+        </div>
+      {%- endif -%}
+    </div>
+
+    <div class="atelier-editorial__content" data-reveal style="--reveal-delay: 100ms;">
+      {%- if section.settings.eyebrow != blank -%}
+        <p class="atelier-eyebrow">{{ section.settings.eyebrow }}</p>
+      {%- endif -%}
+      {%- if section.settings.heading != blank -%}
+        <h2 class="atelier-editorial__heading">{{ section.settings.heading }}</h2>
+      {%- endif -%}
+      {%- if section.settings.text != blank -%}
+        <div class="atelier-editorial__text rte">{{ section.settings.text }}</div>
+      {%- endif -%}
+      {%- if section.settings.quote != blank -%}
+        <blockquote class="atelier-editorial__quote">{{ section.settings.quote }}</blockquote>
+      {%- endif -%}
+      {%- if section.settings.primary_label != blank or section.settings.secondary_label != blank -%}
+        <div class="atelier-editorial__actions">
+          {%- if section.settings.primary_label != blank -%}
+            <a href="{{ section.settings.primary_link | default: routes.all_products_collection_url }}" class="button atelier-button">
+              {{ section.settings.primary_label }}
+            </a>
+          {%- endif -%}
+          {%- if section.settings.secondary_label != blank and section.settings.secondary_link != blank -%}
+            <a href="{{ section.settings.secondary_link }}" class="atelier-text-link">{{ section.settings.secondary_label }}</a>
+          {%- endif -%}
+        </div>
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Atelier editorial",
+  "class": "section-atelier-editorial",
+  "disabled_on": {
+    "groups": ["header", "footer"]
+  },
+  "settings": [
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Colour",
+      "default": "scheme-1"
+    },
+    {
+      "type": "select",
+      "id": "layout",
+      "label": "Image position",
+      "options": [
+        { "value": "image-left", "label": "Left" },
+        { "value": "image-right", "label": "Right" }
+      ],
+      "default": "image-left"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Image"
+    },
+    {
+      "type": "text",
+      "id": "monogram",
+      "label": "Monogram letter",
+      "info": "Shown when no image is selected."
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Small text above heading",
+      "default": "Our approach"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Fewer things. Chosen with care."
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "Text",
+      "default": "<p>We bring together daily skincare, body care, clothing and intimates in one calm place. Clear product details help you choose well and use what you buy.</p>"
+    },
+    {
+      "type": "text",
+      "id": "quote",
+      "label": "Short quote or note"
+    },
+    {
+      "type": "text",
+      "id": "primary_label",
+      "label": "Primary link label",
+      "default": "Shop all"
+    },
+    {
+      "type": "url",
+      "id": "primary_link",
+      "label": "Primary link"
+    },
+    {
+      "type": "text",
+      "id": "secondary_label",
+      "label": "Secondary link label"
+    },
+    {
+      "type": "url",
+      "id": "secondary_link",
+      "label": "Secondary link"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Atelier editorial"
+    }
+  ]
+}
+{% endschema %}

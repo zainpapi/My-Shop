@@ -1,23 +1,35 @@
-<style type="text/css">
-  .template-404 .title + * {
-    margin-top: 1rem;
-  }
+<section class="atelier-404 color-scheme-2 gradient">
+  <div class="atelier-404__inner page-width">
+    <p class="atelier-404__code" aria-hidden="true">404</p>
+    <div class="atelier-404__content" data-reveal>
+      <p class="atelier-eyebrow">Page not found</p>
+      <h1 class="atelier-404__heading">This page has moved on.</h1>
+      <p class="atelier-404__text">
+        The link may be old, or the page may have a new home. Search the shop, or start again from a category.
+      </p>
 
-  @media screen and (min-width: 750px) {
-    .template-404 .title + * {
-      margin-top: 2rem;
-    }
-  }
-</style>
+      <form action="{{ routes.search_url }}" method="get" role="search" class="atelier-404__search">
+        <label class="visually-hidden" for="Atelier404Search">Search the shop</label>
+        <input
+          id="Atelier404Search"
+          class="atelier-404__input"
+          type="search"
+          name="q"
+          placeholder="Search products"
+          autocomplete="off"
+        >
+        <button type="submit" class="button atelier-button">Search</button>
+      </form>
 
-<div class="template-404 page-width page-margin center">
-  <p>
-    {{ 'templates.404.subtext' | t }}
-  </p>
-  <h1 class="title">
-    {{ 'templates.404.title' | t }}
-  </h1>
-  <a href="{{ routes.all_products_collection_url }}" class="button">
-    {{ 'general.continue_shopping' | t }}
-  </a>
-</div>
+      <nav class="atelier-404__nav" aria-label="Shop categories">
+        <a href="{{ routes.collections_url }}/skincare">Skincare</a>
+        <a href="{{ routes.collections_url }}/body-care">Body Care</a>
+        <a href="{{ routes.collections_url }}/clothing">Clothing</a>
+        <a href="{{ routes.collections_url }}/bras">Bras</a>
+        <a href="{{ routes.collections_url }}/panties">Panties</a>
+      </nav>
+
+      <a href="{{ routes.root_url }}" class="atelier-text-link">Back to home</a>
+    </div>
+  </div>
+</section>

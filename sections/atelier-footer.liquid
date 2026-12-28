@@ -1,0 +1,212 @@
+{{ 'component-list-payment.css' | asset_url | stylesheet_tag }}
+{{ 'component-list-social.css' | asset_url | stylesheet_tag }}
+
+<footer class="atelier-footer color-{{ section.settings.color_scheme }} gradient">
+  <div class="atelier-footer__top page-width">
+    <div class="atelier-footer__brand">
+      <a href="{{ routes.root_url }}" class="atelier-footer__logo">{{ shop.name }}</a>
+      {%- if section.settings.newsletter_text != blank -%}
+        <p class="atelier-footer__intro">{{ section.settings.newsletter_text }}</p>
+      {%- endif -%}
+
+      {%- if section.settings.newsletter_enable -%}
+        {%- form 'customer', id: 'AtelierFooterNewsletter', class: 'atelier-newsletter' -%}
+          <input type="hidden" name="contact[tags]" value="newsletter">
+          <h2 class="atelier-footer__heading" id="FooterNewsletterHeading-{{ section.id }}">
+            {{ section.settings.newsletter_heading }}
+          </h2>
+          <div class="atelier-newsletter__field">
+            <label class="visually-hidden" for="AtelierFooterEmail-{{ section.id }}">Email address</label>
+            <input
+              id="AtelierFooterEmail-{{ section.id }}"
+              type="email"
+              name="contact[email]"
+              class="atelier-newsletter__input"
+              value="{{ form.email }}"
+              placeholder="Email address"
+              autocomplete="email"
+              autocorrect="off"
+              autocapitalize="off"
+              aria-describedby="FooterNewsletterHeading-{{ section.id }}"
+              {% if form.errors %}
+                aria-invalid="true"
+                aria-describedby="FooterNewsletterError-{{ section.id }}"
+              {% endif %}
+              required
+            >
+            <button type="submit" class="button atelier-newsletter__button" name="commit">
+              {{ section.settings.newsletter_button | default: 'Join' }}
+            </button>
+          </div>
+          {%- if form.errors -%}
+            <p class="atelier-newsletter__message" id="FooterNewsletterError-{{ section.id }}" role="alert">
+              {{ form.errors.translated_fields.email | capitalize }} {{ form.errors.messages.email }}
+            </p>
+          {%- endif -%}
+          {%- if form.posted_successfully? -%}
+            <p class="atelier-newsletter__message" role="status">Thank you for joining the list.</p>
+          {%- endif -%}
+        {%- endform -%}
+      {%- endif -%}
+
+      {%- if section.settings.show_social -%}
+        {%- render 'social-icons', class: 'footer__list-social' -%}
+      {%- endif -%}
+    </div>
+
+    <div class="atelier-footer__columns">
+      <div class="atelier-footer__column">
+        <h2 class="atelier-footer__heading">Shop</h2>
+        <ul class="atelier-footer__links" role="list">
+          {%- if section.settings.footer_menu != blank -%}
+            {%- for link in section.settings.footer_menu.links -%}
+              <li><a href="{{ link.url }}">{{ link.title | escape }}</a></li>
+            {%- endfor -%}
+          {%- else -%}
+            <li><a href="{{ routes.all_products_collection_url }}">Shop all</a></li>
+            <li><a href="{{ routes.collections_url }}/skincare">Skincare</a></li>
+            <li><a href="{{ routes.collections_url }}/body-care">Body Care</a></li>
+            <li><a href="{{ routes.collections_url }}/clothing">Clothing</a></li>
+            <li><a href="{{ routes.collections_url }}/bras">Bras</a></li>
+            <li><a href="{{ routes.collections_url }}/panties">Panties</a></li>
+          {%- endif -%}
+        </ul>
+      </div>
+
+      <div class="atelier-footer__column">
+        <h2 class="atelier-footer__heading">Help</h2>
+        <ul class="atelier-footer__links" role="list">
+          {%- if section.settings.about_link != blank -%}
+            <li><a href="{{ section.settings.about_link }}">About</a></li>
+          {%- endif -%}
+          {%- if section.settings.size_guide_link != blank -%}
+            <li><a href="{{ section.settings.size_guide_link }}">Size &amp; fit guide</a></li>
+          {%- endif -%}
+          {%- if section.settings.faq_link != blank -%}
+            <li><a href="{{ section.settings.faq_link }}">FAQ</a></li>
+          {%- endif -%}
+          {%- if section.settings.contact_link != blank -%}
+            <li><a href="{{ section.settings.contact_link }}">Contact</a></li>
+          {%- endif -%}
+          <li><a href="{{ routes.search_url }}">Search</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="atelier-footer__bottom page-width">
+    <div class="atelier-footer__legal">
+      <p>&copy; {{ 'now' | date: '%Y' }} {{ shop.name | link_to: routes.root_url }}</p>
+      {%- if section.settings.show_policy -%}
+        <ul class="atelier-footer__policies" role="list">
+          {%- for policy in shop.policies -%}
+            {%- if policy != blank -%}
+              <li><a href="{{ policy.url }}">{{ policy.title | escape }}</a></li>
+            {%- endif -%}
+          {%- endfor -%}
+        </ul>
+      {%- endif -%}
+    </div>
+    {%- if section.settings.show_payment -%}
+      <div class="atelier-footer__payment">
+        <span class="visually-hidden">Payment methods</span>
+        <ul class="list list-payment" role="list">
+          {%- for type in shop.enabled_payment_types -%}
+            <li class="list-payment__item">
+              {{ type | payment_type_svg_tag: class: 'icon icon--full-color' }}
+            </li>
+          {%- endfor -%}
+        </ul>
+      </div>
+    {%- endif -%}
+  </div>
+</footer>
+
+{% schema %}
+{
+  "name": "Atelier footer",
+  "class": "section-atelier-footer",
+  "enabled_on": {
+    "groups": ["footer"]
+  },
+  "settings": [
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Colour",
+      "default": "scheme-4"
+    },
+    {
+      "type": "checkbox",
+      "id": "newsletter_enable",
+      "label": "Show newsletter form",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "newsletter_heading",
+      "label": "Newsletter heading",
+      "default": "Notes from the atelier"
+    },
+    {
+      "type": "textarea",
+      "id": "newsletter_text",
+      "label": "Newsletter text",
+      "default": "Occasional notes on new arrivals, daily routines and fit help."
+    },
+    {
+      "type": "text",
+      "id": "newsletter_button",
+      "label": "Newsletter button",
+      "default": "Join"
+    },
+    {
+      "type": "link_list",
+      "id": "footer_menu",
+      "label": "Shop menu",
+      "info": "If empty, the five main categories are shown."
+    },
+    {
+      "type": "url",
+      "id": "about_link",
+      "label": "About page"
+    },
+    {
+      "type": "url",
+      "id": "size_guide_link",
+      "label": "Size guide page",
+      "default": "shopify://pages/size-guide"
+    },
+    {
+      "type": "url",
+      "id": "faq_link",
+      "label": "FAQ page",
+      "default": "shopify://pages/faq"
+    },
+    {
+      "type": "url",
+      "id": "contact_link",
+      "label": "Contact page",
+      "default": "shopify://pages/contact"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_social",
+      "label": "Show social links",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_policy",
+      "label": "Show store policies",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_payment",
+      "label": "Show payment icons",
+      "default": true
+    }
+  ]
+}
+{% endschema %}

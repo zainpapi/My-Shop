@@ -1,0 +1,132 @@
+{
+  "sections": {
+    "page_hero": {
+      "type": "atelier-page-hero",
+      "settings": {
+        "color_scheme": "scheme-2",
+        "alignment": "left",
+        "show_rule": true,
+        "eyebrow": "FAQ",
+        "heading": "Good to know.",
+        "text": "<p>Short answers about orders, returns, sizing, skincare and product care. If your question is not here, send us a message.</p>"
+      }
+    },
+    "faq": {
+      "type": "atelier-faq",
+      "blocks": {
+        "orders_track": {
+          "type": "question",
+          "settings": {
+            "category": "orders",
+            "question": "How do I track my order?",
+            "answer": "<p>When your order ships, the tracking link is sent in your shipping confirmation email. If you cannot find it, contact us with your order number.</p>"
+          }
+        },
+        "orders_shipping": {
+          "type": "question",
+          "settings": {
+            "category": "orders",
+            "question": "What shipping options are available?",
+            "answer": "<p>Available shipping methods and costs are shown at checkout. Check your cart and checkout page for the options for your address.</p>"
+          }
+        },
+        "returns_start": {
+          "type": "question",
+          "settings": {
+            "category": "returns",
+            "question": "How do I start a return?",
+            "answer": "<p>Contact us before sending anything back. We will confirm whether your item is eligible and share the return address and next steps.</p>"
+          }
+        },
+        "returns_damaged": {
+          "type": "question",
+          "settings": {
+            "category": "returns",
+            "question": "My order arrived damaged. What should I do?",
+            "answer": "<p>Send us a message with your order number and a photo of the item and packaging. We will look into it and explain the next step.</p>"
+          }
+        },
+        "fit_bra": {
+          "type": "question",
+          "settings": {
+            "category": "fit",
+            "question": "How do I find my bra size?",
+            "answer": "<p>Measure your underbust and bust, then use our <a href=\"/pages/size-guide\">size and fit guide</a> for a starting size. Sizing changes between brands and styles, so check the fit notes too.</p>"
+          }
+        },
+        "fit_between": {
+          "type": "question",
+          "settings": {
+            "category": "fit",
+            "question": "What is a sister size?",
+            "answer": "<p>A sister size keeps a similar cup volume on a different band. For example, 32D is a sister size to 30DD/E and 34C. Use it as a next step when one size feels close but not right.</p>"
+          }
+        },
+        "fit_panty": {
+          "type": "question",
+          "settings": {
+            "category": "fit",
+            "question": "How do I choose a panty size?",
+            "answer": "<p>Compare your waist and hip measurements with our <a href=\"/pages/size-guide\">panty size table</a>. If you are between sizes, choose the fit you prefer: closer for a second-skin feel, roomier for more coverage.</p>"
+          }
+        },
+        "skincare_use": {
+          "type": "question",
+          "settings": {
+            "category": "skincare",
+            "question": "How do I use a new skincare product?",
+            "answer": "<p>Follow the directions on the product page and packaging. Apply a small amount first. Stop use if irritation occurs.</p>"
+          }
+        },
+        "skincare_ingredients": {
+          "type": "question",
+          "settings": {
+            "category": "skincare",
+            "question": "Where can I find the ingredients?",
+            "answer": "<p>Each skincare product page has an Ingredients section. Always check the full ingredient list on the product packaging before use.</p>"
+          }
+        },
+        "care_intimates": {
+          "type": "question",
+          "settings": {
+            "category": "care",
+            "question": "How should I care for bras and panties?",
+            "answer": "<p>Follow the care label inside the garment. Use the wash and drying instructions on that label for the best result.</p>"
+          }
+        },
+        "care_colour": {
+          "type": "question",
+          "settings": {
+            "category": "care",
+            "question": "Will the colour look the same on my screen?",
+            "answer": "<p>Screens show colour differently. Product photos aim to show each colour clearly, but slight differences can occur.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "orders_track",
+        "orders_shipping",
+        "returns_start",
+        "returns_damaged",
+        "fit_bra",
+        "fit_between",
+        "fit_panty",
+        "skincare_use",
+        "skincare_ingredients",
+        "care_intimates",
+        "care_colour"
+      ],
+      "settings": {
+        "color_scheme": "scheme-1",
+        "open_first": true,
+        "eyebrow": "Questions, answered",
+        "heading": "Find a quick answer.",
+        "aside_heading": "Browse by topic",
+        "aside_text": "<p>Short answers about orders, fit, skincare and care. If your question is not here, send us a message.</p>",
+        "aside_link_label": "Contact us",
+        "aside_link": "shopify://pages/contact"
+      }
+    }
+  },
+  "order": ["page_hero", "faq"]
+}

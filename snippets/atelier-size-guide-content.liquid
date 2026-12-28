@@ -1,0 +1,236 @@
+{% doc %}
+  Renders the bra and panty size guide. Used on the size guide page and in the drawer.
+
+  @param {string} [heading] - Optional heading shown above the guide.
+  @param {string} [intro] - Optional intro rich text.
+  @param {boolean} [show_calculator] - Whether to show the bra size calculator. Defaults to true.
+  @param {string} [id_prefix] - Prefix for element IDs. Defaults to 'guide'.
+  @param {boolean} [drawer] - Whether the guide is inside the drawer. Defaults to false.
+{% enddoc %}
+
+{%- liquid
+  assign prefix = id_prefix | default: 'guide'
+  assign is_drawer = drawer | default: false
+  assign calculator_enabled = true
+  if show_calculator == false
+    assign calculator_enabled = false
+  endif
+-%}
+
+<div class="atelier-fitguide">
+  {%- if heading != blank -%}
+    <header class="atelier-fitguide__header" data-reveal>
+      <h2 class="atelier-section-title">{{ heading }}</h2>
+      {%- if intro != blank -%}
+        <div class="atelier-fitguide__intro rte">{{ intro }}</div>
+      {%- endif -%}
+    </header>
+  {%- endif -%}
+
+  {%- unless is_drawer -%}
+    <nav class="atelier-fitguide__jump" aria-label="Size guide sections">
+      <a href="#{{ prefix }}-measure">How to measure</a>
+      {%- if calculator_enabled -%}
+        <a href="#{{ prefix }}-calculator">Size calculator</a>
+      {%- endif -%}
+      <a href="#{{ prefix }}-bra">Bra fit</a>
+      <a href="#{{ prefix }}-panty">Panty sizes</a>
+    </nav>
+  {%- endunless -%}
+
+  <section class="atelier-fitguide__section" id="{{ prefix }}-measure" aria-labelledby="{{ prefix }}-measure-title">
+    <div class="atelier-fitguide__section-head">
+      <span class="atelier-fitguide__step" aria-hidden="true">01</span>
+      <div>
+        <h2 id="{{ prefix }}-measure-title">Start with two measurements</h2>
+        <p>Wear a non-padded bra. Stand relaxed and keep the tape level with the floor. Ask someone to help if you can.</p>
+      </div>
+    </div>
+    <div class="atelier-fitguide__measure-grid">
+      <article class="atelier-fitguide__measure">
+        <h3>Underbust</h3>
+        <p>Wrap the tape around your ribcage, directly under your bust. Keep it level and snug. Breathe out before you read the number.</p>
+      </article>
+      <article class="atelier-fitguide__measure">
+        <h3>Bust</h3>
+        <p>Wrap the tape around the fullest part of your bust, usually across the nipple line. Keep it level and do not pull it tight.</p>
+      </article>
+    </div>
+  </section>
+
+  {%- if calculator_enabled -%}
+    <section class="atelier-fitguide__section" id="{{ prefix }}-calculator" aria-labelledby="{{ prefix }}-calculator-title">
+      <div class="atelier-fitguide__section-head">
+        <span class="atelier-fitguide__step" aria-hidden="true">02</span>
+        <div>
+          <h2 id="{{ prefix }}-calculator-title">Estimate your starting bra size</h2>
+          <p>Enter the two measurements. The calculator runs in your browser and does not store your numbers.</p>
+        </div>
+      </div>
+
+      <form class="fit-calc" data-fit-calculator novalidate>
+        <fieldset class="fit-calc__units">
+          <legend>Measurement unit</legend>
+          <label>
+            <input type="radio" name="fit-unit" value="in" data-fit-unit checked>
+            <span>Inches</span>
+          </label>
+          <label>
+            <input type="radio" name="fit-unit" value="cm" data-fit-unit>
+            <span>Centimetres</span>
+          </label>
+        </fieldset>
+        <div class="fit-calc__fields">
+          <div class="fit-calc__field">
+            <label for="{{ prefix }}-underbust">Underbust <span class="fit-calc__unit" data-unit-suffix>in</span></label>
+            <input
+              id="{{ prefix }}-underbust"
+              name="underbust"
+              type="number"
+              inputmode="decimal"
+              step="0.1"
+              min="0"
+              placeholder="e.g. 32"
+              autocomplete="off"
+              data-underbust
+            >
+          </div>
+          <div class="fit-calc__field">
+            <label for="{{ prefix }}-bust">Bust <span class="fit-calc__unit" data-unit-suffix>in</span></label>
+            <input
+              id="{{ prefix }}-bust"
+              name="bust"
+              type="number"
+              inputmode="decimal"
+              step="0.1"
+              min="0"
+              placeholder="e.g. 36"
+              autocomplete="off"
+              data-bust
+            >
+          </div>
+          <button type="submit" class="button atelier-button fit-calc__submit">Calculate my starting size</button>
+        </div>
+        <div class="fit-calc__result" data-fit-result role="status" aria-live="polite" hidden></div>
+        <p class="fit-calc__note">
+          This estimate is a starting point. Bra sizing changes between brands and styles. Use the fit notes below to check the result.
+        </p>
+        <noscript>
+          <p class="fit-calc__note">Turn on JavaScript to use the calculator. The measurement and fit guide below still works.</p>
+        </noscript>
+      </form>
+    </section>
+  {%- endif -%}
+
+  <section class="atelier-fitguide__section" id="{{ prefix }}-bra" aria-labelledby="{{ prefix }}-bra-title">
+    <div class="atelier-fitguide__section-head">
+      <span class="atelier-fitguide__step" aria-hidden="true">03</span>
+      <div>
+        <h2 id="{{ prefix }}-bra-title">Check the fit of your bra</h2>
+        <p>A good fit feels comfortable when you stand, sit and reach. Check these points in a mirror.</p>
+      </div>
+    </div>
+
+    <div class="atelier-fitguide__columns">
+      <div>
+        <h3 class="atelier-fitguide__subheading">Fit checklist</h3>
+        <ul class="fit-checklist" role="list">
+          <li>The band sits level all the way around and feels snug, not tight.</li>
+          <li>The small bridge between the cups lies flat against your chest.</li>
+          <li>The cups lie smooth, with no spill at the top or sides.</li>
+          <li>The straps sit flat and do not dig in or slip off your shoulders.</li>
+          <li>If your bra has an underwire, it rests against your ribcage, not on breast tissue.</li>
+        </ul>
+      </div>
+
+      <div>
+        <h3 class="atelier-fitguide__subheading">Starting cup guide</h3>
+        <div class="fit-table-wrap">
+          <table class="fit-table">
+            <caption>Difference between bust and band measurement</caption>
+            <thead>
+              <tr>
+                <th scope="col">Difference (inches)</th>
+                <th scope="col">Cup</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>Less than 1</td><td>AA</td></tr>
+              <tr><td>1</td><td>A</td></tr>
+              <tr><td>2</td><td>B</td></tr>
+              <tr><td>3</td><td>C</td></tr>
+              <tr><td>4</td><td>D</td></tr>
+              <tr><td>5</td><td>DD/E</td></tr>
+              <tr><td>6</td><td>F</td></tr>
+              <tr><td>7</td><td>G</td></tr>
+              <tr><td>8 or more</td><td>H</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <h3 class="atelier-fitguide__subheading">Sister sizes</h3>
+    <p class="atelier-fitguide__body-text">Sister sizes keep a similar cup volume on a different band. If one size feels close but not right, try its sister size as your next step.</p>
+    <div class="fit-table-wrap fit-table-wrap--narrow">
+      <table class="fit-table">
+        <caption>Examples of sister sizes</caption>
+        <thead>
+          <tr>
+            <th scope="col">Size</th>
+            <th scope="col">Sister sizes</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>32B</td><td>30C, 34A</td></tr>
+          <tr><td>32D</td><td>30DD/E, 34C</td></tr>
+          <tr><td>34C</td><td>32D, 36B</td></tr>
+          <tr><td>36DD/E</td><td>34F, 38D</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="atelier-fitguide__small">Available band and cup sizes are shown on each product page. If you are between sizes, check the product details or contact us for help.</p>
+  </section>
+
+  <section class="atelier-fitguide__section" id="{{ prefix }}-panty" aria-labelledby="{{ prefix }}-panty-title">
+    <div class="atelier-fitguide__section-head">
+      <span class="atelier-fitguide__step" aria-hidden="true">04</span>
+      <div>
+        <h2 id="{{ prefix }}-panty-title">Find your panty size</h2>
+        <p>Measure your waist at the narrowest part, usually just above the belly button. Measure your hips at the widest part. Keep the tape level and do not pull it tight.</p>
+      </div>
+    </div>
+
+    <div class="fit-table-wrap">
+      <table class="fit-table fit-table--panty">
+        <caption>Panty size guide</caption>
+        <thead>
+          <tr>
+            <th scope="col">Size</th>
+            <th scope="col">Waist (in)</th>
+            <th scope="col">Hip (in)</th>
+            <th scope="col">Waist (cm)</th>
+            <th scope="col">Hip (cm)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">XS</th><td>24–25</td><td>34–35</td><td>61–64</td><td>86–89</td></tr>
+          <tr><th scope="row">S</th><td>26–27</td><td>36–37</td><td>66–69</td><td>91–94</td></tr>
+          <tr><th scope="row">M</th><td>28–29</td><td>38–39</td><td>71–74</td><td>97–99</td></tr>
+          <tr><th scope="row">L</th><td>30–32</td><td>40–42</td><td>76–81</td><td>102–107</td></tr>
+          <tr><th scope="row">XL</th><td>33–35</td><td>43–45</td><td>84–89</td><td>109–114</td></tr>
+          <tr><th scope="row">2XL</th><td>36–38</td><td>46–48</td><td>91–97</td><td>117–122</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="atelier-fitguide__small">This table is a starting point. Cuts and fabrics can change how a style fits, so check each product page for specific fit notes. If you are between sizes, choose the fit you prefer: closer for a second-skin feel, roomier for more coverage.</p>
+  </section>
+
+  <div class="atelier-fitguide__help">
+    <div>
+      <h2>Still unsure?</h2>
+      <p>Send us your measurements and the style you are considering. We will help you choose a starting size.</p>
+    </div>
+    <a href="{{ routes.root_url }}pages/contact" class="button button--secondary atelier-button">Contact us</a>
+  </div>
+</div>

@@ -1,0 +1,25 @@
+{
+  "sections": {
+    "page_hero": {
+      "type": "atelier-page-hero",
+      "settings": {
+        "color_scheme": "scheme-2",
+        "alignment": "left",
+        "show_rule": true,
+        "eyebrow": "Size and fit",
+        "heading": "Size & fit guide",
+        "text": "<p>Use this guide as a starting point, then check the fit notes and product details before you choose.</p>"
+      }
+    },
+    "size_guide": {
+      "type": "atelier-size-guide",
+      "settings": {
+        "color_scheme": "scheme-1",
+        "heading": "Find your fit in a few quiet minutes.",
+        "intro": "<p>Start with a soft tape and two measurements. The bra estimate is a starting point, not a promise of fit.</p>",
+        "show_calculator": true
+      }
+    }
+  },
+  "order": ["page_hero", "size_guide"]
+}
