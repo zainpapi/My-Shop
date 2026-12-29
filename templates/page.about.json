@@ -7,8 +7,8 @@
         "alignment": "left",
         "show_rule": true,
         "eyebrow": "About",
-        "heading": "Considered essentials for skin, body and every day.",
-        "text": "<p>A calm place to shop for skincare, body care, clothing and intimates.</p>"
+        "heading": "Dresses, care items and daily essentials, considered.",
+        "text": "<p>A calm place to shop for dresses, care items, skincare, body care and intimates.</p>"
       }
     },
     "story": {
@@ -19,12 +19,52 @@
         "monogram": "A",
         "eyebrow": "Our approach",
         "heading": "Choose fewer things. Choose them well.",
-        "text": "<p>We bring together daily skincare, body care, clothing and intimates in one place. Each category is simple to browse, with clear details to help you choose well.</p><p>No noise, no pressure and no made-up claims. Just useful product information, simple routines and fit help when you need it.</p>",
-        "quote": "Care in the details, from formula notes to fit help.",
-        "primary_label": "Shop all",
-        "primary_link": "shopify://collections/all",
-        "secondary_label": "Read the FAQ",
-        "secondary_link": "shopify://pages/faq"
+        "text": "<p>We bring together dresses, care items, daily skincare, body care, clothing and intimates in one place. Each category is simple to browse, with clear details to help you choose well.</p><p>No noise, no pressure and no made-up claims. Just useful product information, simple routines and fit help when you need it.</p>",
+        "quote": "Care in the details, from fabric notes to fit help.",
+        "primary_label": "Shop dresses",
+        "primary_link": "shopify://collections/dresses",
+        "secondary_label": "Read the care guide",
+        "secondary_link": "shopify://pages/care-guide"
+      }
+    },
+    "values": {
+      "type": "atelier-values",
+      "blocks": {
+        "chosen": {
+          "type": "value",
+          "settings": {
+            "title": "Chosen with care",
+            "text": "<p>Dresses, care items and daily essentials, picked for simple routines and repeat wear.</p>"
+          }
+        },
+        "fit": {
+          "type": "value",
+          "settings": {
+            "title": "Fit help, not guesswork",
+            "text": "<p>Size tables, fit notes and a bra size guide help you choose before you buy.</p>"
+          }
+        },
+        "shipping": {
+          "type": "value",
+          "settings": {
+            "title": "Clear shipping times",
+            "text": "<p>Product pages show estimated processing and delivery times, with a note that they are not guarantees.</p>"
+          }
+        },
+        "help": {
+          "type": "value",
+          "settings": {
+            "title": "Help when you need it",
+            "text": "<p>Send us a message about an order, a product or a size. Your question goes to our email inbox.</p>"
+          }
+        }
+      },
+      "block_order": ["chosen", "fit", "shipping", "help"],
+      "settings": {
+        "color_scheme": "scheme-2",
+        "eyebrow": "The Atelier way",
+        "heading": "What we care about.",
+        "text": "<p>Four simple ideas shape how we choose and describe every item.</p>"
       }
     },
     "fit_callout": {
@@ -56,5 +96,5 @@
       }
     }
   },
-  "order": ["page_hero", "story", "fit_callout"]
+  "order": ["page_hero", "story", "values", "fit_callout"]
 }

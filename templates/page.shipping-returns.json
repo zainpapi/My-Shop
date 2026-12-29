@@ -1,0 +1,108 @@
+{
+  "sections": {
+    "page_hero": {
+      "type": "atelier-page-hero",
+      "settings": {
+        "color_scheme": "scheme-2",
+        "alignment": "left",
+        "show_rule": true,
+        "eyebrow": "Help",
+        "heading": "Shipping and returns.",
+        "text": "<p>Clear shipping times and the steps to take if something is not right.</p>"
+      }
+    },
+    "shipping_returns": {
+      "type": "atelier-shipping-returns",
+      "settings": {
+        "color_scheme": "scheme-5"
+      },
+      "blocks": {
+        "processing": {
+          "type": "timing",
+          "settings": {
+            "label": "Processing time",
+            "value": "Usually 1–5 business days before dispatch. Processing can take longer at busy times."
+          }
+        },
+        "delivery": {
+          "type": "timing",
+          "settings": {
+            "label": "Estimated delivery",
+            "value": "Usually 7–20 business days after dispatch. This is an estimate, not a guarantee."
+          }
+        },
+        "tracking": {
+          "type": "timing",
+          "settings": {
+            "label": "Tracking",
+            "value": "When a tracking number is available, we send it by email with your shipping confirmation."
+          }
+        }
+      },
+      "block_order": ["processing", "delivery", "tracking"]
+    },
+    "faq": {
+      "type": "atelier-faq",
+      "blocks": {
+        "orders_shipping": {
+          "type": "question",
+          "settings": {
+            "category": "orders",
+            "question": "What are the shipping times?",
+            "answer": "<p>See the shipping times panel above. Processing and delivery times vary by product, supplier and destination. The times shown are estimates, not guarantees.</p>"
+          }
+        },
+        "orders_split": {
+          "type": "question",
+          "settings": {
+            "category": "orders",
+            "question": "Why did my order arrive in more than one parcel?",
+            "answer": "<p>Items can come from different supplier warehouses, so parts of one order can arrive on different days. Check each tracking link for that parcel.</p>"
+          }
+        },
+        "orders_tracking": {
+          "type": "question",
+          "settings": {
+            "category": "orders",
+            "question": "When will I get a tracking number?",
+            "answer": "<p>When a tracking number is available, we send it by email with your shipping confirmation. If you cannot find it, contact us with your order number.</p>"
+          }
+        },
+        "returns_start": {
+          "type": "question",
+          "settings": {
+            "category": "returns",
+            "question": "How do I ask about a return?",
+            "answer": "<p>Contact us before sending anything back. We will confirm whether your item is eligible and share the next steps.</p>"
+          }
+        },
+        "returns_damaged": {
+          "type": "question",
+          "settings": {
+            "category": "returns",
+            "question": "My order arrived damaged. What should I do?",
+            "answer": "<p>Send us a message with your order number and a photo of the item and packaging. We will look into it and explain the next step.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "orders_shipping",
+        "orders_split",
+        "orders_tracking",
+        "returns_start",
+        "returns_damaged"
+      ],
+      "settings": {
+        "color_scheme": "scheme-1",
+        "open_first": true,
+        "eyebrow": "Questions, answered",
+        "heading": "Shipping and returns questions",
+        "aside_heading": "Need more help?",
+        "aside_text": "<p>Send us a message and we will help with your order.</p>",
+        "aside_link_label": "Contact us",
+        "aside_link": "shopify://pages/contact"
+      }
+    }
+  },
+  "order": ["page_hero", "shipping_returns", "faq"]
+}

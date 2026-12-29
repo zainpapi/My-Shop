@@ -1,6 +1,6 @@
 # Atelier theme setup
 
-This theme is built on Dawn 16.2.0 for the My Shop women’s skincare, body care, clothing, bras and panties store. The theme files are at the repository root. The working branch is `development`.
+This theme is built on Dawn 16.2.0 for the My Shop store for dresses, care items, skincare, body care, clothing, bras and panties. The theme files are at the repository root. The working branch is `development`.
 
 The theme was built and checked locally. It has not been uploaded to, previewed in, or published to a Shopify store.
 
@@ -30,34 +30,46 @@ The custom files are:
 
 ## 2. Create collections
 
-Create these five collections and use these exact handles:
+Create these seven collections and use these exact handles:
 
 | Menu label | Collection title | Handle |
 | --- | --- | --- |
+| Dresses | Dresses | `dresses` |
+| Care Items | Care Items | `care-items` |
 | Skincare | Skincare | `skincare` |
 | Body Care | Body Care | `body-care` |
 | Clothing | Clothing | `clothing` |
 | Bras | Bras | `bras` |
 | Panties | Panties | `panties` |
 
-The category bar in the header finds collections by handle. It uses the collection URL when the collection exists. If a collection is missing, it falls back to the link set in the block, such as `/collections/skincare`. Create the collections before you publish.
+The category bar in the header finds collections by handle. It uses the collection URL when the collection exists. If a collection is missing, it falls back to the link set in the block, such as `/collections/dresses`. Create the collections before you publish.
 
 Use the default `collection` template for these collections. You can edit the collection banner text in the theme editor.
 
+The Dresses and Care items pages show products from the `dresses` and `care-items` collections. If a collection is empty or missing, that product row stays empty until you create the collection and add products.
+
 ## 3. Create pages and assign templates
 
-Create four pages. Use the suggested handles below so the footer links work.
+Create eight pages. Use the suggested handles below so the links work.
 
 | Page | Suggested handle | Template to assign |
 | --- | --- | --- |
 | About | `about` | `page.about` |
+| Dresses | `dresses` | `page.dresses` |
+| Care items | `care-items` | `page.care-items` |
+| Care guide | `care-guide` | `page.care-guide` |
+| Shipping & returns | `shipping-returns` | `page.shipping-returns` |
 | FAQ | `faq` | `page.faq` |
 | Size & fit guide | `size-guide` | `page.size-guide` |
 | Contact | `contact` | `page.contact` |
 
 In Shopify admin, open the page, go to **Theme template** and choose the matching template.
 
-The footer links use `shopify://pages/about`, `shopify://pages/size-guide`, `shopify://pages/faq` and `shopify://pages/contact`. If you use different handles, update the links in **Theme editor → Footer → Help links**.
+The home page uses `templates/index.json`. The shop landing page is at `/collections`. It has a heading, category tiles and the full collection list.
+
+The Dresses and Care items pages use a featured collection section. They look best after you create the `dresses` and `care-items` collections and add products. You can change the sections and text on each page in the theme editor.
+
+The footer links use `shopify://pages/about`, `shopify://pages/care-guide`, `shopify://pages/shipping-returns`, `shopify://pages/size-guide`, `shopify://pages/faq` and `shopify://pages/contact`. If you use different handles, update the links in **Theme editor → Footer → Help links**.
 
 The contact page uses the standard Dawn contact form. Check that the store email address that receives messages is correct. The footer newsletter uses Shopify’s customer form; configure double opt-in or privacy settings as needed for your market.
 
@@ -123,14 +135,18 @@ npm test
 Open the theme editor and select **Customise** on the home page. The home template includes:
 
 - Hero with optional image and two buttons.
-- Category tiles for the five collections or custom links. Each tile can use an image or the built-in CSS artwork.
+- Category tiles for the seven collections or custom links. Each tile can use an image or the built-in CSS artwork.
 - Featured collection or product grid.
+- Values row with four short points.
+- Care guide preview with three cards and a link to the Care guide page.
 - Editorial split section.
 - Three-step routine section.
-- Fit callout with the size guide button.
+- Callout band with the size guide button (or a link to another page, such as Contact).
 - Footer.
 
 Most text, colours, links, images and visibility switches are editable in the theme editor. The hero, category tiles and editorial section fall back to CSS artwork when no image is selected. Add your product and campaign photos before launch.
+
+The Dresses, Care items, Care guide and Shipping & returns pages use the same sections: page heading, care guide, values row, callout band and shipping and returns. Edit their text, cards and links in the theme editor. The care guide cards have a small label, a title, text and one tip per line.
 
 The theme palette is set in **Theme settings → Colours**:
 
@@ -146,15 +162,15 @@ Fonts are Newsreader for headings and Manrope for body text. If the font handles
 
 ## 8. Header and footer menus
 
-The header is the Dawn header with its main menu left empty. The separate **Category bar** section under the header holds Skincare, Body Care, Clothing, Bras and Panties. With no main menu set, Dawn does not show the hamburger or desktop menu links.
+The header is the Dawn header with its main menu left empty. The separate **Category bar** section under the header holds Dresses, Care Items, Skincare, Body Care, Clothing, Bras and Panties. With no main menu set, Dawn does not show the hamburger or desktop menu links.
 
-The footer is the custom **Atelier footer** section. Its Shop column shows the default category links unless you choose a menu. Its Help column shows the page links from the section settings.
+The footer is the custom **Atelier footer** section. Its Shop column shows the seven default category links unless you choose a menu. Its Help column shows About, Care guide, Size & fit guide, Shipping & returns, FAQ and Contact from the section settings.
 
 ## 9. Set shipping times and the returns policy
 
 This is a dropshipping store that uses DSers. Do not promise fast delivery or easy returns in your store text.
 
-The **Shipping and returns** section is included on all product templates and on the FAQ page. It has two clearly marked panels:
+The **Shipping and returns** section is included on all product templates, on the FAQ page, on the Shipping & returns page, and on the Dresses and Care items pages. It has two clearly marked panels:
 
 - **Shipping times** shows editable time rows and a note that the times are estimates, not guarantees.
 - **Returns policy** is a clearly marked placeholder. Replace it before you publish the store.
@@ -167,6 +183,7 @@ To finish the returns policy:
 2. In the theme editor, open the **Shipping and returns** section.
 3. Change the small label from **Returns policy placeholder** to **Returns**.
 4. Replace the placeholder text with a short summary of your real policy and link to the full policy if needed.
+5. Repeat these changes on each product template, the FAQ page, the Shipping & returns page, and the Dresses and Care items pages. Each page has its own copy of this section.
 
 The footer shows store policies when they exist. Check the FAQ return answers too. They should match your final policy.
 
@@ -174,9 +191,10 @@ Product pages and product cards use consistent frames with `contain`, so supplie
 
 ## 10. Launch checks
 
-- Check every collection handle and menu link.
-- Check the four pages and their templates.
+- Check every collection handle and menu link (seven collections).
+- Check the eight pages and their templates, plus `/collections`.
 - Check each product template and metafield.
+- Review the care guide cards against your supplier labels and garments.
 - Check the size guide tables against your supplier and garments.
 - Replace the returns policy placeholder and review every shipping time.
 - Add real product, collection and campaign images.

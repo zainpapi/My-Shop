@@ -1,0 +1,206 @@
+<section class="atelier-care color-{{ section.settings.color_scheme }} gradient">
+  <div class="page-width">
+    {%- if section.settings.eyebrow != blank or section.settings.heading != blank or section.settings.text != blank or section.settings.link_label != blank -%}
+      <header class="atelier-care__header" data-reveal>
+        <div class="atelier-section-head atelier-care__head-copy">
+          {%- if section.settings.eyebrow != blank -%}
+            <p class="atelier-eyebrow">{{ section.settings.eyebrow }}</p>
+          {%- endif -%}
+          {%- if section.settings.heading != blank -%}
+            <h2 class="atelier-section-title">{{ section.settings.heading }}</h2>
+          {%- endif -%}
+          {%- if section.settings.text != blank -%}
+            <div class="atelier-section-copy rte">{{ section.settings.text }}</div>
+          {%- endif -%}
+        </div>
+        {%- if section.settings.link_label != blank and section.settings.link != blank -%}
+          <a href="{{ section.settings.link }}" class="button button--secondary atelier-button atelier-care__header-link">
+            {{ section.settings.link_label }}
+          </a>
+        {%- endif -%}
+      </header>
+    {%- endif -%}
+
+    {%- if section.blocks.size > 0 -%}
+      <ul class="atelier-care__grid" role="list">
+        {%- for block in section.blocks -%}
+          <li
+            class="atelier-care__item"
+            data-reveal
+            style="--reveal-delay: {{ forloop.index0 | times: 70 }}ms;"
+            {{ block.shopify_attributes }}
+          >
+            <article class="atelier-care__card">
+              <header class="atelier-care__card-head">
+                <div class="atelier-care__meta">
+                  <span class="atelier-care__number" aria-hidden="true">
+                    {%- if forloop.index < 10 -%}0{%- endif -%}{{ forloop.index }}
+                  </span>
+                  {%- if block.settings.tag != blank -%}
+                    <p class="atelier-care__tag">{{ block.settings.tag | escape }}</p>
+                  {%- endif -%}
+                </div>
+                {%- if block.settings.title != blank -%}
+                  <h3 class="atelier-care__title">{{ block.settings.title }}</h3>
+                {%- endif -%}
+              </header>
+
+              {%- if block.settings.text != blank -%}
+                <div class="atelier-care__text rte">{{ block.settings.text }}</div>
+              {%- endif -%}
+
+              {%- assign tip_lines = block.settings.tips | strip | newline_to_br | split: '<br />' -%}
+              {%- if tip_lines.size > 0 -%}
+                <ul class="atelier-care__tips" role="list">
+                  {%- for tip in tip_lines -%}
+                    {%- assign tip_text = tip | strip -%}
+                    {%- if tip_text != blank -%}
+                      <li>{{ tip_text | escape }}</li>
+                    {%- endif -%}
+                  {%- endfor -%}
+                </ul>
+              {%- endif -%}
+            </article>
+          </li>
+        {%- endfor -%}
+      </ul>
+    {%- elsif request.design_mode -%}
+      <div class="atelier-editor-hint">
+        <p><strong>Add care cards.</strong> Use the blocks to add a title, text and one tip per line.</p>
+      </div>
+    {%- endif -%}
+
+    {%- if section.settings.note != blank -%}
+      <p class="atelier-care__note">{{ section.settings.note }}</p>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Care guide",
+  "class": "section-atelier-care",
+  "max_blocks": 8,
+  "disabled_on": {
+    "groups": ["header", "footer"]
+  },
+  "settings": [
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Colour",
+      "default": "scheme-1"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Small text above heading",
+      "default": "Care guide"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Keep things in good shape."
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "Text",
+      "default": "<p>Always check the care label on your item first. These notes are a helpful starting point for dresses, intimates, skincare and care items.</p>"
+    },
+    {
+      "type": "text",
+      "id": "link_label",
+      "label": "Header button label"
+    },
+    {
+      "type": "url",
+      "id": "link",
+      "label": "Header button link"
+    },
+    {
+      "type": "textarea",
+      "id": "note",
+      "label": "Note under the cards",
+      "default": "Care labels can differ between suppliers. If the label on your item gives different advice, follow the label."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "care",
+      "name": "Care card",
+      "settings": [
+        {
+          "type": "text",
+          "id": "tag",
+          "label": "Small label",
+          "default": "Dresses"
+        },
+        {
+          "type": "inline_richtext",
+          "id": "title",
+          "label": "Title",
+          "default": "Wash gently, dry with care"
+        },
+        {
+          "type": "richtext",
+          "id": "text",
+          "label": "Text",
+          "default": "<p>Add short care advice for this type of item.</p>"
+        },
+        {
+          "type": "textarea",
+          "id": "tips",
+          "label": "Tips",
+          "info": "Write one tip on each line.",
+          "default": "Turn inside out before washing\nUse a mild detergent\nDry in the shade"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Care guide",
+      "blocks": [
+        {
+          "type": "care",
+          "settings": {
+            "tag": "Dresses",
+            "title": "Wash gently, dry with care",
+            "text": "<p>Always check the care label first. For most dresses, turn the piece inside out, wash cold on a gentle cycle and let it dry in the shade.</p>",
+            "tips": "Turn inside out before washing\nUse a mild, colour-safe detergent\nHang or lay flat to dry\nSteam or iron on a low setting"
+          }
+        },
+        {
+          "type": "care",
+          "settings": {
+            "tag": "Bras & panties",
+            "title": "Protect shape and stretch",
+            "text": "<p>Hand washing is kindest to elastic and lace. If you use a machine, close hooks, place pieces in a wash bag and choose a gentle, cool cycle.</p>",
+            "tips": "Close bra hooks before washing\nUse a mesh wash bag\nSkip fabric softener and bleach\nDry flat, away from direct heat"
+          }
+        },
+        {
+          "type": "care",
+          "settings": {
+            "tag": "Skincare & body",
+            "title": "Store simply, use cleanly",
+            "text": "<p>Keep products in a cool, dry place, out of direct sunlight. Close the lid after each use and keep water out of jars and bottles.</p>",
+            "tips": "Use clean, dry hands\nClose lids straight after use\nKeep products away from direct sun\nCheck the label for the period after opening"
+          }
+        },
+        {
+          "type": "care",
+          "settings": {
+            "tag": "Care items",
+            "title": "Use the right tool",
+            "text": "<p>Use each care item as its label directs. A wash bag, lint brush or fabric shaver helps everyday pieces look their best for longer.</p>",
+            "tips": "Read the item's own care label\nUse wash bags for delicates\nClean brushes and tools as directed\nReplace items when they show wear"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

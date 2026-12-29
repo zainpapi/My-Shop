@@ -1,0 +1,97 @@
+{
+  "sections": {
+    "page_hero": {
+      "type": "atelier-page-hero",
+      "settings": {
+        "color_scheme": "scheme-2",
+        "alignment": "left",
+        "show_rule": true,
+        "eyebrow": "Care guide",
+        "heading": "Keep the things you love in good shape.",
+        "text": "<p>Simple care for dresses, bras and panties, skincare, care items and the pieces you wear most.</p>"
+      }
+    },
+    "care_guide": {
+      "type": "atelier-care-guide",
+      "blocks": {
+        "dresses": {
+          "type": "care",
+          "settings": {
+            "tag": "Dresses",
+            "title": "Wash gently, dry with care",
+            "text": "<p>Always check the care label first. For most dresses, turn the piece inside out, wash cold on a gentle cycle and let it dry in the shade.</p>",
+            "tips": "Turn inside out before washing\nUse a mild, colour-safe detergent\nHang or lay flat to dry\nSteam or iron on a low setting"
+          }
+        },
+        "delicate": {
+          "type": "care",
+          "settings": {
+            "tag": "Delicate fabrics",
+            "title": "Go gently with fine cloth",
+            "text": "<p>Silk, satin, linen and viscose can need extra care. Check the label, wash cool by hand or on a delicate cycle, and do not wring or tumble dry unless the label allows it.</p>",
+            "tips": "Check the label before washing\nUse a mild detergent for delicates\nDo not wring or twist\nDry flat in the shade"
+          }
+        },
+        "bras": {
+          "type": "care",
+          "settings": {
+            "tag": "Bras & panties",
+            "title": "Protect shape and stretch",
+            "text": "<p>Hand washing is kindest to elastic and lace. If you use a machine, close hooks, place pieces in a wash bag and choose a gentle, cool cycle.</p>",
+            "tips": "Close bra hooks before washing\nUse a mesh wash bag\nSkip fabric softener and bleach\nDry flat, away from direct heat"
+          }
+        },
+        "skincare": {
+          "type": "care",
+          "settings": {
+            "tag": "Skincare & body",
+            "title": "Store simply, use cleanly",
+            "text": "<p>Keep products in a cool, dry place, out of direct sunlight. Close the lid after each use and keep water out of jars and bottles.</p>",
+            "tips": "Use clean, dry hands\nClose lids straight after use\nKeep products away from direct sun\nCheck the label for the period after opening"
+          }
+        },
+        "care_items": {
+          "type": "care",
+          "settings": {
+            "tag": "Care items",
+            "title": "Use the right tool",
+            "text": "<p>Use each care item as its label directs. A wash bag, lint brush or fabric shaver helps everyday pieces look their best for longer.</p>",
+            "tips": "Read the item's own care label\nUse wash bags for delicates\nClean brushes and tools as directed\nReplace items when they show wear"
+          }
+        },
+        "storage": {
+          "type": "care",
+          "settings": {
+            "tag": "Storage & travel",
+            "title": "Give pieces room to rest",
+            "text": "<p>Store clean, dry items loosely. Avoid pressing moulded bras under heavy clothes. For travel, use a separate pouch so hooks do not catch other pieces.</p>",
+            "tips": "Store bras flat or nested in a drawer\nKeep knitwear folded\nAir dresses after wearing\nUse a pouch for travel"
+          }
+        }
+      },
+      "block_order": ["dresses", "delicate", "bras", "skincare", "care_items", "storage"],
+      "settings": {
+        "color_scheme": "scheme-1",
+        "eyebrow": "Care, step by step",
+        "heading": "A little care goes a long way.",
+        "text": "<p>Check the care label on each item first. These notes are a helpful starting point, not a replacement for the label.</p>",
+        "note": "Care labels can differ between suppliers. If the label on your item gives different advice, follow the label."
+      }
+    },
+    "callout": {
+      "type": "atelier-fit-callout",
+      "settings": {
+        "color_scheme": "scheme-3",
+        "eyebrow": "Still unsure?",
+        "heading": "Ask us about caring for your item.",
+        "text": "<p>Send us a message with the product name and we will point you to the right care advice.</p>",
+        "open_drawer": false,
+        "button_label": "Contact us",
+        "button_link": "shopify://pages/contact",
+        "secondary_label": "Read the FAQ",
+        "secondary_link": "shopify://pages/faq"
+      }
+    }
+  },
+  "order": ["page_hero", "care_guide", "callout"]
+}

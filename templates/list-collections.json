@@ -1,9 +1,102 @@
 {
   "sections": {
+    "page_hero": {
+      "type": "atelier-page-hero",
+      "settings": {
+        "color_scheme": "scheme-2",
+        "alignment": "left",
+        "show_rule": true,
+        "eyebrow": "Shop",
+        "heading": "Every edit, in one place.",
+        "text": "<p>Browse dresses, care items, skincare, body care, clothing, bras and panties.</p>"
+      }
+    },
+    "categories": {
+      "type": "atelier-category-tiles",
+      "blocks": {
+        "dresses": {
+          "type": "category",
+          "settings": {
+            "title": "Dresses",
+            "collection": "dresses",
+            "link": "shopify://collections/dresses",
+            "blurb": "Soft shapes for simple days.",
+            "tone": "berry"
+          }
+        },
+        "care-items": {
+          "type": "category",
+          "settings": {
+            "title": "Care Items",
+            "collection": "care-items",
+            "link": "shopify://collections/care-items",
+            "blurb": "Tools that help pieces last.",
+            "tone": "dune"
+          }
+        },
+        "skincare": {
+          "type": "category",
+          "settings": {
+            "title": "Skincare",
+            "collection": "skincare",
+            "link": "shopify://collections/skincare",
+            "blurb": "Daily formulas, clearly explained.",
+            "tone": "rose"
+          }
+        },
+        "body-care": {
+          "type": "category",
+          "settings": {
+            "title": "Body Care",
+            "collection": "body-care",
+            "link": "shopify://collections/body-care",
+            "blurb": "Soft textures for everyday rituals.",
+            "tone": "blush"
+          }
+        },
+        "clothing": {
+          "type": "category",
+          "settings": {
+            "title": "Clothing",
+            "collection": "clothing",
+            "link": "shopify://collections/clothing",
+            "blurb": "Soft layers and quiet staples.",
+            "tone": "milk"
+          }
+        },
+        "bras": {
+          "type": "category",
+          "settings": {
+            "title": "Bras",
+            "collection": "bras",
+            "link": "shopify://collections/bras",
+            "blurb": "Find your band, cup and shape.",
+            "tone": "sage"
+          }
+        },
+        "panties": {
+          "type": "category",
+          "settings": {
+            "title": "Panties",
+            "collection": "panties",
+            "link": "shopify://collections/panties",
+            "blurb": "Comfort first, in every cut.",
+            "tone": "plum"
+          }
+        }
+      },
+      "block_order": ["dresses", "care-items", "skincare", "body-care", "clothing", "bras", "panties"],
+      "settings": {
+        "color_scheme": "scheme-1",
+        "eyebrow": "Shop by category",
+        "heading": "Start with what you need.",
+        "description": "<p>Seven edits, one calm place to browse.</p>"
+      }
+    },
     "main": {
       "type": "main-list-collections",
       "settings": {
-        "title": "Collections",
+        "title": "All collections",
         "sort": "alphabetical",
         "image_ratio": "square",
         "columns_desktop": 3,
@@ -11,7 +104,5 @@
       }
     }
   },
-  "order": [
-    "main"
-  ]
+  "order": ["page_hero", "categories", "main"]
 }

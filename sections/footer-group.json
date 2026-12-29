@@ -11,6 +11,8 @@
         "newsletter_text": "Occasional notes on new arrivals, daily routines and fit help.",
         "newsletter_button": "Join",
         "about_link": "shopify://pages/about",
+        "care_guide_link": "shopify://pages/care-guide",
+        "shipping_link": "shopify://pages/shipping-returns",
         "size_guide_link": "shopify://pages/size-guide",
         "faq_link": "shopify://pages/faq",
         "contact_link": "shopify://pages/contact",

@@ -17,7 +17,7 @@
         "announcement-bar-0": {
           "type": "announcement",
           "settings": {
-            "text": "Skin, body and every day",
+            "text": "Dresses, care items and every day",
             "text_alignment": "center",
             "color_scheme": "scheme-4",
             "link": "shopify://collections/all"
@@ -47,6 +47,22 @@
     "category_nav": {
       "type": "category-nav",
       "blocks": {
+        "dresses": {
+          "type": "category",
+          "settings": {
+            "title": "Dresses",
+            "collection": "dresses",
+            "link": "shopify://collections/dresses"
+          }
+        },
+        "care-items": {
+          "type": "category",
+          "settings": {
+            "title": "Care Items",
+            "collection": "care-items",
+            "link": "shopify://collections/care-items"
+          }
+        },
         "skincare": {
           "type": "category",
           "settings": {
@@ -88,7 +104,7 @@
           }
         }
       },
-      "block_order": ["skincare", "body-care", "clothing", "bras", "panties"],
+      "block_order": ["dresses", "care-items", "skincare", "body-care", "clothing", "bras", "panties"],
       "settings": {
         "aria_label": "Shop categories",
         "color_scheme": "scheme-1"

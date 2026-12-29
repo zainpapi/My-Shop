@@ -64,6 +64,8 @@
             {%- endfor -%}
           {%- else -%}
             <li><a href="{{ routes.all_products_collection_url }}">Shop all</a></li>
+            <li><a href="{{ routes.collections_url }}/dresses">Dresses</a></li>
+            <li><a href="{{ routes.collections_url }}/care-items">Care Items</a></li>
             <li><a href="{{ routes.collections_url }}/skincare">Skincare</a></li>
             <li><a href="{{ routes.collections_url }}/body-care">Body Care</a></li>
             <li><a href="{{ routes.collections_url }}/clothing">Clothing</a></li>
@@ -79,8 +81,14 @@
           {%- if section.settings.about_link != blank -%}
             <li><a href="{{ section.settings.about_link }}">About</a></li>
           {%- endif -%}
+          {%- if section.settings.care_guide_link != blank -%}
+            <li><a href="{{ section.settings.care_guide_link }}">Care guide</a></li>
+          {%- endif -%}
           {%- if section.settings.size_guide_link != blank -%}
             <li><a href="{{ section.settings.size_guide_link }}">Size &amp; fit guide</a></li>
+          {%- endif -%}
+          {%- if section.settings.shipping_link != blank -%}
+            <li><a href="{{ section.settings.shipping_link }}">Shipping &amp; returns</a></li>
           {%- endif -%}
           {%- if section.settings.faq_link != blank -%}
             <li><a href="{{ section.settings.faq_link }}">FAQ</a></li>
@@ -164,12 +172,25 @@
       "type": "link_list",
       "id": "footer_menu",
       "label": "Shop menu",
-      "info": "If empty, the five main categories are shown."
+      "info": "If empty, the main categories are shown."
     },
     {
       "type": "url",
       "id": "about_link",
-      "label": "About page"
+      "label": "About page",
+      "default": "shopify://pages/about"
+    },
+    {
+      "type": "url",
+      "id": "care_guide_link",
+      "label": "Care guide page",
+      "default": "shopify://pages/care-guide"
+    },
+    {
+      "type": "url",
+      "id": "shipping_link",
+      "label": "Shipping and returns page",
+      "default": "shopify://pages/shipping-returns"
     },
     {
       "type": "url",

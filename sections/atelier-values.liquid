@@ -1,0 +1,135 @@
+<section class="atelier-values color-{{ section.settings.color_scheme }} gradient">
+  <div class="page-width">
+    {%- if section.settings.eyebrow != blank or section.settings.heading != blank or section.settings.text != blank -%}
+      <header class="atelier-section-head" data-reveal>
+        {%- if section.settings.eyebrow != blank -%}
+          <p class="atelier-eyebrow">{{ section.settings.eyebrow }}</p>
+        {%- endif -%}
+        {%- if section.settings.heading != blank -%}
+          <h2 class="atelier-section-title">{{ section.settings.heading }}</h2>
+        {%- endif -%}
+        {%- if section.settings.text != blank -%}
+          <div class="atelier-section-copy rte">{{ section.settings.text }}</div>
+        {%- endif -%}
+      </header>
+    {%- endif -%}
+
+    {%- if section.blocks.size > 0 -%}
+      <ol class="atelier-values__grid" role="list">
+        {%- for block in section.blocks -%}
+          <li
+            class="atelier-values__item"
+            data-reveal
+            style="--reveal-delay: {{ forloop.index0 | times: 70 }}ms;"
+            {{ block.shopify_attributes }}
+          >
+            <span class="atelier-values__index" aria-hidden="true">
+              {%- if forloop.index < 10 -%}0{%- endif -%}{{ forloop.index }}
+            </span>
+            {%- if block.settings.title != blank -%}
+              <h3 class="atelier-values__title">{{ block.settings.title }}</h3>
+            {%- endif -%}
+            {%- if block.settings.text != blank -%}
+              <div class="atelier-values__text rte">{{ block.settings.text }}</div>
+            {%- endif -%}
+          </li>
+        {%- endfor -%}
+      </ol>
+    {%- elsif request.design_mode -%}
+      <div class="atelier-editor-hint">
+        <p><strong>Add values.</strong> Use the blocks to add a short title and text for each point.</p>
+      </div>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Values row",
+  "class": "section-atelier-values",
+  "max_blocks": 4,
+  "disabled_on": {
+    "groups": ["header", "footer"]
+  },
+  "settings": [
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Colour",
+      "default": "scheme-1"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Small text above heading",
+      "default": "The Atelier way"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "A simple way to shop."
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "Text"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "value",
+      "name": "Value",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Chosen with care"
+        },
+        {
+          "type": "richtext",
+          "id": "text",
+          "label": "Text",
+          "default": "<p>Add a short sentence about this point.</p>"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Values row",
+      "blocks": [
+        {
+          "type": "value",
+          "settings": {
+            "title": "Chosen with care",
+            "text": "<p>Dresses, care items and daily essentials, picked for simple routines and repeat wear.</p>"
+          }
+        },
+        {
+          "type": "value",
+          "settings": {
+            "title": "Fit help, not guesswork",
+            "text": "<p>Size tables, fit notes and a bra size guide help you choose before you buy.</p>"
+          }
+        },
+        {
+          "type": "value",
+          "settings": {
+            "title": "Clear shipping times",
+            "text": "<p>Product pages show estimated processing and delivery times, with a note that they are not guarantees.</p>"
+          }
+        },
+        {
+          "type": "value",
+          "settings": {
+            "title": "Help when you need it",
+            "text": "<p>Send us a message about an order, a product or a size. Your question goes to our email inbox.</p>"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

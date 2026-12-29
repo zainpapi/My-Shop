@@ -8,17 +8,37 @@
         "placeholder_word": "the daily edit",
         "image_caption": "",
         "eyebrow": "The considered edit",
-        "heading": "Skin, body and every day, considered.",
-        "text": "<p>Skincare, body care, clothing and intimates. One calm place to find what you reach for each day.</p>",
-        "primary_label": "Shop skincare",
-        "primary_link": "shopify://collections/skincare",
-        "secondary_label": "Explore bras",
-        "secondary_link": "shopify://collections/bras"
+        "heading": "Dresses, care and every day, considered.",
+        "text": "<p>Dresses, care items, skincare, body care and intimates. One calm place to find what you reach for each day.</p>",
+        "primary_label": "Shop dresses",
+        "primary_link": "shopify://collections/dresses",
+        "secondary_label": "Explore care items",
+        "secondary_link": "shopify://collections/care-items"
       }
     },
     "categories": {
       "type": "atelier-category-tiles",
       "blocks": {
+        "dresses": {
+          "type": "category",
+          "settings": {
+            "title": "Dresses",
+            "collection": "dresses",
+            "link": "shopify://collections/dresses",
+            "blurb": "Soft shapes for simple days.",
+            "tone": "berry"
+          }
+        },
+        "care-items": {
+          "type": "category",
+          "settings": {
+            "title": "Care Items",
+            "collection": "care-items",
+            "link": "shopify://collections/care-items",
+            "blurb": "Tools that help pieces last.",
+            "tone": "dune"
+          }
+        },
         "skincare": {
           "type": "category",
           "settings": {
@@ -70,12 +90,12 @@
           }
         }
       },
-      "block_order": ["skincare", "body-care", "clothing", "bras", "panties"],
+      "block_order": ["dresses", "care-items", "skincare", "body-care", "clothing", "bras", "panties"],
       "settings": {
         "color_scheme": "scheme-1",
         "eyebrow": "Shop by category",
         "heading": "Everything in its place.",
-        "description": "<p>Five edits, one calm place to browse. Start with skin, then find the pieces that go with it.</p>"
+        "description": "<p>Seven edits, one calm place to browse. Start with dresses and care items, then find the pieces that go with them.</p>"
       }
     },
     "featured_collection": {
@@ -106,20 +126,102 @@
         "padding_bottom": 28
       }
     },
+    "values": {
+      "type": "atelier-values",
+      "blocks": {
+        "chosen": {
+          "type": "value",
+          "settings": {
+            "title": "Chosen with care",
+            "text": "<p>Dresses, care items and daily essentials, picked for simple routines and repeat wear.</p>"
+          }
+        },
+        "fit": {
+          "type": "value",
+          "settings": {
+            "title": "Fit help, not guesswork",
+            "text": "<p>Size tables, fit notes and a bra size guide help you choose before you buy.</p>"
+          }
+        },
+        "shipping": {
+          "type": "value",
+          "settings": {
+            "title": "Clear shipping times",
+            "text": "<p>Product pages show estimated processing and delivery times, with a note that they are not guarantees.</p>"
+          }
+        },
+        "help": {
+          "type": "value",
+          "settings": {
+            "title": "Help when you need it",
+            "text": "<p>Send us a message about an order, a product or a size. Your question goes to our email inbox.</p>"
+          }
+        }
+      },
+      "block_order": ["chosen", "fit", "shipping", "help"],
+      "settings": {
+        "color_scheme": "scheme-2",
+        "eyebrow": "The Atelier way",
+        "heading": "A simple way to shop.",
+        "text": ""
+      }
+    },
+    "care_guide": {
+      "type": "atelier-care-guide",
+      "blocks": {
+        "dresses": {
+          "type": "care",
+          "settings": {
+            "tag": "Dresses",
+            "title": "Wash gently, dry with care",
+            "text": "<p>Always check the care label first. For most dresses, turn the piece inside out, wash cold on a gentle cycle and let it dry in the shade.</p>",
+            "tips": "Turn inside out before washing\nUse a mild, colour-safe detergent\nHang or lay flat to dry\nSteam or iron on a low setting"
+          }
+        },
+        "bras": {
+          "type": "care",
+          "settings": {
+            "tag": "Bras & panties",
+            "title": "Protect shape and stretch",
+            "text": "<p>Hand washing is kindest to elastic and lace. If you use a machine, close hooks, place pieces in a wash bag and choose a gentle, cool cycle.</p>",
+            "tips": "Close bra hooks before washing\nUse a mesh wash bag\nSkip fabric softener and bleach\nDry flat, away from direct heat"
+          }
+        },
+        "care_items": {
+          "type": "care",
+          "settings": {
+            "tag": "Care items",
+            "title": "Use the right tool",
+            "text": "<p>Use each care item as its label directs. A wash bag, lint brush or fabric shaver helps everyday pieces look their best for longer.</p>",
+            "tips": "Read the item's own care label\nUse wash bags for delicates\nClean brushes and tools as directed\nReplace items when they show wear"
+          }
+        }
+      },
+      "block_order": ["dresses", "bras", "care_items"],
+      "settings": {
+        "color_scheme": "scheme-1",
+        "eyebrow": "Care guide",
+        "heading": "Keep things in good shape.",
+        "text": "<p>A few simple habits help dresses, intimates, skincare and care items stay in good condition.</p>",
+        "link_label": "Read the full care guide",
+        "link": "shopify://pages/care-guide",
+        "note": "Care labels can differ between suppliers. If the label on your item gives different advice, follow the label."
+      }
+    },
     "editorial": {
       "type": "atelier-editorial",
       "settings": {
-        "color_scheme": "scheme-1",
+        "color_scheme": "scheme-2",
         "layout": "image-right",
         "monogram": "A",
         "eyebrow": "Our approach",
         "heading": "Fewer things. Chosen with care.",
-        "text": "<p>We bring together daily skincare, body care, clothing and intimates in one calm place. Clear product details help you choose well and use what you buy.</p>",
-        "quote": "Care in the details, from formula notes to fit help.",
+        "text": "<p>We bring together dresses, care items, skincare, body care and intimates in one calm place. Clear product details help you choose well and use what you buy.</p>",
+        "quote": "Care in the details, from fabric notes to fit help.",
         "primary_label": "Meet the shop",
         "primary_link": "shopify://pages/about",
-        "secondary_label": "Read our fit guide",
-        "secondary_link": "shopify://pages/size-guide"
+        "secondary_label": "Read our care guide",
+        "secondary_link": "shopify://pages/care-guide"
       }
     },
     "ritual": {
@@ -186,5 +288,14 @@
       }
     }
   },
-  "order": ["hero", "categories", "featured_collection", "editorial", "ritual", "fit_callout"]
+  "order": [
+    "hero",
+    "categories",
+    "featured_collection",
+    "values",
+    "care_guide",
+    "editorial",
+    "ritual",
+    "fit_callout"
+  ]
 }
