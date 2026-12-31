@@ -1,0 +1,85 @@
+{%- comment -%}
+  ZFOR YOU hanging side tabs. Small link tabs fixed to the left or right
+  screen edge. They show on wide screens only.
+{%- endcomment -%}
+{%- liquid
+  assign position = section.settings.position | default: 'left'
+  assign aria_label = section.settings.aria_label | default: 'Quick links'
+-%}
+{%- if section.settings.enabled and section.blocks.size > 0 -%}
+  {{ 'zfy.css' | asset_url | stylesheet_tag }}
+  <nav class="zfy-sidetabs zfy-sidetabs--{{ position }}" aria-label="{{ aria_label | escape }}">
+    {%- for block in section.blocks -%}
+      {%- if block.settings.link != blank -%}
+        <a class="zfy-sidetabs__link" href="{{ block.settings.link }}" {{ block.shopify_attributes }}>
+          {{ block.settings.label | escape }}
+        </a>
+      {%- endif -%}
+    {%- endfor -%}
+  </nav>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "ZFOR YOU side tabs",
+  "class": "section-zfy-side-tabs",
+  "enabled_on": {
+    "groups": ["footer"]
+  },
+  "max_blocks": 5,
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "enabled",
+      "label": "Show the tabs",
+      "default": true
+    },
+    {
+      "type": "select",
+      "id": "position",
+      "label": "Screen edge",
+      "options": [
+        { "value": "left", "label": "Left" },
+        { "value": "right", "label": "Right" }
+      ],
+      "default": "left"
+    },
+    {
+      "type": "text",
+      "id": "aria_label",
+      "label": "Accessible label",
+      "default": "Quick links"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "tab",
+      "name": "Tab",
+      "settings": [
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Label",
+          "default": "New in"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Link"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "ZFOR YOU side tabs",
+      "blocks": [
+        { "type": "tab", "settings": { "label": "New in", "link": "shopify://collections/all" } },
+        { "type": "tab", "settings": { "label": "Shop all", "link": "shopify://collections/all" } },
+        { "type": "tab", "settings": { "label": "Size guide", "link": "shopify://pages/size-guide" } },
+        { "type": "tab", "settings": { "label": "Help", "link": "shopify://pages/faqs" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

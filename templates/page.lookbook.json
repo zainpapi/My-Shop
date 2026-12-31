@@ -1,0 +1,89 @@
+{
+  "sections": {
+    "page_hero": {
+      "type": "zfy-page-hero",
+      "settings": {
+        "tone": "dark",
+        "eyebrow": "Lookbook",
+        "heading": "The lookbook.",
+        "text": "<p>Real fits, real gear. Tap a pin to shop the pieces in each look.</p>"
+      }
+    },
+    "shop_look": {
+      "type": "zfy-shop-look",
+      "blocks": {
+        "pin_1": {
+          "type": "pin",
+          "settings": { "x": 40, "y": 45 }
+        },
+        "pin_2": {
+          "type": "pin",
+          "settings": { "x": 64, "y": 65 }
+        }
+      },
+      "block_order": ["pin_1", "pin_2"],
+      "settings": {
+        "tone": "light",
+        "eyebrow": "Style notes",
+        "heading": "Shop the look",
+        "text": "Pick a product for each pin in the theme editor.",
+        "padding_top": 40,
+        "padding_bottom": 40
+      }
+    },
+    "category_tiles": {
+      "type": "zfy-category-tiles",
+      "blocks": {
+        "tile_1": {
+          "type": "tile",
+          "settings": {
+            "title": "Tops",
+            "text": "Tees and tanks.",
+            "link": "shopify://collections/all",
+            "link_label": "Shop tops"
+          }
+        },
+        "tile_2": {
+          "type": "tile",
+          "settings": {
+            "title": "Bottoms",
+            "text": "Shorts and leggings.",
+            "link": "shopify://collections/all",
+            "link_label": "Shop bottoms"
+          }
+        },
+        "tile_3": {
+          "type": "tile",
+          "settings": {
+            "title": "Accessories",
+            "text": "Gear that keeps up.",
+            "link": "shopify://collections/all",
+            "link_label": "Shop gear"
+          }
+        },
+        "tile_4": {
+          "type": "tile",
+          "settings": {
+            "title": "Sets",
+            "text": "Ready-to-go fits.",
+            "link": "shopify://collections/all",
+            "link_label": "Shop sets"
+          }
+        }
+      },
+      "block_order": ["tile_1", "tile_2", "tile_3", "tile_4"],
+      "settings": {
+        "tone": "subtle",
+        "eyebrow": "Find your fit",
+        "heading": "Shop by category",
+        "intro": "Pick a lane and go.",
+        "view_all_label": "View all collections",
+        "view_all_link": "shopify://collections",
+        "goals_heading": "Shop by goal",
+        "padding_top": 40,
+        "padding_bottom": 40
+      }
+    }
+  },
+  "order": ["page_hero", "shop_look", "category_tiles"]
+}

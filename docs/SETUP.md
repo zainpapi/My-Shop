@@ -204,7 +204,58 @@ Product pages and product cards use consistent frames with `contain`, so supplie
 - Test keyboard use in the header, size drawer, calculator and footer.
 - Review the theme in the Shopify theme editor before publishing.
 
-## 11. Development checks
+## 11. ZFOR YOU storefront (header, footer, home)
+
+The ZFOR YOU layer runs on the same theme as Atelier. It has its own files:
+
+- `assets/zfy.css`, `assets/zfy.js`
+- `sections/zfy-usp-bar.liquid`, `sections/zfy-header.liquid`, `sections/zfy-footer.liquid`
+- `sections/zfy-hero-stage.liquid`, `sections/zfy-product-carousel.liquid`, `sections/zfy-editorial-carousel.liquid`, `sections/zfy-image-text.liquid`, `sections/zfy-seo-links.liquid`
+- `snippets/zfy-icons.liquid`, `snippets/zfy-mega-menu.liquid`, `snippets/zfy-product-card.liquid`, `snippets/zfy-editorial-card.liquid`
+
+The header and footer groups (`sections/header-group.json`, `sections/footer-group.json`) and the home template (`templates/index.json`) now use these sections. Other pages (product, collection, Atelier pages) still use their existing templates.
+
+### Fonts
+
+`layout/theme.liquid` loads Anton (headings) and Inter (body text) from Google Fonts. The ZFOR YOU colours, spacing and type sizes are set in `assets/zfy.css` under `:root` as `--zfy-*` tokens. Change the main colour, the accent, the spacing or the radii there.
+
+### Menus
+
+1. In Shopify admin, go to **Content → Menus**.
+2. Create a menu, for example **Main menu**, with top-level items and sub-items. A top-level item with sub-items opens the mega menu on desktop and an accordion on mobile.
+3. Create a menu for each footer column if you want custom links.
+4. In the theme editor, open **Header → ZFOR YOU header** and choose the main menu. If it is empty, two fallback links show (Shop all, Collections).
+5. Open **Footer → ZFOR YOU footer** and choose the three column menus. If a menu is empty, the footer shows safe fallback links to existing pages and collections.
+
+### Mega menu tiles
+
+In **Header → ZFOR YOU header**, add **Mega menu tile** blocks. Set **Menu title to show under** to the exact title of a top-level menu item. Add an image (3:2 works best), a title and a link. Tiles without an image show a dark tile with the title.
+
+### USP bar
+
+In **Header → ZFOR YOU USP bar**, edit up to five messages. Each message can have an optional link. When there are two or more messages, they rotate every 4.5 seconds and pause on hover or focus. They do not rotate when the visitor has reduced motion on.
+
+### Home page
+
+`templates/index.json` has these sections, in order:
+
+- **ZFOR YOU hero stage** – full-height hero with an optional desktop image, mobile image, heading, text, two buttons and up to three banner tiles. With no image, a built-in dark artwork shows.
+- **ZFOR YOU product carousel** – products from a collection (All products by default), with quick add.
+- **ZFOR YOU edit carousel** – cards with optional tabs. Cards with the same **Tab label** share one tab. Leave all labels blank for no tabs.
+- **ZFOR YOU image with text** – image or built-in artwork with text, a button and light, grey or black background.
+- **ZFOR YOU edit carousel (Guides / Help)** – the same card carousel with two tabs.
+- **ZFOR YOU link grid** – a 2-column (mobile) or 4-column (desktop) grid of links to pages.
+
+All text, images, links and spacing are editable in the theme editor. Home section links point to `shopify://collections/all`, `shopify://collections` and the existing pages (`about`, `size-guide`, `care-guide`, `shipping-returns`, `faq`, `contact`). Change them if your handles differ.
+
+### Before launch
+
+- Assign a main menu in the header and menus in the footer.
+- Add images to the hero, banner tiles, editorial cards and the image-with-text section.
+- Check that the All products collection has products. If the store has none, the product carousel stays empty.
+- Review the home page, header and footer in the theme editor and on a phone.
+
+## 12. Development checks
 
 ```bash
 npm test

@@ -1,0 +1,214 @@
+{%- comment -%}
+  ZFOR YOU shop the look. A large image with product pins. A pin opens a
+  small product card with name, price and a link to the product page.
+{%- endcomment -%}
+{%- liquid
+  assign tone = section.settings.tone | default: 'dark'
+  assign heading = section.settings.heading | default: 'Shop the look'
+  assign image = section.settings.image
+  assign image_alt = section.settings.image_alt | default: heading | strip_html
+  assign pin_blocks = section.blocks | where: 'type', 'pin'
+-%}
+<section
+  class="zfy-section zfy-look{% if tone != 'light' %} zfy-section--{{ tone }}{% endif %}"
+  style="--zfy-pad-top: {{ section.settings.padding_top }}px; --zfy-pad-bottom: {{ section.settings.padding_bottom }}px;"
+  aria-label="{{ heading | escape }}"
+>
+  <div class="zfy-container" data-zfy-look data-zfy-reveal="fade">
+    <div class="zfy-section__head">
+      <div>
+        {%- if section.settings.eyebrow != blank -%}
+          <p class="zfy-section__eyebrow">{{ section.settings.eyebrow | escape }}</p>
+        {%- endif -%}
+        <h2 class="zfy-section__title">{{ heading | escape }}</h2>
+        {%- if section.settings.text != blank -%}
+          <p class="zfy-section__intro">{{ section.settings.text | escape }}</p>
+        {%- endif -%}
+      </div>
+    </div>
+
+    <div class="zfy-look__stage">
+      {%- if image != blank -%}
+        {{
+          image
+          | image_url: width: 2400
+          | image_tag:
+            loading: 'lazy',
+            widths: '600,900,1200,1600,2000,2400',
+            sizes: '100vw',
+            alt: image_alt
+        }}
+      {%- else -%}
+        <span class="zfy-look__placeholder" aria-hidden="true"></span>
+      {%- endif -%}
+
+      {%- for block in pin_blocks -%}
+        {%- assign pin_product = block.settings.product -%}
+        {%- if pin_product != blank -%}
+          {%- assign pop_id = 'zfy-look-pop-' | append: block.id -%}
+          <button
+            type="button"
+            class="zfy-look__pin"
+            data-zfy-pin
+            aria-controls="{{ pop_id }}"
+            aria-expanded="false"
+            style="--x: {{ block.settings.x }}%; --y: {{ block.settings.y }}%;"
+            {{ block.shopify_attributes }}
+          >
+            {%- render 'zfy-icons', icon: 'plus' -%}
+            <span class="visually-hidden">Show {{ pin_product.title | escape }}</span>
+          </button>
+          <div class="zfy-look__pop" id="{{ pop_id }}" hidden>
+            {%- if pin_product.featured_image != blank -%}
+              {{
+                pin_product.featured_image
+                | image_url: width: 240
+                | image_tag:
+                  loading: 'lazy',
+                  widths: '120,180,240',
+                  sizes: '80px',
+                  alt: pin_product.featured_image.alt | default: pin_product.title | strip_html
+              }}
+            {%- endif -%}
+            <div class="zfy-look__popbody">
+              <p class="zfy-look__poptitle">{{ pin_product.title | escape }}</p>
+              <span class="zfy-look__popprice">
+                {%- if pin_product.price_varies -%}
+                  From {{ pin_product.price_min | money }}
+                {%- else -%}
+                  {{ pin_product.price | money }}
+                {%- endif -%}
+              </span>
+              <a class="zfy-look__poplink" href="{{ pin_product.url }}">View product</a>
+            </div>
+            <button type="button" class="zfy-look__popclose" data-zfy-pop-close>
+              {%- render 'zfy-icons', icon: 'close' -%}
+              <span class="visually-hidden">Close product card</span>
+            </button>
+          </div>
+        {%- elsif request.design_mode -%}
+          <p class="zfy-section__note" {{ block.shopify_attributes }}>Choose a product for this pin.</p>
+        {%- endif -%}
+      {%- endfor -%}
+    </div>
+
+    {%- if pin_blocks.size == 0 and request.design_mode -%}
+      <p class="zfy-section__note">Add pin blocks and choose a product for each one.</p>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "ZFOR YOU shop the look",
+  "class": "section-zfy-shop-look",
+  "disabled_on": {
+    "groups": ["header", "footer"]
+  },
+  "max_blocks": 8,
+  "settings": [
+    {
+      "type": "select",
+      "id": "tone",
+      "label": "Background",
+      "options": [
+        { "value": "light", "label": "White" },
+        { "value": "subtle", "label": "Light grey" },
+        { "value": "dark", "label": "Black" }
+      ],
+      "default": "dark"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Look image"
+    },
+    {
+      "type": "text",
+      "id": "image_alt",
+      "label": "Image description",
+      "info": "Describe the image for screen readers. If empty, the heading is used."
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Small text above heading",
+      "default": "Style notes"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Shop the look"
+    },
+    {
+      "type": "text",
+      "id": "text",
+      "label": "Short text",
+      "default": "Tap a pin to see the product and the price."
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Top spacing",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Bottom spacing",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "default": 40
+    }
+  ],
+  "blocks": [
+    {
+      "type": "pin",
+      "name": "Product pin",
+      "settings": [
+        {
+          "type": "product",
+          "id": "product",
+          "label": "Product"
+        },
+        {
+          "type": "range",
+          "id": "x",
+          "label": "Pin position from left",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "unit": "%",
+          "default": 50
+        },
+        {
+          "type": "range",
+          "id": "y",
+          "label": "Pin position from top",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "unit": "%",
+          "default": 50
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "ZFOR YOU shop the look",
+      "blocks": [
+        { "type": "pin", "settings": { "x": 40, "y": 45 } },
+        { "type": "pin", "settings": { "x": 64, "y": 65 } }
+      ]
+    }
+  ]
+}
+{% endschema %}

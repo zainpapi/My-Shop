@@ -3,24 +3,194 @@
   "type": "footer",
   "sections": {
     "footer": {
-      "type": "atelier-footer",
+      "type": "zfy-footer",
       "settings": {
-        "color_scheme": "scheme-4",
+        "brand_text": "ZFOR YOU",
+        "heading_1": "Shop",
+        "menu_1": "",
+        "heading_2": "Help",
+        "menu_2": "",
+        "heading_3": "Explore",
+        "menu_3": "",
         "newsletter_enable": true,
-        "newsletter_heading": "Notes from the atelier",
-        "newsletter_text": "Occasional notes on new arrivals, daily routines and fit help.",
-        "newsletter_button": "Join",
-        "about_link": "shopify://pages/about",
-        "care_guide_link": "shopify://pages/care-guide",
-        "shipping_link": "shopify://pages/shipping-returns",
-        "size_guide_link": "shopify://pages/size-guide",
-        "faq_link": "shopify://pages/faq",
-        "contact_link": "shopify://pages/contact",
-        "show_social": true,
-        "show_policy": true,
-        "show_payment": true
+        "newsletter_heading": "Join the list",
+        "newsletter_text": "Early access to new drops, restocks and training notes.",
+        "newsletter_button": "Sign up",
+        "social_instagram": "",
+        "social_tiktok": "",
+        "social_youtube": "",
+        "social_facebook": "",
+        "show_payment": true,
+        "show_policy": true
+      }
+    },
+    "side_tabs": {
+      "type": "zfy-side-tabs",
+      "blocks": {
+        "tab_1": {
+          "type": "tab",
+          "settings": {
+            "label": "New in",
+            "link": "shopify://collections/all"
+          }
+        },
+        "tab_2": {
+          "type": "tab",
+          "settings": {
+            "label": "Shop all",
+            "link": "shopify://collections/all"
+          }
+        },
+        "tab_3": {
+          "type": "tab",
+          "settings": {
+            "label": "Lookbook",
+            "link": "shopify://pages/lookbook"
+          }
+        },
+        "tab_4": {
+          "type": "tab",
+          "settings": {
+            "label": "Size guide",
+            "link": "shopify://pages/size-guide"
+          }
+        },
+        "tab_5": {
+          "type": "tab",
+          "settings": {
+            "label": "Help",
+            "link": "shopify://pages/faqs"
+          }
+        }
+      },
+      "block_order": [
+        "tab_1",
+        "tab_2",
+        "tab_3",
+        "tab_4",
+        "tab_5"
+      ],
+      "settings": {
+        "enabled": true,
+        "position": "left",
+        "aria_label": "Quick links"
+      }
+    },
+    "floating_actions": {
+      "type": "zfy-floating-actions",
+      "blocks": {
+        "link_1": {
+          "type": "link",
+          "settings": {
+            "label": "Size guide",
+            "link": "shopify://pages/size-guide"
+          }
+        },
+        "link_2": {
+          "type": "link",
+          "settings": {
+            "label": "Shipping & returns",
+            "link": "shopify://pages/shipping-returns"
+          }
+        },
+        "link_3": {
+          "type": "link",
+          "settings": {
+            "label": "FAQ",
+            "link": "shopify://pages/faqs"
+          }
+        },
+        "link_4": {
+          "type": "link",
+          "settings": {
+            "label": "Contact us",
+            "link": "shopify://pages/contact"
+          }
+        },
+        "link_5": {
+          "type": "link",
+          "settings": {
+            "label": "Lookbook",
+            "link": "shopify://pages/lookbook"
+          }
+        }
+      },
+      "block_order": [
+        "link_1",
+        "link_2",
+        "link_3",
+        "link_4",
+        "link_5"
+      ],
+      "settings": {
+        "show_help": true,
+        "help_label": "Help",
+        "help_heading": "Need a hand?",
+        "help_text": "Quick links to sizes, shipping and answers.",
+        "show_top": true
+      }
+    },
+    "side_popup": {
+      "type": "zfy-side-popup",
+      "settings": {
+        "enabled": true,
+        "side": "right",
+        "delay": 5,
+        "dismiss_days": 7,
+        "tag": "Just for you",
+        "heading": "Get 10% off your first order",
+        "text": "Join the list for early access to new drops, restocks and training notes.",
+        "code": "",
+        "button_label": "Shop new drops",
+        "button_link": "shopify://collections/all"
+      }
+    },
+    "social_proof": {
+      "type": "zfy-social-proof",
+      "blocks": {
+        "sale_1": {
+          "type": "sale",
+          "settings": {
+            "title": "Someone in London",
+            "product_text": "Training Tee",
+            "time": "2 minutes ago"
+          }
+        },
+        "sale_2": {
+          "type": "sale",
+          "settings": {
+            "title": "Someone in Manchester",
+            "product_text": "Everyday Set",
+            "time": "6 minutes ago"
+          }
+        },
+        "sale_3": {
+          "type": "sale",
+          "settings": {
+            "title": "Someone in Dublin",
+            "product_text": "Core Shorts",
+            "time": "12 minutes ago"
+          }
+        }
+      },
+      "block_order": [
+        "sale_1",
+        "sale_2",
+        "sale_3"
+      ],
+      "settings": {
+        "enabled": true,
+        "position": "left",
+        "interval": 16,
+        "show_seconds": 7
       }
     }
   },
-  "order": ["footer"]
+  "order": [
+    "footer",
+    "side_tabs",
+    "floating_actions",
+    "side_popup",
+    "social_proof"
+  ]
 }

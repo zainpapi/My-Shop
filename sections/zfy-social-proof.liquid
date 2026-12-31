@@ -1,0 +1,169 @@
+{%- comment -%}
+  ZFOR YOU social proof note. A small note in the corner that shows approved
+  messages on a timer. Each message is text that you write in the theme
+  editor. It is not based on live orders.
+{%- endcomment -%}
+{%- if section.settings.enabled and section.blocks.size > 0 -%}
+  {{ 'zfy.css' | asset_url | stylesheet_tag }}
+  <div
+    class="zfy-proof{% if section.settings.position == 'right' %} zfy-proof--right{% endif %}"
+    data-zfy-proof
+    data-interval="{{ section.settings.interval }}"
+    data-show-seconds="{{ section.settings.show_seconds }}"
+    role="status"
+    aria-live="polite"
+    aria-atomic="true"
+  >
+    <button type="button" class="zfy-proof__close" data-zfy-proof-close>
+      {%- render 'zfy-icons', icon: 'close' -%}
+      <span class="visually-hidden">Close note</span>
+    </button>
+    {%- for block in section.blocks -%}
+      {%- liquid
+        assign proof_product = block.settings.product
+        assign proof_image = block.settings.image
+        if proof_image == blank and proof_product != blank
+          assign proof_image = proof_product.featured_image
+        endif
+        assign proof_title = block.settings.title | default: 'Someone in your city'
+        assign proof_product_text = block.settings.product_text
+        if proof_product_text == blank and proof_product != blank
+          assign proof_product_text = proof_product.title
+        endif
+      -%}
+      <div class="zfy-proof__item" data-zfy-proof-item hidden {{ block.shopify_attributes }}>
+        {%- if proof_image != blank -%}
+          {{
+            proof_image
+            | image_url: width: 160
+            | image_tag:
+              loading: 'lazy',
+              widths: '80,120,160',
+              sizes: '52px',
+              alt: proof_product.title | default: 'Product' | escape
+          }}
+        {%- endif -%}
+        <div class="zfy-proof__body">
+          <span class="zfy-proof__title">
+            {%- if proof_product != blank -%}
+              <a href="{{ proof_product.url }}">{{ proof_title | escape }}</a>
+            {%- else -%}
+              {{ proof_title | escape }}
+            {%- endif -%}
+          </span>
+          {%- if proof_product_text != blank -%}
+            <span class="zfy-proof__product">Just bought the {{ proof_product_text | escape }}</span>
+          {%- endif -%}
+          {%- if block.settings.time != blank -%}
+            <span class="zfy-proof__meta">{{ block.settings.time | escape }}</span>
+          {%- endif -%}
+        </div>
+      </div>
+    {%- endfor -%}
+  </div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "ZFOR YOU social proof",
+  "class": "section-zfy-social-proof",
+  "enabled_on": {
+    "groups": ["footer"]
+  },
+  "max_blocks": 10,
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "enabled",
+      "label": "Show the note",
+      "default": true
+    },
+    {
+      "type": "select",
+      "id": "position",
+      "label": "Screen corner",
+      "options": [
+        { "value": "left", "label": "Bottom left" },
+        { "value": "right", "label": "Bottom right" }
+      ],
+      "default": "left"
+    },
+    {
+      "type": "range",
+      "id": "interval",
+      "label": "Time between notes",
+      "min": 10,
+      "max": 40,
+      "step": 2,
+      "unit": "s",
+      "default": 16
+    },
+    {
+      "type": "range",
+      "id": "show_seconds",
+      "label": "Time each note stays",
+      "min": 4,
+      "max": 12,
+      "step": 1,
+      "unit": "s",
+      "default": 7
+    }
+  ],
+  "blocks": [
+    {
+      "type": "sale",
+      "name": "Note",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Who",
+          "default": "Someone in London"
+        },
+        {
+          "type": "text",
+          "id": "product_text",
+          "label": "Product name",
+          "default": "Training Tee",
+          "info": "If empty, the chosen product title is used."
+        },
+        {
+          "type": "text",
+          "id": "time",
+          "label": "Time text",
+          "default": "2 minutes ago"
+        },
+        {
+          "type": "product",
+          "id": "product",
+          "label": "Product link and image (optional)"
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image (optional)"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "ZFOR YOU social proof",
+      "blocks": [
+        {
+          "type": "sale",
+          "settings": { "title": "Someone in London", "product_text": "Training Tee", "time": "2 minutes ago" }
+        },
+        {
+          "type": "sale",
+          "settings": { "title": "Someone in Manchester", "product_text": "Everyday Set", "time": "6 minutes ago" }
+        },
+        {
+          "type": "sale",
+          "settings": { "title": "Someone in Dublin", "product_text": "Core Shorts", "time": "12 minutes ago" }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

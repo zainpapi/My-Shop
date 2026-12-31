@@ -1,0 +1,223 @@
+{%- liquid
+  assign desktop_image = section.settings.desktop_image
+  assign mobile_image = section.settings.mobile_image
+  assign hero_image = desktop_image | default: mobile_image
+  assign heading = section.settings.heading | default: 'Built for your next session'
+  assign alt = section.settings.image_alt | default: heading | strip_html
+  assign banner_blocks = section.blocks | where: 'type', 'banner'
+-%}
+{{ 'zfy.css' | asset_url | stylesheet_tag }}
+
+<section class="zfy-stage" aria-label="{{ heading | escape }}">
+  {%- if hero_image != blank -%}
+    <picture class="zfy-stage__media">
+      {%- if mobile_image != blank -%}
+        <source
+          media="(max-width: 749px)"
+          srcset="{{ mobile_image | image_url: width: 750 }} 750w, {{ mobile_image | image_url: width: 1100 }} 1100w"
+          sizes="100vw"
+        >
+      {%- endif -%}
+      {{
+        hero_image
+        | image_url: width: 2400
+        | image_tag:
+          loading: 'eager',
+          fetchpriority: 'high',
+          widths: '750,1100,1500,1800,2200,2400',
+          sizes: '100vw',
+          alt: alt
+      }}
+    </picture>
+  {%- else -%}
+    <div class="zfy-stage__placeholder" aria-hidden="true"></div>
+  {%- endif -%}
+
+  <div class="zfy-stage__inner">
+    <div class="zfy-stage__copy" data-zfy-reveal="hero">
+      {%- if section.settings.eyebrow != blank -%}
+        <p class="zfy-stage__eyebrow">{{ section.settings.eyebrow | escape }}</p>
+      {%- endif -%}
+      <h1 class="zfy-stage__heading">{{ heading | escape }}</h1>
+      {%- if section.settings.text != blank -%}
+        <p class="zfy-stage__text">{{ section.settings.text | escape | newline_to_br }}</p>
+      {%- endif -%}
+      {%- if section.settings.primary_label != blank or section.settings.secondary_label != blank -%}
+        <div class="zfy-stage__actions">
+          {%- if section.settings.primary_label != blank and section.settings.primary_link != blank -%}
+            <a class="zfy-btn zfy-btn--light" href="{{ section.settings.primary_link }}">
+              {{ section.settings.primary_label | escape }}
+            </a>
+          {%- endif -%}
+          {%- if section.settings.secondary_label != blank and section.settings.secondary_link != blank -%}
+            <a class="zfy-btn zfy-btn--ghost-light" href="{{ section.settings.secondary_link }}">
+              {{ section.settings.secondary_label | escape }}
+            </a>
+          {%- endif -%}
+        </div>
+      {%- endif -%}
+    </div>
+
+    {%- if banner_blocks.size > 0 -%}
+      <div class="zfy-stage__banners" data-zfy-reveal="hero">
+        {%- for block in banner_blocks limit: 3 -%}
+          {%- assign banner_title = block.settings.title | default: 'Shop the edit' -%}
+          {%- assign banner_alt = block.settings.image.alt | default: banner_title | strip_html -%}
+          {%- if block.settings.link != blank -%}
+            <a class="zfy-banner" href="{{ block.settings.link }}" {{ block.shopify_attributes }}>
+          {%- else -%}
+            <div class="zfy-banner" {{ block.shopify_attributes }}>
+          {%- endif -%}
+            {%- if block.settings.image != blank -%}
+              {{
+                block.settings.image
+                | image_url: width: 800
+                | image_tag:
+                  loading: 'lazy',
+                  widths: '300,450,600,800',
+                  sizes: '(min-width: 1024px) 268px, 50vw',
+                  alt: banner_alt
+              }}
+            {%- endif -%}
+            <span class="zfy-banner__body">
+              <span class="zfy-banner__title">{{ banner_title | escape }}</span>
+              {%- if block.settings.text != blank -%}
+                <span class="zfy-banner__text">{{ block.settings.text | escape }}</span>
+              {%- endif -%}
+              {%- if block.settings.link != blank and block.settings.link_label != blank -%}
+                <span class="zfy-banner__cta">{{ block.settings.link_label | escape }}</span>
+              {%- endif -%}
+            </span>
+          {%- if block.settings.link != blank -%}
+            </a>
+          {%- else -%}
+            </div>
+          {%- endif -%}
+        {%- endfor -%}
+      </div>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "ZFOR YOU hero stage",
+  "class": "section-zfy-hero",
+  "disabled_on": {
+    "groups": ["header", "footer"]
+  },
+  "max_blocks": 3,
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "desktop_image",
+      "label": "Desktop image",
+      "info": "If empty, a built-in dark artwork shows."
+    },
+    {
+      "type": "image_picker",
+      "id": "mobile_image",
+      "label": "Mobile image",
+      "info": "Optional. Used below 750 px wide."
+    },
+    {
+      "type": "text",
+      "id": "image_alt",
+      "label": "Image description",
+      "info": "Describe the image for screen readers. If empty, the heading is used."
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Small text above heading",
+      "default": "New season"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Built for your next session"
+    },
+    {
+      "type": "textarea",
+      "id": "text",
+      "label": "Text",
+      "default": "Training fits, daily care and gear that keeps up. Find your next favourite here."
+    },
+    {
+      "type": "text",
+      "id": "primary_label",
+      "label": "Primary button label",
+      "default": "Shop all"
+    },
+    {
+      "type": "url",
+      "id": "primary_link",
+      "label": "Primary button link"
+    },
+    {
+      "type": "text",
+      "id": "secondary_label",
+      "label": "Secondary button label",
+      "default": "See collections"
+    },
+    {
+      "type": "url",
+      "id": "secondary_link",
+      "label": "Secondary button link"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "banner",
+      "name": "Banner tile",
+      "limit": 3,
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Shop the edit"
+        },
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Text",
+          "default": "Fresh styles for the week."
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Link"
+        },
+        {
+          "type": "text",
+          "id": "link_label",
+          "label": "Link label",
+          "default": "Shop now"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "ZFOR YOU hero stage",
+      "blocks": [
+        {
+          "type": "banner",
+          "settings": { "title": "New drops", "text": "Fresh styles for the week.", "link": "shopify://collections/all", "link_label": "Shop now" }
+        },
+        {
+          "type": "banner",
+          "settings": { "title": "Every edit", "text": "Browse all collections.", "link": "shopify://collections", "link_label": "View collections" }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

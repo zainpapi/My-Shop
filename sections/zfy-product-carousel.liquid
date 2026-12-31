@@ -1,0 +1,155 @@
+{%- liquid
+  assign collection_handle = section.settings.collection
+  if collection_handle == blank
+    assign collection_handle = 'all'
+  endif
+  assign zfy_collection = collections[collection_handle]
+  assign zfy_products = zfy_collection.products
+  assign limit = section.settings.products_to_show | default: 10
+  assign tone = section.settings.tone | default: 'light'
+  assign view_all_link = section.settings.view_all_link
+  if view_all_link == blank and zfy_collection != blank
+    assign view_all_link = zfy_collection.url
+  endif
+-%}
+{{ 'zfy.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'product-form.js' | asset_url }}" defer="defer"></script>
+
+<section
+  class="zfy-section zfy-product-carousel{% if tone != 'light' %} zfy-section--{{ tone }}{% endif %}"
+  style="--zfy-pad-top: {{ section.settings.padding_top }}px; --zfy-pad-bottom: {{ section.settings.padding_bottom }}px;"
+  aria-label="{{ section.settings.heading | default: 'Products' | escape }}"
+>
+  <div class="zfy-container" data-zfy-carousel>
+    <div class="zfy-section__head">
+      <div>
+        {%- if section.settings.eyebrow != blank -%}
+          <p class="zfy-section__eyebrow">{{ section.settings.eyebrow | escape }}</p>
+        {%- endif -%}
+        {%- if section.settings.heading != blank -%}
+          <h2 class="zfy-section__title">{{ section.settings.heading | escape }}</h2>
+        {%- endif -%}
+      </div>
+      <div class="zfy-section__controls">
+        {%- if section.settings.view_all_label != blank and view_all_link != blank -%}
+          <a class="zfy-section__viewall" href="{{ view_all_link }}">{{ section.settings.view_all_label | escape }}</a>
+        {%- endif -%}
+        {%- if zfy_products.size > 2 -%}
+          <button type="button" class="zfy-carousel-btn zfy-carousel-btn--prev" data-zfy-prev aria-label="Previous products">
+            {%- render 'zfy-icons', icon: 'arrow-right' -%}
+          </button>
+          <button type="button" class="zfy-carousel-btn" data-zfy-next aria-label="Next products">
+            {%- render 'zfy-icons', icon: 'arrow-right' -%}
+          </button>
+        {%- endif -%}
+      </div>
+    </div>
+
+    {%- if zfy_products.size > 0 -%}
+      <div class="zfy-product-track" data-zfy-track role="list">
+        {%- for product in zfy_products limit: limit -%}
+          <div role="listitem">
+            {%- render 'zfy-product-card', product: product, section_id: section.id, quick_add: section.settings.quick_add, lazy: true -%}
+          </div>
+        {%- endfor -%}
+      </div>
+    {%- elsif request.design_mode -%}
+      <p class="zfy-section__note">
+        No products to show. Choose a collection with products in the theme editor, or add products to this collection.
+      </p>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "ZFOR YOU product carousel",
+  "class": "section-zfy-product-carousel",
+  "disabled_on": {
+    "groups": ["header", "footer"]
+  },
+  "settings": [
+    {
+      "type": "select",
+      "id": "tone",
+      "label": "Background",
+      "options": [
+        { "value": "light", "label": "White" },
+        { "value": "subtle", "label": "Light grey" },
+        { "value": "dark", "label": "Black" }
+      ],
+      "default": "light"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Small text above heading",
+      "default": "Shop the edit"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Best of ZFOR YOU"
+    },
+    {
+      "type": "collection",
+      "id": "collection",
+      "label": "Collection",
+      "info": "If empty, the All products collection is used."
+    },
+    {
+      "type": "range",
+      "id": "products_to_show",
+      "label": "Maximum products",
+      "min": 2,
+      "max": 20,
+      "step": 1,
+      "default": 10
+    },
+    {
+      "type": "checkbox",
+      "id": "quick_add",
+      "label": "Show quick add",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "view_all_label",
+      "label": "View all label",
+      "default": "View all"
+    },
+    {
+      "type": "url",
+      "id": "view_all_link",
+      "label": "View all link",
+      "info": "If empty, the collection link is used."
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Top spacing",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Bottom spacing",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "default": 24
+    }
+  ],
+  "presets": [
+    {
+      "name": "ZFOR YOU product carousel"
+    }
+  ]
+}
+{% endschema %}

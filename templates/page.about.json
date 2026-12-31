@@ -1,14 +1,12 @@
 {
   "sections": {
     "page_hero": {
-      "type": "atelier-page-hero",
+      "type": "zfy-page-hero",
       "settings": {
-        "color_scheme": "scheme-2",
-        "alignment": "left",
-        "show_rule": true,
+        "tone": "dark",
         "eyebrow": "About",
-        "heading": "Dresses, care items and daily essentials, considered.",
-        "text": "<p>A calm place to shop for dresses, care items, skincare, body care and intimates.</p>"
+        "heading": "Built for your next session.",
+        "text": "<p>Training fits, daily care and gear that keeps up. This is the ZFOR YOU story.</p>"
       }
     },
     "story": {

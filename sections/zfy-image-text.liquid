@@ -1,0 +1,132 @@
+{%- liquid
+  assign tone = section.settings.tone | default: 'light'
+  assign heading = section.settings.heading | default: 'Made to move with you'
+  assign alt = section.settings.image.alt | default: heading | strip_html
+-%}
+{{ 'zfy.css' | asset_url | stylesheet_tag }}
+
+<section
+  class="zfy-imagetext{% if tone != 'light' %} zfy-imagetext--{{ tone }}{% endif %}{% if section.settings.reverse %} zfy-imagetext--reverse{% endif %}"
+  style="--zfy-pad-top: {{ section.settings.padding_top }}px; --zfy-pad-bottom: {{ section.settings.padding_bottom }}px;"
+  aria-label="{{ heading | escape }}"
+>
+  <div class="zfy-imagetext__inner">
+    <div class="zfy-imagetext__media" data-zfy-reveal="asset">
+      {%- if section.settings.image != blank -%}
+        {{
+          section.settings.image
+          | image_url: width: 1200
+          | image_tag:
+            loading: 'lazy',
+            widths: '450,600,800,1000,1200',
+            sizes: '(min-width: 1024px) 50vw, 100vw',
+            alt: alt
+        }}
+      {%- else -%}
+        <span class="zfy-imagetext__placeholder" aria-hidden="true"></span>
+      {%- endif -%}
+    </div>
+
+    <div class="zfy-imagetext__content">
+      {%- if section.settings.eyebrow != blank -%}
+        <p class="zfy-imagetext__eyebrow">{{ section.settings.eyebrow | escape }}</p>
+      {%- endif -%}
+      <h2 class="zfy-imagetext__heading">{{ heading | escape }}</h2>
+      {%- if section.settings.text != blank -%}
+        <p class="zfy-imagetext__text">{{ section.settings.text | escape | newline_to_br }}</p>
+      {%- endif -%}
+      {%- if section.settings.button_label != blank and section.settings.link != blank -%}
+        <a class="zfy-btn" href="{{ section.settings.link }}">{{ section.settings.button_label | escape }}</a>
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "ZFOR YOU image with text",
+  "class": "section-zfy-imagetext",
+  "disabled_on": {
+    "groups": ["header", "footer"]
+  },
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Image",
+      "info": "If empty, a built-in dark artwork shows."
+    },
+    {
+      "type": "select",
+      "id": "tone",
+      "label": "Background",
+      "options": [
+        { "value": "light", "label": "White" },
+        { "value": "subtle", "label": "Light grey" },
+        { "value": "dark", "label": "Black" }
+      ],
+      "default": "subtle"
+    },
+    {
+      "type": "checkbox",
+      "id": "reverse",
+      "label": "Put the image on the right (desktop)",
+      "default": false
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Small text above heading",
+      "default": "Our approach"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Made to move with you"
+    },
+    {
+      "type": "textarea",
+      "id": "text",
+      "label": "Text",
+      "default": "We pick training fits, daily care and gear that work hard and last. Clear product details help you choose well."
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button label",
+      "default": "Our story"
+    },
+    {
+      "type": "url",
+      "id": "link",
+      "label": "Button link"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Top spacing",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Bottom spacing",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "default": 40
+    }
+  ],
+  "presets": [
+    {
+      "name": "ZFOR YOU image with text"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,115 @@
+{%- doc -%}
+  ZFOR YOU product card. 4:5 media with a two-image snap strip, sale and
+  sold-out tags, two-line title, price, and optional quick add.
+
+  @param {product} product - The product to show
+  @param {string} section_id - Current section id, used for unique form ids
+  @param {boolean} [quick_add] - Show the quick-add control. Defaults to true
+  @param {boolean} [lazy] - Lazy-load images. Defaults to true
+{%- enddoc -%}
+{%- liquid
+  assign lazy_load = lazy
+  if lazy == nil
+    assign lazy_load = true
+  endif
+  assign show_quick_add = quick_add
+  if quick_add == nil
+    assign show_quick_add = true
+  endif
+  assign on_sale = false
+  if product.compare_at_price_max > product.price
+    assign on_sale = true
+  endif
+  assign first_media = product.featured_media
+  assign second_media = product.media[1]
+  assign media_alt = first_media.alt | default: product.title | strip_html
+  assign form_id = 'zfy-quick-add-' | append: section_id | append: '-' | append: product.id
+-%}
+<div class="zfy-card" data-zfy-card>
+  <a class="zfy-card__media" href="{{ product.url }}" tabindex="-1" aria-hidden="true">
+    <div class="zfy-card__slides">
+      <div class="zfy-card__slide">
+        {%- if first_media != blank -%}
+          {{
+            first_media
+            | image_url: width: 600
+            | image_tag:
+              loading: lazy_load,
+              widths: '200,300,400,600,800',
+              sizes: '(min-width: 1440px) 19vw, (min-width: 1024px) 24vw, (min-width: 768px) 32vw, 48vw',
+              class: 'zfy-card__img',
+              alt: media_alt
+          }}
+        {%- else -%}
+          <span class="zfy-card__placeholder">ZFOR YOU</span>
+        {%- endif -%}
+      </div>
+      {%- if second_media != blank -%}
+        <div class="zfy-card__slide">
+          {{
+            second_media
+            | image_url: width: 600
+            | image_tag:
+              loading: 'lazy',
+              widths: '200,300,400,600,800',
+              sizes: '(min-width: 1440px) 19vw, (min-width: 1024px) 24vw, (min-width: 768px) 32vw, 48vw',
+              class: 'zfy-card__img',
+              alt: second_media.alt | default: product.title | strip_html
+          }}
+        </div>
+      {%- endif -%}
+    </div>
+    {%- if on_sale or product.available == false -%}
+      <div class="zfy-card__tags">
+        {%- if on_sale -%}<span class="zfy-tag zfy-tag--sale">Sale</span>{%- endif -%}
+        {%- if product.available == false -%}<span class="zfy-tag zfy-tag--soldout">Sold out</span>{%- endif -%}
+      </div>
+    {%- endif -%}
+  </a>
+
+  <div class="zfy-card__info">
+    <h3 class="zfy-card__title">
+      <a href="{{ product.url }}">{{ product.title | escape }}</a>
+    </h3>
+
+    <div class="zfy-price">
+      {%- if product.price_varies -%}
+        <span class="zfy-price__regular">{{ product.price | money }}</span>
+        <span class="zfy-price__from">From</span>
+      {%- elsif on_sale -%}
+        <span class="zfy-price__sale">{{ product.price | money }}</span>
+        <s class="zfy-price__compare">
+          <span class="visually-hidden">Was </span>{{ product.compare_at_price_max | money }}
+        </s>
+      {%- else -%}
+        <span class="zfy-price__regular">{{ product.price | money }}</span>
+      {%- endif -%}
+    </div>
+
+    {%- if show_quick_add -%}
+      <div class="zfy-card__quick">
+        {%- if product.available == false -%}
+          <button type="button" class="zfy-card__quick-btn" disabled>Sold out</button>
+        {%- elsif product.variants.size > 1 -%}
+          <a class="zfy-card__quick-btn" href="{{ product.url }}">Choose options</a>
+        {%- else -%}
+          <product-form data-section-id="{{ section_id }}">
+            {%- form 'product', product, id: form_id, class: 'form', novalidate: 'novalidate', data-type: 'add-to-cart-form' -%}
+              <input
+                type="hidden"
+                name="id"
+                value="{{ product.selected_or_first_available_variant.id }}"
+                class="product-variant-id"
+              >
+              <button type="submit" name="add" class="zfy-card__quick-btn" aria-live="polite">
+                <span>Quick add</span>
+                <span class="sold-out-message hidden">Sold out</span>
+                {%- render 'loading-spinner' -%}
+              </button>
+            {%- endform -%}
+          </product-form>
+        {%- endif -%}
+      </div>
+    {%- endif -%}
+  </div>
+</div>

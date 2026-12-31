@@ -61,6 +61,31 @@
               {% render 'card-collection', card_collection: settings.cart_drawer_collection, columns: 1 %}
             </div>
           {%- endif -%}
+          {%- assign zfy_empty_products = collections['all'].products -%}
+          {%- if zfy_empty_products.size > 0 -%}
+            <div class="zfy-cartempty">
+              <p class="zfy-cartempty__heading">Popular right now</p>
+              <ul class="zfy-cartempty__list" role="list">
+                {%- for zfy_empty_product in zfy_empty_products limit: 4 -%}
+                  <li>
+                    <a class="zfy-cartempty__item" href="{{ zfy_empty_product.url }}">
+                      {%- if zfy_empty_product.featured_image != blank -%}
+                        <img
+                          src="{{ zfy_empty_product.featured_image | image_url: width: 160 }}"
+                          alt="{{ zfy_empty_product.featured_image.alt | default: zfy_empty_product.title | escape }}"
+                          loading="lazy"
+                          width="56"
+                          height="68"
+                        >
+                      {%- endif -%}
+                      <span class="zfy-cartempty__title">{{ zfy_empty_product.title | escape }}</span>
+                      <span class="zfy-cartempty__price">{{ zfy_empty_product.price | money }}</span>
+                    </a>
+                  </li>
+                {%- endfor -%}
+              </ul>
+            </div>
+          {%- endif -%}
         </div>
       {%- endif -%}
       <div class="drawer__header">

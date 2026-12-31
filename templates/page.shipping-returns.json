@@ -1,11 +1,9 @@
 {
   "sections": {
     "page_hero": {
-      "type": "atelier-page-hero",
+      "type": "zfy-page-hero",
       "settings": {
-        "color_scheme": "scheme-2",
-        "alignment": "left",
-        "show_rule": true,
+        "tone": "dark",
         "eyebrow": "Help",
         "heading": "Shipping and returns.",
         "text": "<p>Clear shipping times and the steps to take if something is not right.</p>"

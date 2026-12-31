@@ -1,14 +1,12 @@
 {
   "sections": {
     "page_hero": {
-      "type": "atelier-page-hero",
+      "type": "zfy-page-hero",
       "settings": {
-        "color_scheme": "scheme-2",
-        "alignment": "left",
-        "show_rule": true,
+        "tone": "dark",
         "eyebrow": "Care guide",
         "heading": "Keep the things you love in good shape.",
-        "text": "<p>Simple care for dresses, bras and panties, skincare, care items and the pieces you wear most.</p>"
+        "text": "<p>Simple care for training fits, daily gear and the pieces you wear most.</p>"
       }
     },
     "care_guide": {
@@ -89,7 +87,7 @@
         "button_label": "Contact us",
         "button_link": "shopify://pages/contact",
         "secondary_label": "Read the FAQ",
-        "secondary_link": "shopify://pages/faq"
+        "secondary_link": "shopify://pages/faqs"
       }
     }
   },

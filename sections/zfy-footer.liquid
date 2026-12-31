@@ -1,0 +1,274 @@
+{{ 'component-list-payment.css' | asset_url | stylesheet_tag }}
+{{ 'zfy.css' | asset_url | stylesheet_tag }}
+
+<footer class="zfy-footer">
+  <div class="zfy-footer__grid">
+    <nav class="zfy-footer__nav" aria-label="Footer">
+      {%- comment -%} Column 1 {%- endcomment -%}
+      <details class="zfy-footer__col zfy-footer__col--1" open>
+        <summary>
+          <span>{{ section.settings.heading_1 | default: 'Shop' | escape }}</span>
+          {%- render 'zfy-icons', icon: 'chevron-down' -%}
+        </summary>
+        <ul class="zfy-footer__links" role="list">
+          {%- if section.settings.menu_1 != blank -%}
+            {%- for link in section.settings.menu_1.links -%}
+              <li><a href="{{ link.url }}">{{ link.title | escape }}</a></li>
+            {%- endfor -%}
+          {%- else -%}
+            <li><a href="{{ routes.all_products_collection_url }}">Shop all</a></li>
+            <li><a href="{{ routes.collections_url }}">Collections</a></li>
+            <li><a href="{{ routes.search_url }}">Search</a></li>
+          {%- endif -%}
+        </ul>
+      </details>
+
+      {%- comment -%} Column 2 {%- endcomment -%}
+      <details class="zfy-footer__col zfy-footer__col--2" open>
+        <summary>
+          <span>{{ section.settings.heading_2 | default: 'Help' | escape }}</span>
+          {%- render 'zfy-icons', icon: 'chevron-down' -%}
+        </summary>
+        <ul class="zfy-footer__links" role="list">
+          {%- if section.settings.menu_2 != blank -%}
+            {%- for link in section.settings.menu_2.links -%}
+              <li><a href="{{ link.url }}">{{ link.title | escape }}</a></li>
+            {%- endfor -%}
+          {%- else -%}
+            {%- if pages['about-us'] != blank -%}<li><a href="{{ pages['about-us'].url }}">About ZFOR YOU</a></li>{%- endif -%}
+            {%- if pages['faqs'] != blank -%}<li><a href="{{ pages['faqs'].url }}">FAQ</a></li>{%- endif -%}
+            {%- if pages['size-guide'] != blank -%}<li><a href="{{ pages['size-guide'].url }}">Size guide</a></li>{%- endif -%}
+            {%- if pages.contact != blank -%}<li><a href="{{ pages.contact.url }}">Contact</a></li>{%- endif -%}
+          {%- endif -%}
+        </ul>
+      </details>
+
+      {%- comment -%} Column 3 {%- endcomment -%}
+      <details class="zfy-footer__col zfy-footer__col--3" open>
+        <summary>
+          <span>{{ section.settings.heading_3 | default: 'Explore' | escape }}</span>
+          {%- render 'zfy-icons', icon: 'chevron-down' -%}
+        </summary>
+        <ul class="zfy-footer__links" role="list">
+          {%- if section.settings.menu_3 != blank -%}
+            {%- for link in section.settings.menu_3.links -%}
+              <li><a href="{{ link.url }}">{{ link.title | escape }}</a></li>
+            {%- endfor -%}
+          {%- else -%}
+            {%- if pages['care-guide'] != blank -%}<li><a href="{{ pages['care-guide'].url }}">Care guide</a></li>{%- endif -%}
+            {%- if pages['lookbook'] != blank -%}<li><a href="{{ pages['lookbook'].url }}">Lookbook</a></li>{%- endif -%}
+            {%- if pages['shipping-returns'] != blank -%}<li><a href="{{ pages['shipping-returns'].url }}">Shipping &amp; returns</a></li>{%- endif -%}
+            {%- if pages['about-us'] != blank -%}<li><a href="{{ pages['about-us'].url }}">Our story</a></li>{%- endif -%}
+          {%- endif -%}
+        </ul>
+      </details>
+    </nav>
+
+    <div class="zfy-footer__featured">
+      {%- if section.settings.newsletter_enable -%}
+        <h2 class="zfy-footer__heading">{{ section.settings.newsletter_heading | default: 'Join the list' | escape }}</h2>
+        {%- if section.settings.newsletter_text != blank -%}
+          <p class="zfy-footer__intro">{{ section.settings.newsletter_text | escape }}</p>
+        {%- endif -%}
+        {%- form 'customer', id: 'ZfyFooterNewsletter', class: 'zfy-newsletter' -%}
+          <input type="hidden" name="contact[tags]" value="newsletter">
+          <div class="zfy-newsletter__field">
+            <label class="visually-hidden" for="ZfyFooterEmail-{{ section.id }}">Email address</label>
+            <input
+              id="ZfyFooterEmail-{{ section.id }}"
+              type="email"
+              name="contact[email]"
+              class="zfy-newsletter__input"
+              value="{{ form.email }}"
+              placeholder="Email address"
+              autocomplete="email"
+              autocorrect="off"
+              autocapitalize="off"
+              required
+              {% if form.errors %}aria-invalid="true"{% endif %}
+            >
+            <button type="submit" class="zfy-btn zfy-newsletter__button" name="commit">
+              {{ section.settings.newsletter_button | default: 'Sign up' | escape }}
+            </button>
+          </div>
+          {%- if form.errors -%}
+            <p class="zfy-newsletter__message" role="alert">
+              {{ form.errors.translated_fields.email | capitalize }} {{ form.errors.messages.email }}
+            </p>
+          {%- endif -%}
+          {%- if form.posted_successfully? -%}
+            <p class="zfy-newsletter__message" role="status">You are on the list. Watch your inbox.</p>
+          {%- endif -%}
+        {%- endform -%}
+      {%- endif -%}
+    </div>
+
+    {%- if section.settings.show_payment and shop.enabled_payment_types.size > 0 -%}
+      <div class="zfy-footer__payment">
+        <span class="visually-hidden">Payment methods</span>
+        <ul role="list" class="list list-payment">
+          {%- for type in shop.enabled_payment_types -%}
+            <li class="list-payment__item">
+              {{ type | payment_type_svg_tag: class: 'icon icon--full-color' }}
+            </li>
+          {%- endfor -%}
+        </ul>
+      </div>
+    {%- endif %}
+
+    <div class="zfy-footer__social">
+      {%- assign socials = 'instagram,tiktok,youtube,facebook' | split: ',' -%}
+      {%- for network in socials -%}
+        {%- assign key = 'social_' | append: network -%}
+        {%- assign url = section.settings[key] -%}
+        {%- if url != blank -%}
+          <a href="{{ url }}" target="_blank" rel="noopener" aria-label="{{ network | capitalize }} (opens in a new tab)">
+            {%- render 'zfy-icons', icon: network -%}
+          </a>
+        {%- endif -%}
+      {%- endfor -%}
+    </div>
+
+    {%- if section.settings.show_policy and shop.policies.size > 0 -%}
+      <div class="zfy-footer__legal">
+        <ul class="zfy-footer__policies" role="list">
+          {%- for policy in shop.policies -%}
+            {%- if policy != blank -%}
+              <li><a href="{{ policy.url }}">{{ policy.title | escape }}</a></li>
+            {%- endif -%}
+          {%- endfor -%}
+        </ul>
+      </div>
+    {%- endif %}
+
+    <div class="zfy-footer__copy">
+      <p>&copy; {{ 'now' | date: '%Y' }} {{ section.settings.brand_text | default: 'ZFOR YOU' | escape }}</p>
+    </div>
+  </div>
+</footer>
+
+{% schema %}
+{
+  "name": "ZFOR YOU footer",
+  "class": "section-zfy-footer",
+  "enabled_on": {
+    "groups": ["footer"]
+  },
+  "settings": [
+    {
+      "type": "text",
+      "id": "brand_text",
+      "label": "Brand text",
+      "default": "ZFOR YOU"
+    },
+    {
+      "type": "header",
+      "content": "Menu columns"
+    },
+    {
+      "type": "text",
+      "id": "heading_1",
+      "label": "Column 1 heading",
+      "default": "Shop"
+    },
+    {
+      "type": "link_list",
+      "id": "menu_1",
+      "label": "Column 1 menu",
+      "info": "If empty, safe fallback links show: Shop all, Collections, Search."
+    },
+    {
+      "type": "text",
+      "id": "heading_2",
+      "label": "Column 2 heading",
+      "default": "Help"
+    },
+    {
+      "type": "link_list",
+      "id": "menu_2",
+      "label": "Column 2 menu",
+      "info": "If empty, existing pages show: About, FAQ, Size guide, Contact."
+    },
+    {
+      "type": "text",
+      "id": "heading_3",
+      "label": "Column 3 heading",
+      "default": "Explore"
+    },
+    {
+      "type": "link_list",
+      "id": "menu_3",
+      "label": "Column 3 menu",
+      "info": "If empty, existing pages show: Care guide, Shipping and returns, Our story."
+    },
+    {
+      "type": "header",
+      "content": "Newsletter"
+    },
+    {
+      "type": "checkbox",
+      "id": "newsletter_enable",
+      "label": "Show newsletter form",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "newsletter_heading",
+      "label": "Newsletter heading",
+      "default": "Join the list"
+    },
+    {
+      "type": "textarea",
+      "id": "newsletter_text",
+      "label": "Newsletter text",
+      "default": "Early access to new drops, restocks and training notes."
+    },
+    {
+      "type": "text",
+      "id": "newsletter_button",
+      "label": "Newsletter button",
+      "default": "Sign up"
+    },
+    {
+      "type": "header",
+      "content": "Social links"
+    },
+    {
+      "type": "url",
+      "id": "social_instagram",
+      "label": "Instagram"
+    },
+    {
+      "type": "url",
+      "id": "social_tiktok",
+      "label": "TikTok"
+    },
+    {
+      "type": "url",
+      "id": "social_youtube",
+      "label": "YouTube"
+    },
+    {
+      "type": "url",
+      "id": "social_facebook",
+      "label": "Facebook"
+    },
+    {
+      "type": "header",
+      "content": "Bottom row"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_payment",
+      "label": "Show payment icons",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_policy",
+      "label": "Show store policies",
+      "default": true
+    }
+  ]
+}
+{% endschema %}

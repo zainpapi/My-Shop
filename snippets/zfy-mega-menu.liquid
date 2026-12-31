@@ -1,0 +1,57 @@
+{%- doc -%}
+  Renders one ZFOR YOU mega menu panel for a top-level menu link.
+  Tier 1 is a 30rem list. Children with links open a 30rem flyout.
+  Featured tiles are header section blocks of type "featured_tile" whose
+  "Menu title" matches the top-level link title.
+
+  @param {link} link - A top-level linklist link
+  @param {number} index - The 1-based position of the link in the menu
+  @param {object} [tiles] - Section blocks from the header section (list of blocks)
+{%- enddoc -%}
+<div class="zfy-mega" id="zfy-mega-{{ index }}">
+  <div class="zfy-mega__inner">
+    <ul class="zfy-mega__tier1" role="list">
+      {%- for child in link.links -%}
+        <li class="zfy-mega__tier1-item{% if child.links != blank %} has-children{% endif %}">
+          <a href="{{ child.url }}" class="zfy-mega__tier1-title">
+            <span>{{ child.title | escape }}</span>
+            {%- if child.links != blank -%}{%- render 'zfy-icons', icon: 'arrow-right' -%}{%- endif -%}
+          </a>
+          {%- if child.links != blank -%}
+            <ul class="zfy-mega__sublist" role="list">
+              {%- for grandchild in child.links -%}
+                <li><a href="{{ grandchild.url }}">{{ grandchild.title | escape }}</a></li>
+              {%- endfor -%}
+            </ul>
+          {%- endif -%}
+        </li>
+      {%- endfor -%}
+    </ul>
+
+    {%- assign has_tiles = false -%}
+    {%- for block in tiles -%}
+      {%- if block.type == 'featured_tile' and block.settings.menu_title == link.title -%}
+        {%- assign has_tiles = true -%}
+        {%- break -%}
+      {%- endif -%}
+    {%- endfor -%}
+
+    {%- if has_tiles -%}
+      <div class="zfy-mega__featured">
+        {%- for block in tiles -%}
+          {%- if block.type != 'featured_tile' or block.settings.menu_title != link.title -%}{%- continue -%}{%- endif -%}
+          {%- liquid
+            assign tile_link = block.settings.link | default: link.url
+            assign tile_alt = block.settings.image.alt | default: block.settings.title | strip_html
+          -%}
+          <a href="{{ tile_link }}" class="zfy-mega__tile" {{ block.shopify_attributes }}>
+            {%- if block.settings.image != blank -%}
+              {{ block.settings.image | image_url: width: 600 | image_tag: loading: 'lazy', widths: '300,450,600', sizes: '268px', alt: tile_alt }}
+            {%- endif -%}
+            <span class="zfy-mega__tile-title">{{ block.settings.title | default: link.title | escape }}</span>
+          </a>
+        {%- endfor -%}
+      </div>
+    {%- endif -%}
+  </div>
+</div>

@@ -1,0 +1,61 @@
+{%- doc -%}
+  ZFOR YOU editorial card. Shows an image crop or a built-in CSS artwork tile.
+
+  @param {block} block - A block of type "card"
+  @param {boolean} [lazy] - Lazy-load the image. Defaults to true
+{%- enddoc -%}
+{%- liquid
+  assign lazy_load = lazy
+  if lazy == nil
+    assign lazy_load = true
+  endif
+  assign aspect = block.settings.aspect | default: '4-5'
+  assign tone = block.settings.tone | default: 'slate'
+  assign heading = block.settings.title | default: 'ZFOR YOU'
+  assign alt = block.settings.image.alt | default: heading | strip_html
+  assign card_link = block.settings.link
+-%}
+<article class="zfy-editorial__card" {{ block.shopify_attributes }}>
+  {%- if card_link != blank -%}
+    <a class="zfy-editorial__media zfy-editorial__media--{{ aspect }}" href="{{ card_link }}" tabindex="-1" aria-hidden="true">
+  {%- else -%}
+    <div class="zfy-editorial__media zfy-editorial__media--{{ aspect }}">
+  {%- endif -%}
+    {%- if block.settings.image != blank -%}
+      {{
+        block.settings.image
+        | image_url: width: 800
+        | image_tag:
+          loading: lazy_load,
+          widths: '300,450,600,800',
+          sizes: '(min-width: 768px) 25vw, 50vw',
+          alt: alt
+      }}
+    {%- else -%}
+      <span class="zfy-editorial__placeholder zfy-editorial__placeholder--{{ tone }}">{{ heading | escape }}</span>
+    {%- endif -%}
+  {%- if card_link != blank -%}
+    </a>
+  {%- else -%}
+    </div>
+  {%- endif -%}
+
+  <div class="zfy-editorial__content">
+    <h3 class="zfy-editorial__title">
+      {%- if card_link != blank -%}
+        <a href="{{ card_link }}">{{ heading | escape }}</a>
+      {%- else -%}
+        {{ heading | escape }}
+      {%- endif -%}
+    </h3>
+    {%- if block.settings.text != blank -%}
+      <p class="zfy-editorial__text">{{ block.settings.text | escape }}</p>
+    {%- endif -%}
+    {%- if card_link != blank and block.settings.link_label != blank -%}
+      <a class="zfy-editorial__cta" href="{{ card_link }}">
+        {{ block.settings.link_label | escape }}
+        {%- render 'zfy-icons', icon: 'arrow-right' -%}
+      </a>
+    {%- endif -%}
+  </div>
+</article>

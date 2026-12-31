@@ -1,0 +1,311 @@
+{%- liquid
+  assign menu = section.settings.menu
+  assign logo_text = section.settings.logo_text | default: 'ZFOR YOU'
+  assign zfy_over = false
+  if section.settings.transparent_home and request.page_type == 'index'
+    assign zfy_over = true
+  endif
+-%}
+{{ 'zfy.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'zfy.js' | asset_url }}" type="module"></script>
+
+{%- capture zfy_fallback_nav -%}
+  <li class="zfy-nav__item">
+    <a class="zfy-nav__link" href="{{ routes.all_products_collection_url }}">Shop all</a>
+  </li>
+  <li class="zfy-nav__item">
+    <a class="zfy-nav__link" href="{{ routes.collections_url }}">Collections</a>
+  </li>
+{%- endcapture -%}
+
+<header
+  class="zfy-header{% if zfy_over %} zfy-header--over{% endif %}"
+  data-zfy-header
+>
+  <div class="zfy-header__inner">
+    <div class="zfy-header__left">
+      <button
+        type="button"
+        class="zfy-iconbtn zfy-menu-toggle"
+        data-zfy-menu-open
+        aria-controls="ZfyMobileMenu"
+        aria-expanded="false"
+      >
+        {%- render 'zfy-icons', icon: 'menu' -%}
+        <span class="visually-hidden">Open menu</span>
+      </button>
+
+      <nav class="zfy-nav" aria-label="Main menu">
+        <ul class="zfy-nav__list" role="list">
+          {%- if menu != blank -%}
+            {%- for link in menu.links -%}
+              <li class="zfy-nav__item{% if link.links != blank %} has-mega{% endif %}">
+                <a href="{{ link.url }}" class="zfy-nav__link">{{ link.title | escape }}</a>
+                {%- if link.links != blank -%}
+                  <button
+                    type="button"
+                    class="zfy-nav__toggle"
+                    aria-expanded="false"
+                    aria-controls="zfy-mega-{{ forloop.index }}"
+                  >
+                    {%- render 'zfy-icons', icon: 'chevron-down' -%}
+                    <span class="visually-hidden">Show {{ link.title | escape }} menu</span>
+                  </button>
+                  {%- render 'zfy-mega-menu', link: link, index: forloop.index, tiles: section.blocks -%}
+                {%- endif -%}
+              </li>
+            {%- endfor -%}
+          {%- else -%}
+            {{ zfy_fallback_nav }}
+          {%- endif -%}
+        </ul>
+      </nav>
+    </div>
+
+    <a href="{{ routes.root_url }}" class="zfy-logo" aria-label="{{ logo_text | escape }} home">
+      {%- if section.settings.logo_image != blank -%}
+        {{
+          section.settings.logo_image
+          | image_url: width: 450
+          | image_tag:
+            loading: 'eager',
+            widths: '150,300,450',
+            sizes: '150px',
+            class: 'zfy-logo__img',
+            alt: logo_text
+        }}
+      {%- else -%}
+        <span class="zfy-logo__mark" aria-hidden="true"></span>
+        <span class="zfy-logo__text">{{ logo_text | escape }}</span>
+      {%- endif -%}
+    </a>
+
+    <div class="zfy-header__actions">
+      {%- if section.settings.show_search -%}
+        <button type="button" class="zfy-iconbtn zfy-iconbtn--search" data-zfy-search-open aria-haspopup="dialog">
+          {%- render 'zfy-icons', icon: 'search' -%}
+          <span class="visually-hidden">Search</span>
+        </button>
+      {%- endif -%}
+
+      {%- if section.settings.show_account -%}
+        <a href="{{ routes.account_url }}" class="zfy-iconbtn zfy-iconbtn--account">
+          {%- render 'zfy-icons', icon: 'account' -%}
+          <span class="visually-hidden">Account</span>
+        </a>
+      {%- endif -%}
+
+      <a href="{{ routes.cart_url }}" class="zfy-iconbtn zfy-iconbtn--cart" id="cart-icon-bubble">
+        {%- render 'zfy-icons', icon: 'bag' -%}
+        <span class="visually-hidden">Cart</span>
+        {%- if cart.item_count > 0 -%}
+          <span class="zfy-iconbtn__count" aria-hidden="true">{{ cart.item_count }}</span>
+        {%- endif -%}
+      </a>
+    </div>
+  </div>
+
+  <div class="zfy-mega-backdrop" data-zfy-mega-backdrop></div>
+</header>
+
+{%- unless zfy_over -%}
+  <div class="zfy-header-spacer" aria-hidden="true"></div>
+{%- endunless -%}
+
+<dialog class="zfy-mobile" id="ZfyMobileMenu" aria-label="Menu">
+  <div class="zfy-mobile__bar">
+    <span></span>
+    <a href="{{ routes.root_url }}" class="zfy-logo zfy-mobile__logo" aria-label="{{ logo_text | escape }} home">
+      {%- if section.settings.logo_image != blank -%}
+        {{
+          section.settings.logo_image
+          | image_url: width: 300
+          | image_tag: loading: 'lazy', widths: '150,300', sizes: '150px', class: 'zfy-logo__img', alt: logo_text
+        }}
+      {%- else -%}
+        <span class="zfy-logo__mark" aria-hidden="true"></span>
+        <span class="zfy-logo__text">{{ logo_text | escape }}</span>
+      {%- endif -%}
+    </a>
+    <button type="button" class="zfy-iconbtn zfy-mobile__close" data-zfy-menu-close>
+      {%- render 'zfy-icons', icon: 'close' -%}
+      <span class="visually-hidden">Close menu</span>
+    </button>
+  </div>
+
+  <nav class="zfy-mobile__nav" aria-label="Mobile menu">
+    <ul class="zfy-mobile__list" role="list">
+      {%- if menu != blank -%}
+        {%- for link in menu.links -%}
+          <li class="zfy-mobile__item">
+            {%- if link.links != blank -%}
+              <details class="zfy-mobile__details">
+                <summary>
+                  <span>{{ link.title | escape }}</span>
+                  {%- render 'zfy-icons', icon: 'chevron-down' -%}
+                </summary>
+                <ul class="zfy-mobile__sub" role="list">
+                  <li><a href="{{ link.url }}">Shop all {{ link.title | escape }}</a></li>
+                  {%- for child in link.links -%}
+                    <li>
+                      <a href="{{ child.url }}">{{ child.title | escape }}</a>
+                      {%- if child.links != blank -%}
+                        <ul class="zfy-mobile__sub" role="list">
+                          {%- for grandchild in child.links -%}
+                            <li><a href="{{ grandchild.url }}">{{ grandchild.title | escape }}</a></li>
+                          {%- endfor -%}
+                        </ul>
+                      {%- endif -%}
+                    </li>
+                  {%- endfor -%}
+                </ul>
+              </details>
+            {%- else -%}
+              <a class="zfy-mobile__link" href="{{ link.url }}">{{ link.title | escape }}</a>
+            {%- endif -%}
+          </li>
+        {%- endfor -%}
+      {%- else -%}
+        <li class="zfy-mobile__item">
+          <a class="zfy-mobile__link" href="{{ routes.all_products_collection_url }}">Shop all</a>
+        </li>
+        <li class="zfy-mobile__item">
+          <a class="zfy-mobile__link" href="{{ routes.collections_url }}">Collections</a>
+        </li>
+      {%- endif -%}
+    </ul>
+  </nav>
+
+  <div class="zfy-mobile__foot">
+    <a href="{{ routes.search_url }}">Search</a>
+    {%- if section.settings.show_account -%}
+      <a href="{{ routes.account_url }}">Account</a>
+    {%- endif -%}
+    <a href="{{ routes.cart_url }}">Cart ({{ cart.item_count }})</a>
+  </div>
+</dialog>
+
+{%- if section.settings.show_search -%}
+  <dialog class="zfy-search" id="ZfySearch" aria-label="Search">
+    <form class="zfy-search__form" action="{{ routes.search_url }}" method="get" role="search">
+      <label class="visually-hidden" for="ZfySearchInput">Search products</label>
+      <input
+        class="zfy-search__input"
+        id="ZfySearchInput"
+        type="search"
+        name="q"
+        placeholder="Search products"
+        autocomplete="off"
+      >
+      <input type="hidden" name="options[prefix]" value="last">
+      <button type="submit" class="zfy-search__submit">Search</button>
+      <button type="button" class="zfy-search__close" data-zfy-search-close>
+        {%- render 'zfy-icons', icon: 'close' -%}
+        <span class="visually-hidden">Close search</span>
+      </button>
+    </form>
+    <div class="zfy-search__body">
+      <p class="zfy-search__label">Quick links</p>
+      <ul class="zfy-search__links" role="list">
+        <li><a href="{{ routes.all_products_collection_url }}">Shop all</a></li>
+        <li><a href="{{ routes.collections_url }}">Collections</a></li>
+        {%- if pages['size-guide'] != blank -%}
+          <li><a href="{{ pages['size-guide'].url }}">Size guide</a></li>
+        {%- endif -%}
+        {%- if pages['faqs'] != blank -%}
+          <li><a href="{{ pages['faqs'].url }}">FAQ</a></li>
+        {%- endif -%}
+        {%- if pages['shipping-returns'] != blank -%}
+          <li><a href="{{ pages['shipping-returns'].url }}">Shipping &amp; returns</a></li>
+        {%- endif -%}
+        {%- if pages['lookbook'] != blank -%}
+          <li><a href="{{ pages['lookbook'].url }}">Lookbook</a></li>
+        {%- endif -%}
+        {%- if pages['contact'] != blank -%}
+          <li><a href="{{ pages['contact'].url }}">Contact</a></li>
+        {%- endif -%}
+      </ul>
+    </div>
+  </dialog>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "ZFOR YOU header",
+  "class": "section-zfy-header",
+  "enabled_on": {
+    "groups": ["header"]
+  },
+  "settings": [
+    {
+      "type": "text",
+      "id": "logo_text",
+      "label": "Logo text",
+      "default": "ZFOR YOU"
+    },
+    {
+      "type": "image_picker",
+      "id": "logo_image",
+      "label": "Logo image",
+      "info": "Optional. Replaces the text wordmark. A wide PNG or SVG with a transparent background works best."
+    },
+    {
+      "type": "link_list",
+      "id": "menu",
+      "label": "Main menu",
+      "info": "Menu items with sub-items open the mega menu on desktop and accordions on mobile. If empty, two fallback links show."
+    },
+    {
+      "type": "checkbox",
+      "id": "transparent_home",
+      "label": "Transparent header over the home hero",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_search",
+      "label": "Show search link",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_account",
+      "label": "Show account link",
+      "default": true
+    }
+  ],
+  "blocks": [
+    {
+      "type": "featured_tile",
+      "name": "Mega menu tile",
+      "settings": [
+        {
+          "type": "text",
+          "id": "menu_title",
+          "label": "Menu title to show under",
+          "default": "Shop",
+          "info": "Use the exact title of the top-level menu link that has sub-items."
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image (3:2 crop)",
+          "info": "If empty, a dark tile with the title shows."
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Shop the edit"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Link",
+          "info": "If empty, the top-level menu link is used."
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

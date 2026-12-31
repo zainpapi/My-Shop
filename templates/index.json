@@ -1,301 +1,391 @@
 {
   "sections": {
     "hero": {
-      "type": "atelier-hero",
-      "settings": {
-        "color_scheme": "scheme-2",
-        "media_style": "arch",
-        "placeholder_word": "the daily edit",
-        "image_caption": "",
-        "eyebrow": "The considered edit",
-        "heading": "Dresses, care and every day, considered.",
-        "text": "<p>Dresses, care items, skincare, body care and intimates. One calm place to find what you reach for each day.</p>",
-        "primary_label": "Shop dresses",
-        "primary_link": "shopify://collections/dresses",
-        "secondary_label": "Explore care items",
-        "secondary_link": "shopify://collections/care-items"
-      }
-    },
-    "categories": {
-      "type": "atelier-category-tiles",
+      "type": "zfy-hero-stage",
       "blocks": {
-        "dresses": {
-          "type": "category",
+        "banner_1": {
+          "type": "banner",
           "settings": {
-            "title": "Dresses",
-            "collection": "dresses",
-            "link": "shopify://collections/dresses",
-            "blurb": "Soft shapes for simple days.",
-            "tone": "berry"
+            "title": "New drops",
+            "text": "Fresh styles for the week.",
+            "link": "shopify://collections/all",
+            "link_label": "Shop now"
           }
         },
-        "care-items": {
-          "type": "category",
+        "banner_2": {
+          "type": "banner",
           "settings": {
-            "title": "Care Items",
-            "collection": "care-items",
-            "link": "shopify://collections/care-items",
-            "blurb": "Tools that help pieces last.",
-            "tone": "dune"
-          }
-        },
-        "skincare": {
-          "type": "category",
-          "settings": {
-            "title": "Skincare",
-            "collection": "skincare",
-            "link": "shopify://collections/skincare",
-            "blurb": "Daily formulas, clearly explained.",
-            "tone": "rose"
-          }
-        },
-        "body-care": {
-          "type": "category",
-          "settings": {
-            "title": "Body Care",
-            "collection": "body-care",
-            "link": "shopify://collections/body-care",
-            "blurb": "Soft textures for everyday rituals.",
-            "tone": "blush"
-          }
-        },
-        "clothing": {
-          "type": "category",
-          "settings": {
-            "title": "Clothing",
-            "collection": "clothing",
-            "link": "shopify://collections/clothing",
-            "blurb": "Soft layers and quiet staples.",
-            "tone": "milk"
-          }
-        },
-        "bras": {
-          "type": "category",
-          "settings": {
-            "title": "Bras",
-            "collection": "bras",
-            "link": "shopify://collections/bras",
-            "blurb": "Find your band, cup and shape.",
-            "tone": "sage"
-          }
-        },
-        "panties": {
-          "type": "category",
-          "settings": {
-            "title": "Panties",
-            "collection": "panties",
-            "link": "shopify://collections/panties",
-            "blurb": "Comfort first, in every cut.",
-            "tone": "plum"
+            "title": "Every edit",
+            "text": "Browse all collections.",
+            "link": "shopify://collections",
+            "link_label": "View collections"
           }
         }
       },
-      "block_order": ["dresses", "care-items", "skincare", "body-care", "clothing", "bras", "panties"],
+      "block_order": ["banner_1", "banner_2"],
       "settings": {
-        "color_scheme": "scheme-1",
-        "eyebrow": "Shop by category",
-        "heading": "Everything in its place.",
-        "description": "<p>Seven edits, one calm place to browse. Start with dresses and care items, then find the pieces that go with them.</p>"
+        "eyebrow": "New season",
+        "heading": "Built for your next session",
+        "text": "Training fits, daily care and gear that keeps up. Find your next favourite here.",
+        "primary_label": "Shop all",
+        "primary_link": "shopify://collections/all",
+        "secondary_label": "See collections",
+        "secondary_link": "shopify://collections"
       }
     },
-    "featured_collection": {
-      "type": "featured-collection",
+    "marquee": {
+      "type": "zfy-marquee",
+      "blocks": {
+        "m_1": {
+          "type": "item",
+          "settings": {
+            "text": "New drops every week"
+          }
+        },
+        "m_2": {
+          "type": "item",
+          "settings": {
+            "text": "Train hard. Rest well.",
+            "link": "shopify://collections/all"
+          }
+        },
+        "m_3": {
+          "type": "item",
+          "settings": {
+            "text": "Free shipping over the store threshold",
+            "link": "shopify://pages/shipping-returns"
+          }
+        },
+        "m_4": {
+          "type": "item",
+          "settings": {
+            "text": "Find your fit with the size guide",
+            "link": "shopify://pages/size-guide"
+          }
+        }
+      },
+      "block_order": ["m_1", "m_2", "m_3", "m_4"],
       "settings": {
-        "title": "The daily edit",
-        "heading_size": "h2",
-        "description": "",
-        "show_description": false,
-        "description_style": "body",
-        "collection": "all",
-        "products_to_show": 4,
-        "columns_desktop": 4,
-        "color_scheme": "scheme-1",
-        "full_width": false,
-        "show_view_all": true,
-        "view_all_style": "outline",
-        "enable_desktop_slider": false,
-        "swipe_on_mobile": false,
-        "image_ratio": "portrait",
-        "image_shape": "default",
-        "show_secondary_image": true,
-        "show_vendor": false,
-        "show_rating": false,
-        "quick_add": "standard",
-        "columns_mobile": "2",
+        "tone": "accent",
+        "speed": 40,
+        "aria_label": "Highlights"
+      }
+    },
+    "category_tiles": {
+      "type": "zfy-category-tiles",
+      "blocks": {
+        "tile_1": {
+          "type": "tile",
+          "settings": {
+            "title": "Tops",
+            "text": "Tees and tanks.",
+            "link": "shopify://collections/all",
+            "link_label": "Shop tops"
+          }
+        },
+        "tile_2": {
+          "type": "tile",
+          "settings": {
+            "title": "Bottoms",
+            "text": "Shorts and leggings.",
+            "link": "shopify://collections/all",
+            "link_label": "Shop bottoms"
+          }
+        },
+        "tile_3": {
+          "type": "tile",
+          "settings": {
+            "title": "Accessories",
+            "text": "Gear that keeps up.",
+            "link": "shopify://collections/all",
+            "link_label": "Shop gear"
+          }
+        },
+        "tile_4": {
+          "type": "tile",
+          "settings": {
+            "title": "Sets",
+            "text": "Ready-to-go fits.",
+            "link": "shopify://collections/all",
+            "link_label": "Shop sets"
+          }
+        },
+        "goal_1": {
+          "type": "goal",
+          "settings": {
+            "title": "Training",
+            "link": "shopify://collections/all"
+          }
+        },
+        "goal_2": {
+          "type": "goal",
+          "settings": {
+            "title": "Everyday",
+            "link": "shopify://collections/all"
+          }
+        },
+        "goal_3": {
+          "type": "goal",
+          "settings": {
+            "title": "New in",
+            "link": "shopify://collections/all"
+          }
+        },
+        "goal_4": {
+          "type": "goal",
+          "settings": {
+            "title": "Best sellers",
+            "link": "shopify://collections/all"
+          }
+        }
+      },
+      "block_order": ["tile_1", "tile_2", "tile_3", "tile_4", "goal_1", "goal_2", "goal_3", "goal_4"],
+      "settings": {
+        "tone": "light",
+        "eyebrow": "Find your fit",
+        "heading": "Shop by category",
+        "intro": "Tops, bottoms, accessories and sets. Pick a lane and go.",
+        "view_all_label": "View all collections",
+        "view_all_link": "shopify://collections",
+        "goals_heading": "Shop by goal",
         "padding_top": 40,
-        "padding_bottom": 28
+        "padding_bottom": 24
       }
     },
-    "values": {
-      "type": "atelier-values",
+    "product_carousel": {
+      "type": "zfy-product-carousel",
+      "settings": {
+        "tone": "light",
+        "eyebrow": "Shop the edit",
+        "heading": "Best of ZFOR YOU",
+        "collection": "all",
+        "products_to_show": 10,
+        "quick_add": true,
+        "view_all_label": "View all",
+        "view_all_link": "shopify://collections/all",
+        "padding_top": 40,
+        "padding_bottom": 24
+      }
+    },
+    "editorial_edit": {
+      "type": "zfy-editorial-carousel",
       "blocks": {
-        "chosen": {
-          "type": "value",
+        "card_1": {
+          "type": "card",
           "settings": {
-            "title": "Chosen with care",
-            "text": "<p>Dresses, care items and daily essentials, picked for simple routines and repeat wear.</p>"
+            "aspect": "4-5",
+            "tone": "slate",
+            "title": "New drops",
+            "text": "Fresh styles for the week.",
+            "link": "shopify://collections/all",
+            "link_label": "Shop now"
           }
         },
-        "fit": {
-          "type": "value",
+        "card_2": {
+          "type": "card",
           "settings": {
-            "title": "Fit help, not guesswork",
-            "text": "<p>Size tables, fit notes and a bra size guide help you choose before you buy.</p>"
+            "aspect": "4-5",
+            "tone": "volt",
+            "title": "Shop all",
+            "text": "Find your next favourite.",
+            "link": "shopify://collections/all",
+            "link_label": "Shop now"
           }
         },
-        "shipping": {
-          "type": "value",
+        "card_3": {
+          "type": "card",
           "settings": {
-            "title": "Clear shipping times",
-            "text": "<p>Product pages show estimated processing and delivery times, with a note that they are not guarantees.</p>"
+            "aspect": "4-5",
+            "tone": "sand",
+            "title": "Collections",
+            "text": "Browse every edit.",
+            "link": "shopify://collections",
+            "link_label": "View collections"
           }
         },
-        "help": {
-          "type": "value",
+        "card_4": {
+          "type": "card",
           "settings": {
-            "title": "Help when you need it",
-            "text": "<p>Send us a message about an order, a product or a size. Your question goes to our email inbox.</p>"
+            "aspect": "4-5",
+            "tone": "clay",
+            "title": "Size guide",
+            "text": "Find your best fit.",
+            "link": "shopify://pages/size-guide",
+            "link_label": "Open the guide"
           }
         }
       },
-      "block_order": ["chosen", "fit", "shipping", "help"],
+      "block_order": ["card_1", "card_2", "card_3", "card_4"],
       "settings": {
-        "color_scheme": "scheme-2",
-        "eyebrow": "The Atelier way",
-        "heading": "A simple way to shop.",
-        "text": ""
+        "tone": "subtle",
+        "eyebrow": "Your edit",
+        "heading": "Shop by mood",
+        "view_all_label": "Shop all",
+        "view_all_link": "shopify://collections",
+        "padding_top": 40,
+        "padding_bottom": 24
       }
     },
-    "care_guide": {
-      "type": "atelier-care-guide",
-      "blocks": {
-        "dresses": {
-          "type": "care",
-          "settings": {
-            "tag": "Dresses",
-            "title": "Wash gently, dry with care",
-            "text": "<p>Always check the care label first. For most dresses, turn the piece inside out, wash cold on a gentle cycle and let it dry in the shade.</p>",
-            "tips": "Turn inside out before washing\nUse a mild, colour-safe detergent\nHang or lay flat to dry\nSteam or iron on a low setting"
-          }
-        },
-        "bras": {
-          "type": "care",
-          "settings": {
-            "tag": "Bras & panties",
-            "title": "Protect shape and stretch",
-            "text": "<p>Hand washing is kindest to elastic and lace. If you use a machine, close hooks, place pieces in a wash bag and choose a gentle, cool cycle.</p>",
-            "tips": "Close bra hooks before washing\nUse a mesh wash bag\nSkip fabric softener and bleach\nDry flat, away from direct heat"
-          }
-        },
-        "care_items": {
-          "type": "care",
-          "settings": {
-            "tag": "Care items",
-            "title": "Use the right tool",
-            "text": "<p>Use each care item as its label directs. A wash bag, lint brush or fabric shaver helps everyday pieces look their best for longer.</p>",
-            "tips": "Read the item's own care label\nUse wash bags for delicates\nClean brushes and tools as directed\nReplace items when they show wear"
-          }
-        }
-      },
-      "block_order": ["dresses", "bras", "care_items"],
+    "image_text": {
+      "type": "zfy-image-text",
       "settings": {
-        "color_scheme": "scheme-1",
-        "eyebrow": "Care guide",
-        "heading": "Keep things in good shape.",
-        "text": "<p>A few simple habits help dresses, intimates, skincare and care items stay in good condition.</p>",
-        "link_label": "Read the full care guide",
-        "link": "shopify://pages/care-guide",
-        "note": "Care labels can differ between suppliers. If the label on your item gives different advice, follow the label."
-      }
-    },
-    "editorial": {
-      "type": "atelier-editorial",
-      "settings": {
-        "color_scheme": "scheme-2",
-        "layout": "image-right",
-        "monogram": "A",
+        "tone": "subtle",
+        "reverse": false,
         "eyebrow": "Our approach",
-        "heading": "Fewer things. Chosen with care.",
-        "text": "<p>We bring together dresses, care items, skincare, body care and intimates in one calm place. Clear product details help you choose well and use what you buy.</p>",
-        "quote": "Care in the details, from fabric notes to fit help.",
-        "primary_label": "Meet the shop",
-        "primary_link": "shopify://pages/about",
-        "secondary_label": "Read our care guide",
-        "secondary_link": "shopify://pages/care-guide"
+        "heading": "Made to move with you",
+        "text": "We pick training fits, daily care and gear that work hard and last. Clear product details help you choose well.",
+        "button_label": "Our story",
+        "link": "shopify://pages/about-us",
+        "padding_top": 40,
+        "padding_bottom": 40
       }
     },
-    "ritual": {
-      "type": "atelier-ritual",
+    "editorial_guides": {
+      "type": "zfy-editorial-carousel",
       "blocks": {
-        "cleanse": {
-          "type": "step",
+        "guide_1": {
+          "type": "card",
           "settings": {
-            "title": "Cleanse",
-            "text": "<p>Begin with a gentle cleanser. Massage it over damp skin, then rinse well.</p>"
+            "tab": "Guides",
+            "aspect": "5-4",
+            "tone": "sand",
+            "title": "Size guide",
+            "text": "Find your best fit before you buy.",
+            "link": "shopify://pages/size-guide",
+            "link_label": "Open the guide"
           }
         },
-        "hydrate": {
-          "type": "step",
+        "guide_2": {
+          "type": "card",
           "settings": {
-            "title": "Hydrate",
-            "text": "<p>Apply a hydrating serum or essence to clean skin. Use a small amount and let it settle.</p>"
+            "tab": "Guides",
+            "aspect": "5-4",
+            "tone": "clay",
+            "title": "Care guide",
+            "text": "Simple habits that keep gear in good shape.",
+            "link": "shopify://pages/care-guide",
+            "link_label": "Read the guide"
           }
         },
-        "seal": {
-          "type": "step",
+        "guide_3": {
+          "type": "card",
           "settings": {
-            "title": "Seal",
-            "text": "<p>Finish with moisturiser to soften the skin. In the morning, add sunscreen as the last step.</p>"
+            "tab": "Help",
+            "aspect": "5-4",
+            "tone": "slate",
+            "title": "Shipping & returns",
+            "text": "Check times and options.",
+            "link": "shopify://pages/shipping-returns",
+            "link_label": "Read more"
+          }
+        },
+        "guide_4": {
+          "type": "card",
+          "settings": {
+            "tab": "Help",
+            "aspect": "5-4",
+            "tone": "ink",
+            "title": "FAQ",
+            "text": "Answers to common questions.",
+            "link": "shopify://pages/faqs",
+            "link_label": "Read the FAQ"
           }
         }
       },
-      "block_order": ["cleanse", "hydrate", "seal"],
+      "block_order": ["guide_1", "guide_2", "guide_3", "guide_4"],
       "settings": {
-        "color_scheme": "scheme-5",
-        "eyebrow": "The daily rhythm",
-        "heading": "A simple ritual, in three steps.",
-        "text": "<p>Start with the basics. A short, steady routine is easier to keep than a long list.</p>",
-        "link_label": "Shop skincare",
-        "link": "shopify://collections/skincare"
+        "tone": "light",
+        "eyebrow": "Help and info",
+        "heading": "Guides and answers",
+        "view_all_label": "Contact us",
+        "view_all_link": "shopify://pages/contact",
+        "padding_top": 40,
+        "padding_bottom": 24
       }
     },
-    "fit_callout": {
-      "type": "atelier-fit-callout",
+    "shop_look": {
+      "type": "zfy-shop-look",
       "blocks": {
-        "note_1": {
-          "type": "note",
-          "settings": { "text": "Measure underbust and bust." }
+        "pin_1": {
+          "type": "pin",
+          "settings": {
+            "x": 40,
+            "y": 45
+          }
         },
-        "note_2": {
-          "type": "note",
-          "settings": { "text": "Check band, cups and straps." }
-        },
-        "note_3": {
-          "type": "note",
-          "settings": { "text": "Compare panty sizes by waist and hip." }
+        "pin_2": {
+          "type": "pin",
+          "settings": {
+            "x": 64,
+            "y": 65
+          }
         }
       },
-      "block_order": ["note_1", "note_2", "note_3"],
+      "block_order": ["pin_1", "pin_2"],
       "settings": {
-        "color_scheme": "scheme-3",
-        "eyebrow": "Size and fit",
-        "heading": "A better fit starts with two measurements.",
-        "text": "<p>Measure your underbust and bust for a starting bra size. Then check the fit notes and our panty size table before you choose.</p>",
-        "open_drawer": true,
-        "button_label": "Open the size guide",
-        "secondary_label": "Read the full guide",
-        "secondary_link": "shopify://pages/size-guide"
+        "tone": "dark",
+        "eyebrow": "Style notes",
+        "heading": "Shop the look",
+        "text": "Tap a pin to see the product and the price.",
+        "padding_top": 40,
+        "padding_bottom": 40
+      }
+    },
+    "seo_links": {
+      "type": "zfy-seo-links",
+      "blocks": {
+        "link_1": {
+          "type": "link",
+          "settings": {
+            "title": "Size guide",
+            "text": "Find your best fit.",
+            "link": "shopify://pages/size-guide"
+          }
+        },
+        "link_2": {
+          "type": "link",
+          "settings": {
+            "title": "Care guide",
+            "text": "Keep your gear in good shape.",
+            "link": "shopify://pages/care-guide"
+          }
+        },
+        "link_3": {
+          "type": "link",
+          "settings": {
+            "title": "Shipping & returns",
+            "text": "Times and options.",
+            "link": "shopify://pages/shipping-returns"
+          }
+        },
+        "link_4": {
+          "type": "link",
+          "settings": {
+            "title": "FAQ",
+            "text": "Answers to common questions.",
+            "link": "shopify://pages/faqs"
+          }
+        }
+      },
+      "block_order": ["link_1", "link_2", "link_3", "link_4"],
+      "settings": {
+        "tone": "light",
+        "eyebrow": "Help and info",
+        "heading": "Find what you need",
+        "padding_top": 40,
+        "padding_bottom": 40
       }
     }
   },
   "order": [
     "hero",
-    "categories",
-    "featured_collection",
-    "values",
-    "care_guide",
-    "editorial",
-    "ritual",
-    "fit_callout"
+    "marquee",
+    "category_tiles",
+    "product_carousel",
+    "editorial_edit",
+    "shop_look",
+    "image_text",
+    "editorial_guides",
+    "seo_links"
   ]
 }

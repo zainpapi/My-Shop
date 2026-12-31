@@ -1,0 +1,104 @@
+{%- comment -%}
+  ZFOR YOU marquee. A moving text strip. The list is shown twice for a
+  smooth loop. Motion pauses on hover and stops for reduced motion.
+{%- endcomment -%}
+{%- liquid
+  assign tone = section.settings.tone | default: 'accent'
+  assign speed = section.settings.speed | default: 40
+  assign aria_label = section.settings.aria_label | default: 'Highlights'
+-%}
+{%- if section.blocks.size > 0 -%}
+  <div
+    class="zfy-marquee zfy-marquee--{{ tone }}"
+    style="--zfy-marquee-speed: {{ speed }}s;"
+    role="region"
+    aria-label="{{ aria_label | escape }}"
+  >
+    <div class="zfy-marquee__track">
+      {%- for group in (1..2) -%}
+        <ul class="zfy-marquee__group" role="list"{% if group == 2 %} aria-hidden="true"{% endif %}>
+          {%- for block in section.blocks -%}
+            <li class="zfy-marquee__item"{% if group == 1 %} {{ block.shopify_attributes }}{% endif %}>
+              {%- if group == 1 and block.settings.link != blank -%}
+                <a href="{{ block.settings.link }}">{{ block.settings.text | escape }}</a>
+              {%- else -%}
+                {{ block.settings.text | escape }}
+              {%- endif -%}
+            </li>
+          {%- endfor -%}
+        </ul>
+      {%- endfor -%}
+    </div>
+  </div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "ZFOR YOU marquee",
+  "class": "section-zfy-marquee",
+  "disabled_on": {
+    "groups": ["header", "footer"]
+  },
+  "max_blocks": 8,
+  "settings": [
+    {
+      "type": "select",
+      "id": "tone",
+      "label": "Background",
+      "options": [
+        { "value": "accent", "label": "Volt green" },
+        { "value": "dark", "label": "Black" },
+        { "value": "light", "label": "Light grey" }
+      ],
+      "default": "accent"
+    },
+    {
+      "type": "range",
+      "id": "speed",
+      "label": "Loop time",
+      "min": 20,
+      "max": 80,
+      "step": 5,
+      "unit": "s",
+      "default": 40,
+      "info": "A longer time makes the text move slower."
+    },
+    {
+      "type": "text",
+      "id": "aria_label",
+      "label": "Accessible label",
+      "default": "Highlights"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "item",
+      "name": "Message",
+      "settings": [
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Text",
+          "default": "New drops every week"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Link (optional)"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "ZFOR YOU marquee",
+      "blocks": [
+        { "type": "item", "settings": { "text": "New drops every week" } },
+        { "type": "item", "settings": { "text": "Train hard. Rest well.", "link": "shopify://collections/all" } },
+        { "type": "item", "settings": { "text": "Free shipping over the store threshold", "link": "shopify://pages/shipping-returns" } },
+        { "type": "item", "settings": { "text": "Find your fit with the size guide", "link": "shopify://pages/size-guide" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

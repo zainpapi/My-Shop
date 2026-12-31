@@ -1,0 +1,149 @@
+{%- comment -%}
+  ZFOR YOU side wall pop-up. A card that slides in from the left or right
+  screen edge after a delay. The close button hides it for some days by
+  using the browser storage.
+{%- endcomment -%}
+{%- liquid
+  assign heading = section.settings.heading | default: 'Join the list'
+  assign side = section.settings.side | default: 'right'
+  assign delay = section.settings.delay | default: 5
+  assign dismiss_days = section.settings.dismiss_days | default: 7
+-%}
+{%- if section.settings.enabled -%}
+  {{ 'zfy.css' | asset_url | stylesheet_tag }}
+  <aside
+    class="zfy-sidepop zfy-sidepop--{{ side }}"
+    data-zfy-sidepop
+    data-delay="{{ delay }}"
+    data-days="{{ dismiss_days }}"
+    data-popup-id="{{ section.id }}"
+    aria-hidden="true"
+    aria-label="{{ heading | escape }}"
+  >
+    <button type="button" class="zfy-sidepop__close" data-zfy-sidepop-close>
+      {%- render 'zfy-icons', icon: 'close' -%}
+      <span class="visually-hidden">Close offer</span>
+    </button>
+
+    {%- if section.settings.image != blank -%}
+      {{
+        section.settings.image
+        | image_url: width: 700
+        | image_tag:
+          loading: 'lazy',
+          widths: '350,500,700',
+          sizes: '(min-width: 400px) 340px, 90vw',
+          class: 'zfy-sidepop__img',
+          alt: section.settings.image.alt | default: heading
+      }}
+    {%- endif -%}
+
+    {%- if section.settings.tag != blank -%}
+      <p class="zfy-sidepop__tag">{{ section.settings.tag | escape }}</p>
+    {%- endif -%}
+    <h2 class="zfy-sidepop__title">{{ heading | escape }}</h2>
+    {%- if section.settings.text != blank -%}
+      <p class="zfy-sidepop__text">{{ section.settings.text | escape | newline_to_br }}</p>
+    {%- endif -%}
+    {%- if section.settings.code != blank -%}
+      <p class="zfy-sidepop__code">
+        <span>Code</span>
+        <strong>{{ section.settings.code | escape }}</strong>
+      </p>
+    {%- endif -%}
+    {%- if section.settings.button_label != blank and section.settings.button_link != blank -%}
+      <a class="zfy-btn zfy-sidepop__btn" href="{{ section.settings.button_link }}">
+        {{ section.settings.button_label | escape }}
+      </a>
+    {%- endif -%}
+  </aside>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "ZFOR YOU side pop-up",
+  "class": "section-zfy-side-popup",
+  "enabled_on": {
+    "groups": ["footer"]
+  },
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "enabled",
+      "label": "Show the pop-up",
+      "default": true
+    },
+    {
+      "type": "select",
+      "id": "side",
+      "label": "Screen edge",
+      "options": [
+        { "value": "left", "label": "Left" },
+        { "value": "right", "label": "Right" }
+      ],
+      "default": "right"
+    },
+    {
+      "type": "range",
+      "id": "delay",
+      "label": "Show after",
+      "min": 0,
+      "max": 30,
+      "step": 1,
+      "unit": "s",
+      "default": 5
+    },
+    {
+      "type": "range",
+      "id": "dismiss_days",
+      "label": "Stay hidden after close",
+      "min": 1,
+      "max": 90,
+      "step": 1,
+      "unit": "d",
+      "default": 7
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Image (optional)"
+    },
+    {
+      "type": "text",
+      "id": "tag",
+      "label": "Small text above heading",
+      "default": "Just for you"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Get 10% off your first order"
+    },
+    {
+      "type": "textarea",
+      "id": "text",
+      "label": "Text",
+      "default": "Join the list for early access to new drops, restocks and training notes."
+    },
+    {
+      "type": "text",
+      "id": "code",
+      "label": "Code to show (optional)",
+      "info": "For example FIRST10. Leave empty to hide the code box."
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button label",
+      "default": "Shop new drops"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Button link",
+      "info": "If empty, the button is hidden."
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,128 @@
+{%- comment -%}
+  ZFOR YOU floating actions. A help button with a small panel of links,
+  and a back-to-top button that shows after the user scrolls down.
+{%- endcomment -%}
+{%- liquid
+  assign help_heading = section.settings.help_heading | default: 'Need a hand?'
+-%}
+{{ 'zfy.css' | asset_url | stylesheet_tag }}
+<div class="zfy-float" data-zfy-float>
+  {%- if section.settings.show_help -%}
+    <div class="zfy-float__panel" id="ZfyHelpPanel" data-zfy-help-panel hidden>
+      <div class="zfy-float__panelhead">
+        <p class="zfy-float__paneltitle">{{ help_heading | escape }}</p>
+        <button type="button" class="zfy-float__panelclose" data-zfy-help-close>
+          {%- render 'zfy-icons', icon: 'close' -%}
+          <span class="visually-hidden">Close help panel</span>
+        </button>
+      </div>
+      {%- if section.settings.help_text != blank -%}
+        <p class="zfy-float__paneltext">{{ section.settings.help_text | escape }}</p>
+      {%- endif -%}
+      {%- if section.blocks.size > 0 -%}
+        <ul class="zfy-float__links" role="list">
+          {%- for block in section.blocks -%}
+            {%- if block.settings.link != blank -%}
+              <li {{ block.shopify_attributes }}>
+                <a href="{{ block.settings.link }}">
+                  {{ block.settings.label | escape }}
+                  {%- render 'zfy-icons', icon: 'arrow-right' -%}
+                </a>
+              </li>
+            {%- endif -%}
+          {%- endfor -%}
+        </ul>
+      {%- endif -%}
+    </div>
+    <button
+      type="button"
+      class="zfy-float__btn"
+      data-zfy-help-toggle
+      aria-expanded="false"
+      aria-controls="ZfyHelpPanel"
+    >
+      {%- render 'zfy-icons', icon: 'chat' -%}
+      <span>{{ section.settings.help_label | default: 'Help' | escape }}</span>
+    </button>
+  {%- endif -%}
+
+  {%- if section.settings.show_top -%}
+    <button type="button" class="zfy-float__top" data-zfy-top>
+      {%- render 'zfy-icons', icon: 'arrow-up' -%}
+      <span class="visually-hidden">Back to top</span>
+    </button>
+  {%- endif -%}
+</div>
+
+{% schema %}
+{
+  "name": "ZFOR YOU floating actions",
+  "class": "section-zfy-floating-actions",
+  "enabled_on": {
+    "groups": ["footer"]
+  },
+  "max_blocks": 6,
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "show_help",
+      "label": "Show help button",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "help_label",
+      "label": "Help button label",
+      "default": "Help"
+    },
+    {
+      "type": "text",
+      "id": "help_heading",
+      "label": "Help panel heading",
+      "default": "Need a hand?"
+    },
+    {
+      "type": "text",
+      "id": "help_text",
+      "label": "Help panel text",
+      "default": "Quick links to sizes, shipping and answers."
+    },
+    {
+      "type": "checkbox",
+      "id": "show_top",
+      "label": "Show back-to-top button",
+      "default": true
+    }
+  ],
+  "blocks": [
+    {
+      "type": "link",
+      "name": "Help link",
+      "settings": [
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Label",
+          "default": "Size guide"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Link"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "ZFOR YOU floating actions",
+      "blocks": [
+        { "type": "link", "settings": { "label": "Size guide", "link": "shopify://pages/size-guide" } },
+        { "type": "link", "settings": { "label": "Shipping & returns", "link": "shopify://pages/shipping-returns" } },
+        { "type": "link", "settings": { "label": "FAQ", "link": "shopify://pages/faqs" } },
+        { "type": "link", "settings": { "label": "Contact us", "link": "shopify://pages/contact" } }
+      ]
+    }
+  ]
+}
+{% endschema %}
