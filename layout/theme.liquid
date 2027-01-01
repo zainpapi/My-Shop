@@ -7,6 +7,18 @@
     <meta name="theme-color" content="#F7F4F1">
     <link rel="canonical" href="{{ canonical_url }}">
 
+    <script>
+      (function () {
+        try {
+          if (window.localStorage.getItem('zfy-theme') === 'dark') {
+            document.documentElement.classList.add('zfy-dark');
+          }
+        } catch (error) {
+          /* storage can be blocked; light mode is the default */
+        }
+      })();
+    </script>
+
     {%- if settings.favicon != blank -%}
       <link rel="icon" type="image/png" href="{{ settings.favicon | image_url: width: 32, height: 32 }}">
     {%- else -%}
@@ -339,6 +351,8 @@
     {%- endif -%}
 
     {% sections 'header-group' %}
+
+    {% render 'zfy-lamp' %}
 
     <main
       id="MainContent"

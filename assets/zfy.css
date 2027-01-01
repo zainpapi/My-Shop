@@ -3751,3 +3751,508 @@ body.zfy {
   letter-spacing: 0;
   text-transform: none;
 }
+
+/* 29. Brand logo lockup: heart instead of the O, SVG monogram ------------- */
+.zfy-logo__mono {
+  display: block;
+  flex: none;
+  width: 3.6rem;
+  height: 3.6rem;
+  border-radius: 0;
+  background: none;
+  padding: 0;
+}
+
+.zfy-logo__heart {
+  display: inline-block;
+  width: 0.74em;
+  height: 0.74em;
+  margin: 0 0.04em;
+  vertical-align: -0.04em;
+  fill: var(--zfy-accent);
+}
+
+/* 30. Lamp and dark mode -------------------------------------------------- */
+.zfy-lamp {
+  position: fixed;
+  top: calc(var(--zfy-usp-h) + var(--zfy-header-h));
+  left: 1.6rem;
+  z-index: 240;
+  width: 11rem;
+  pointer-events: none;
+}
+
+.zfy-lamp__rig {
+  position: relative;
+  width: 11rem;
+  height: 28rem;
+  transform-origin: 50% 0;
+  transform: rotate(0rad);
+  will-change: transform;
+}
+
+.zfy-lamp__shade {
+  display: block;
+  width: 11rem;
+  height: 13.75rem;
+  overflow: visible;
+}
+
+.zfy-lamp__halo,
+.zfy-lamp__cone {
+  position: absolute;
+  pointer-events: none;
+  transition: opacity 0.5s ease;
+}
+
+.zfy-lamp__halo {
+  top: 10.5rem;
+  left: 50%;
+  width: 34rem;
+  height: 34rem;
+  margin: -8rem 0 0 -17rem;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(255, 214, 150, 0.5), rgba(255, 214, 150, 0.16) 45%, transparent 72%);
+  filter: blur(6px);
+}
+
+.zfy-lamp__cone {
+  top: 12rem;
+  left: 50%;
+  width: 30rem;
+  height: 36rem;
+  margin-left: -15rem;
+  background: linear-gradient(180deg, rgba(255, 220, 160, 0.34), rgba(255, 220, 160, 0.08) 55%, transparent);
+  clip-path: polygon(44% 0, 56% 0, 100% 100%, 0 100%);
+  filter: blur(10px);
+}
+
+.zfy-lamp__glow,
+.zfy-lamp__rimglow,
+.zfy-lamp__bulb {
+  transition: opacity 0.5s ease;
+}
+
+.zfy-lamp__glow {
+  opacity: 0.7;
+}
+
+.zfy-lamp__pull {
+  position: absolute;
+  top: 8.5rem;
+  left: 75%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  height: calc(5.2rem + var(--zfy-pull, 0px));
+  padding: 0 0.8rem;
+  border: 0;
+  background: transparent;
+  cursor: grab;
+  pointer-events: auto;
+  touch-action: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.zfy-lamp__pull:active {
+  cursor: grabbing;
+}
+
+.zfy-lamp__cord {
+  flex: 1 1 auto;
+  width: 0.15rem;
+  min-height: 2.2rem;
+  border-radius: 1px;
+  background: linear-gradient(180deg, #6b4a3a, #b98a5e);
+}
+
+.zfy-lamp__bead {
+  flex: none;
+  width: 1.05rem;
+  height: 1.45rem;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #ffe6bd, #b8824a 70%, #7a5230);
+  box-shadow: 0 0.2rem 0.4rem rgba(42, 30, 35, 0.35);
+}
+
+.zfy-lamp__pull:focus-visible {
+  outline: none;
+}
+
+.zfy-lamp__pull:focus-visible .zfy-lamp__bead {
+  outline: 2px solid var(--zfy-accent);
+  outline-offset: 3px;
+}
+
+.zfy-lamp__hint {
+  position: absolute;
+  top: 27.4rem;
+  left: -2.4rem;
+  width: 16rem;
+  margin: 0;
+  text-align: center;
+  font: var(--zfy-meta);
+  color: var(--zfy-text-muted);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.zfy-lamp:hover .zfy-lamp__hint,
+.zfy-lamp:focus-within .zfy-lamp__hint {
+  opacity: 1;
+}
+
+/* Dark mode: the lamp light is out and the room turns dark */
+html.zfy-dark {
+  color-scheme: dark;
+  --zfy-surface-default: #171114;
+  --zfy-surface-subtle: #211820;
+  --zfy-surface-subdued: #32242b;
+  --zfy-surface-inverse: #f6ece5;
+  --zfy-accent: #e9a4b5;
+  --zfy-accent-ink: #241419;
+  --zfy-border: #3a2a31;
+  --zfy-border-strong: #f6ece5;
+  --zfy-text: #f4e9e3;
+  --zfy-text-muted: #bda8af;
+  --zfy-text-disabled: #6e5d64;
+  --zfy-text-inverse: #241419;
+  --zfy-sale: #ff8a9a;
+}
+
+html.zfy-dark body {
+  background-color: #171114;
+  color: #f4e9e3;
+}
+
+html.zfy-dark .zfy-header {
+  background: #171114;
+  color: #f4e9e3;
+}
+
+html.zfy-dark .zfy-footer,
+html.zfy-dark .zfy-section--dark,
+html.zfy-dark .zfy-pagehero {
+  background: #0e0a0c;
+  color: #f4e9e3;
+}
+
+html.zfy-dark .zfy-footer .zfy-footer__heading,
+html.zfy-dark .zfy-footer h2 {
+  color: #f6ece5;
+}
+
+html.zfy-dark .zfy-pagehero__eyebrow {
+  color: #e7c7b8;
+}
+
+html.zfy-dark .zfy-pagehero__text {
+  color: rgba(244, 233, 227, 0.78);
+}
+
+html.zfy-dark .zfy-stage {
+  background: #171114;
+}
+
+html.zfy-dark .zfy-stage::after {
+  background: linear-gradient(
+    90deg,
+    rgba(23, 17, 20, 0.97) 0%,
+    rgba(23, 17, 20, 0.9) 34%,
+    rgba(23, 17, 20, 0.3) 54%,
+    rgba(23, 17, 20, 0) 72%
+  );
+}
+
+html.zfy-dark .zfy-lamp__halo,
+html.zfy-dark .zfy-lamp__cone {
+  opacity: 0;
+}
+
+html.zfy-dark .zfy-lamp__glow {
+  opacity: 0.05;
+}
+
+html.zfy-dark .zfy-lamp__rimglow {
+  opacity: 0.16;
+}
+
+html.zfy-dark .zfy-lamp__bulb {
+  opacity: 0.22;
+}
+
+/* Dawn colour schemes turn dark with the page */
+html.zfy-dark .color-scheme-1,
+html.zfy-dark .color-scheme-2 {
+  --color-background: 23, 17, 20;
+  --gradient-background: #171114;
+  --color-foreground: 244, 233, 227;
+  --color-background-contrast: 58, 42, 49;
+  --color-shadow: 0, 0, 0;
+  --color-button: 233, 164, 181;
+  --color-button-text: 36, 20, 25;
+  --color-secondary-button: 23, 17, 20;
+  --color-secondary-button-text: 244, 233, 227;
+  --color-link: 244, 233, 227;
+  --color-badge-foreground: 244, 233, 227;
+  --color-badge-background: 23, 17, 20;
+  --color-badge-border: 244, 233, 227;
+}
+
+html.zfy-dark .color-scheme-5 {
+  --color-background: 30, 23, 27;
+  --gradient-background: #1e171b;
+  --color-foreground: 244, 233, 227;
+  --color-button: 233, 164, 181;
+  --color-button-text: 36, 20, 25;
+  --color-secondary-button: 30, 23, 27;
+  --color-secondary-button-text: 244, 233, 227;
+  --color-link: 244, 233, 227;
+}
+
+html.zfy-dark .gradient {
+  background: var(--gradient-background);
+}
+
+html.zfy-dark .zfy-float__panel {
+  background: var(--zfy-surface-default);
+}
+
+body,
+.zfy-section,
+.zfy-header,
+.zfy-footer,
+.zfy-pagehero,
+.zfy-stage,
+.zfy-imagetext {
+  transition:
+    background-color 0.5s ease,
+    color 0.5s ease;
+}
+
+@media (max-width: 1023px) {
+  html.zfy-dark .zfy-stage::after {
+    background: linear-gradient(
+      0deg,
+      rgba(23, 17, 20, 0.97) 0%,
+      rgba(23, 17, 20, 0.9) 40%,
+      rgba(23, 17, 20, 0) 72%
+    );
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .zfy-lamp__halo {
+    animation: zfy-lamp-breathe 5.5s ease-in-out infinite alternate;
+  }
+}
+
+.zfy-lamp.is-switching .zfy-lamp__bulb {
+  animation: zfy-lamp-flicker 0.65s linear;
+}
+
+@keyframes zfy-lamp-breathe {
+  from {
+    opacity: 0.82;
+    transform: scale(1);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1.04);
+  }
+}
+
+@keyframes zfy-lamp-flicker {
+  0% { opacity: 1; }
+  15% { opacity: 0.25; }
+  30% { opacity: 1; }
+  45% { opacity: 0.4; }
+  60% { opacity: 1; }
+  75% { opacity: 0.55; }
+  100% { opacity: 1; }
+}
+
+@media (max-width: 749px) {
+  .zfy-lamp {
+    left: 0.4rem;
+    width: 8.4rem;
+  }
+
+  .zfy-lamp__rig {
+    width: 8.4rem;
+    height: 24rem;
+  }
+
+  .zfy-lamp__shade {
+    width: 8.4rem;
+    height: 10.5rem;
+  }
+
+  .zfy-lamp__pull {
+    top: 6.5rem;
+    height: calc(4.2rem + var(--zfy-pull, 0px));
+  }
+
+  .zfy-lamp__hint {
+    display: none;
+  }
+
+  .zfy-lamp__halo {
+    top: 8rem;
+    width: 24rem;
+    height: 24rem;
+    margin: -6rem 0 0 -12rem;
+  }
+
+  .zfy-lamp__cone {
+    top: 9rem;
+    width: 20rem;
+    height: 26rem;
+    margin-left: -10rem;
+  }
+}
+
+/* 31. Responsive polish for small phones and tablets ---------------------- */
+@media (max-width: 749px) {
+  .zfy-pagehero {
+    padding: 4.8rem 0 3.6rem;
+  }
+
+  .zfy-marquee__item {
+    font-size: 2rem;
+  }
+
+  .zfy-usp {
+    font-size: 1.1rem;
+  }
+
+  .zfy-float {
+    right: 1.2rem;
+    bottom: 1.2rem;
+  }
+
+  .zfy-empty {
+    padding: 3.2rem 1.8rem;
+  }
+
+  .zfy-size__table th,
+  .zfy-size__table td {
+    padding: 1rem 1.2rem;
+    font-size: 1.3rem;
+  }
+
+  .zfy-section__intro {
+    font-size: 1.4rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .zfy-header__inner {
+    gap: 0.6rem;
+    padding-inline: 1.2rem;
+  }
+
+  .zfy-logo {
+    gap: 0.7rem;
+  }
+
+  .zfy-logo__mono {
+    width: 3rem;
+    height: 3rem;
+  }
+
+  .zfy-logo__text {
+    font-size: 1.6rem;
+    letter-spacing: 0.12em;
+  }
+
+  .zfy-logo__tag {
+    display: none;
+  }
+
+  .zfy-header__actions .zfy-iconbtn {
+    width: 4rem;
+  }
+
+  .zfy-stage__inner {
+    padding-top: 15rem;
+  }
+
+  .zfy-tile__body {
+    padding: 1.2rem;
+  }
+
+  .zfy-tile__text {
+    font-size: 1.2rem;
+  }
+
+  .zfy-section__title {
+    font-size: 2.4rem;
+  }
+
+  .zfy-tabs {
+    gap: 0 1.6rem;
+  }
+
+  .zfy-section__head {
+    margin-bottom: 1.8rem;
+  }
+}
+
+/* 32. Motion graphics ----------------------------------------------------- */
+.js-zfy [data-zfy-reveal] {
+  transition:
+    opacity 0.8s var(--zfy-ease-out),
+    transform 0.8s var(--zfy-ease-out);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .js-zfy [data-zfy-reveal]:not(.is-visible) {
+    opacity: 0;
+    transform: translateY(1.8rem);
+  }
+
+  .zfy-pagehero::before {
+    content: '';
+    position: absolute;
+    inset: -30%;
+    background: radial-gradient(closest-side, rgba(233, 164, 181, 0.16), transparent 70%);
+    animation: zfy-glow-drift 12s ease-in-out infinite alternate;
+    pointer-events: none;
+  }
+
+  .zfy-tile,
+  .zfy-editorial__card,
+  .zfy-card {
+    transition: transform 0.4s var(--zfy-ease-out);
+  }
+
+  .zfy-tile:hover,
+  .zfy-tile:focus-visible,
+  .zfy-editorial__card:hover,
+  .zfy-editorial__card:focus-within {
+    transform: translateY(-4px);
+  }
+
+  .zfy-section__viewall,
+  .zfy-btn {
+    transition:
+      background-color 0.25s ease-in-out,
+      color 0.25s ease-in-out,
+      border-color 0.25s ease-in-out,
+      transform 0.25s var(--zfy-ease-out);
+  }
+
+  .zfy-btn:hover {
+    transform: translateY(-1px);
+  }
+}
+
+@keyframes zfy-glow-drift {
+  from {
+    transform: translate3d(-12%, -8%, 0) scale(1);
+  }
+  to {
+    transform: translate3d(14%, 10%, 0) scale(1.15);
+  }
+}
