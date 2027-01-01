@@ -22,13 +22,11 @@
       </form>
 
       <nav class="atelier-404__nav" aria-label="Shop categories">
-        <a href="{{ routes.collections_url }}/dresses">Dresses</a>
-        <a href="{{ routes.collections_url }}/care-items">Care Items</a>
-        <a href="{{ routes.collections_url }}/skincare">Skincare</a>
-        <a href="{{ routes.collections_url }}/body-care">Body Care</a>
-        <a href="{{ routes.collections_url }}/clothing">Clothing</a>
-        <a href="{{ routes.collections_url }}/bras">Bras</a>
-        <a href="{{ routes.collections_url }}/panties">Panties</a>
+        <a href="{{ routes.all_products_collection_url }}">Shop all</a>
+        <a href="{{ routes.search_url }}?q=dress&amp;type=product">Dresses</a>
+        <a href="{{ routes.search_url }}?q=top&amp;type=product">Tops</a>
+        <a href="{{ routes.search_url }}?q=set&amp;type=product">Lounge sets</a>
+        <a href="{{ routes.search_url }}?q=hair&amp;type=product">Hair clips</a>
       </nav>
 
       <a href="{{ routes.root_url }}" class="atelier-text-link">Back to home</a>

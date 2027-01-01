@@ -45,6 +45,7 @@
             if tile_image == blank and tile_collection != blank
               assign tile_image = tile_collection.featured_image | default: tile_collection.products.first.featured_image
             endif
+            assign tile_asset = block.settings.asset_image
             assign tile_title = block.settings.title
             if tile_title == blank and tile_collection != blank
               assign tile_title = tile_collection.title
@@ -66,6 +67,15 @@
                   sizes: '(min-width: 1024px) 24vw, 50vw',
                   alt: tile_alt
               }}
+            {%- elsif tile_asset != blank -%}
+              <img
+                src="{{ tile_asset | asset_url }}"
+                width="880"
+                height="1184"
+                sizes="(min-width: 1024px) 24vw, 50vw"
+                alt="{{ tile_alt | escape }}"
+                loading="lazy"
+              >
             {%- else -%}
               <span class="zfy-tile__placeholder" aria-hidden="true"></span>
             {%- endif -%}
@@ -128,9 +138,9 @@
       "id": "tone",
       "label": "Background",
       "options": [
-        { "value": "light", "label": "White" },
-        { "value": "subtle", "label": "Light grey" },
-        { "value": "dark", "label": "Black" }
+        { "value": "light", "label": "Cream" },
+        { "value": "subtle", "label": "Blush" },
+        { "value": "dark", "label": "Berry black" }
       ],
       "default": "light"
     },
@@ -138,7 +148,7 @@
       "type": "text",
       "id": "eyebrow",
       "label": "Small text above heading",
-      "default": "Find your fit"
+      "default": "zain for you"
     },
     {
       "type": "text",
@@ -150,7 +160,7 @@
       "type": "text",
       "id": "intro",
       "label": "Short text",
-      "default": "Tops, bottoms, accessories and sets. Pick a lane and go."
+      "default": "A small edit for your wardrobe. Pick a category to start."
     },
     {
       "type": "text",
@@ -168,7 +178,7 @@
       "type": "text",
       "id": "goals_heading",
       "label": "Goal links heading",
-      "default": "Shop by goal"
+      "default": "Browse by piece"
     },
     {
       "type": "range",
@@ -210,6 +220,12 @@
         },
         {
           "type": "text",
+          "id": "asset_image",
+          "label": "Theme image file name",
+          "info": "Optional. Use a file from the theme Assets folder, for example zforu-cat-dresses.jpg, when no image is selected above."
+        },
+        {
+          "type": "text",
           "id": "title",
           "label": "Title",
           "info": "If empty, the collection title is used."
@@ -242,7 +258,7 @@
           "type": "text",
           "id": "title",
           "label": "Title",
-          "default": "Training"
+          "default": "Dresses"
         },
         {
           "type": "url",
@@ -256,14 +272,14 @@
     {
       "name": "ZFOR YOU category tiles",
       "blocks": [
-        { "type": "tile", "settings": { "title": "Tops", "text": "Tees and tanks.", "link": "shopify://collections/all", "link_label": "Shop tops" } },
-        { "type": "tile", "settings": { "title": "Bottoms", "text": "Shorts and leggings.", "link": "shopify://collections/all", "link_label": "Shop bottoms" } },
-        { "type": "tile", "settings": { "title": "Accessories", "text": "Gear that keeps up.", "link": "shopify://collections/all", "link_label": "Shop gear" } },
-        { "type": "tile", "settings": { "title": "Sets", "text": "Ready-to-go fits.", "link": "shopify://collections/all", "link_label": "Shop sets" } },
-        { "type": "goal", "settings": { "title": "Training", "link": "shopify://collections/all" } },
-        { "type": "goal", "settings": { "title": "Everyday", "link": "shopify://collections/all" } },
-        { "type": "goal", "settings": { "title": "New in", "link": "shopify://collections/all" } },
-        { "type": "goal", "settings": { "title": "Best sellers", "link": "shopify://collections/all" } }
+        { "type": "tile", "settings": { "asset_image": "zforu-cat-dresses.jpg", "title": "Dresses", "text": "Ribbed midi, mini and more.", "link": "/search?q=dress&type=product", "link_label": "Shop dresses" } },
+        { "type": "tile", "settings": { "asset_image": "zforu-cat-tops.jpg", "title": "Tops & knits", "text": "Soft ribbed crop tops.", "link": "/search?q=top&type=product", "link_label": "Shop tops" } },
+        { "type": "tile", "settings": { "asset_image": "zforu-cat-sets.jpg", "title": "Lounge & sets", "text": "Fleece sets and tracksuits.", "link": "/search?q=set&type=product", "link_label": "Shop sets" } },
+        { "type": "tile", "settings": { "asset_image": "zforu-cat-accessories.jpg", "title": "Accessories", "text": "Hair clips, necklaces and ear cuffs.", "link": "shopify://collections/all", "link_label": "Shop accessories" } },
+        { "type": "goal", "settings": { "title": "Dresses", "link": "/search?q=dress&type=product" } },
+        { "type": "goal", "settings": { "title": "Lounge sets", "link": "/search?q=set&type=product" } },
+        { "type": "goal", "settings": { "title": "Tops & knits", "link": "/search?q=top&type=product" } },
+        { "type": "goal", "settings": { "title": "Size guide", "link": "shopify://pages/size-guide" } }
       ]
     }
   ]

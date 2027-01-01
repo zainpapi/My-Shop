@@ -6,7 +6,7 @@
         "tone": "dark",
         "eyebrow": "FAQ",
         "heading": "Good to know.",
-        "text": "<p>Short answers about orders, returns, sizing and product care. If your question is not here, send us a message.</p>"
+        "text": "<p>Short answers about orders, sizing, delivery and care. If your question is not here, send us a message.</p>"
       }
     },
     "faq": {
@@ -25,7 +25,7 @@
           "settings": {
             "category": "orders",
             "question": "What shipping options are available?",
-            "answer": "<p>Available shipping methods and costs are shown at checkout. Shipping times vary by product, supplier and destination. See the shipping times section below for details.</p>"
+            "answer": "<p>Available shipping methods and costs are shown at checkout. Shipping times vary by piece and destination. See the shipping times below for details.</p>"
           }
         },
         "returns_start": {
@@ -33,7 +33,7 @@
           "settings": {
             "category": "returns",
             "question": "How do I start a return?",
-            "answer": "<p>Contact us before sending anything back. We will confirm whether your item is eligible and share the return address and next steps.</p>"
+            "answer": "<p>Contact us within 14 days of delivery before sending anything back. We will confirm whether your item is eligible and share the return address and next steps.</p>"
           }
         },
         "returns_damaged": {
@@ -44,52 +44,36 @@
             "answer": "<p>Send us a message with your order number and a photo of the item and packaging. We will look into it and explain the next step.</p>"
           }
         },
-        "fit_bra": {
+        "fit_size": {
           "type": "question",
           "settings": {
             "category": "fit",
-            "question": "How do I find my bra size?",
-            "answer": "<p>Measure your underbust and bust, then use our <a href=\"/pages/size-guide\">size and fit guide</a> for a starting size. Sizing changes between brands and styles, so check the fit notes too.</p>"
+            "question": "How do I find my size?",
+            "answer": "<p>Measure your bust, waist and hips, then compare them with our <a href=\"/pages/size-guide\">size guide</a>. Each product page also lists the available sizes and any fit notes.</p>"
           }
         },
         "fit_between": {
           "type": "question",
           "settings": {
             "category": "fit",
-            "question": "What is a sister size?",
-            "answer": "<p>A sister size keeps a similar cup volume on a different band. For example, 32D is a sister size to 30DD/E and 34C. Use it as a next step when one size feels close but not right.</p>"
+            "question": "What if I am between two sizes?",
+            "answer": "<p>Size up for a looser fit. Ribbed knits and stretch fabrics have some give, so choose the size that matches your largest measurement. Check the product page for fit notes too.</p>"
           }
         },
-        "fit_panty": {
+        "fit_accessories": {
           "type": "question",
           "settings": {
             "category": "fit",
-            "question": "How do I choose a panty size?",
-            "answer": "<p>Compare your waist and hip measurements with our <a href=\"/pages/size-guide\">panty size table</a>. If you are between sizes, choose the fit you prefer: closer for a second-skin feel, roomier for more coverage.</p>"
+            "question": "Do accessories come in one size?",
+            "answer": "<p>Hair clips, ear cuffs and necklaces are one size unless the product page says otherwise. Check the product description for measurements.</p>"
           }
         },
-        "skincare_use": {
-          "type": "question",
-          "settings": {
-            "category": "skincare",
-            "question": "How do I use a new skincare product?",
-            "answer": "<p>Follow the directions on the product page and packaging. Apply a small amount first. Stop use if irritation occurs.</p>"
-          }
-        },
-        "skincare_ingredients": {
-          "type": "question",
-          "settings": {
-            "category": "skincare",
-            "question": "Where can I find the ingredients?",
-            "answer": "<p>Each skincare product page has an Ingredients section. Always check the full ingredient list on the product packaging before use.</p>"
-          }
-        },
-        "care_intimates": {
+        "care_fabric": {
           "type": "question",
           "settings": {
             "category": "care",
-            "question": "How should I care for bras and panties?",
-            "answer": "<p>Follow the care label inside the garment. Use the wash and drying instructions on that label for the best result.</p>"
+            "question": "How should I care for my pieces?",
+            "answer": "<p>Follow the care label inside each piece. As a guide, wash cold on a gentle cycle, turn prints inside out and dry in the shade. Our <a href=\"/pages/care-guide\">care guide</a> has more detail.</p>"
           }
         },
         "care_colour": {
@@ -106,12 +90,10 @@
         "orders_shipping",
         "returns_start",
         "returns_damaged",
-        "fit_bra",
+        "fit_size",
         "fit_between",
-        "fit_panty",
-        "skincare_use",
-        "skincare_ingredients",
-        "care_intimates",
+        "fit_accessories",
+        "care_fabric",
         "care_colour"
       ],
       "settings": {
@@ -120,7 +102,7 @@
         "eyebrow": "Questions, answered",
         "heading": "Find the answer you need.",
         "aside_heading": "Browse by topic",
-        "aside_text": "<p>Short answers about orders, fit, skincare and care. If your question is not here, send us a message.</p>",
+        "aside_text": "<p>Short answers about orders, size, delivery and care. If your question is not here, send us a message.</p>",
         "aside_link_label": "Contact us",
         "aside_link": "shopify://pages/contact"
       }

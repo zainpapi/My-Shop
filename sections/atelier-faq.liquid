@@ -1,6 +1,6 @@
 {%- liquid
-  assign group_keys = 'orders,returns,fit,skincare,care' | split: ','
-  assign group_labels = 'Orders and delivery|Returns|Sizing and fit|Skincare|Product care' | split: '|'
+  assign group_keys = 'orders,returns,fit,care' | split: ','
+  assign group_labels = 'Orders and delivery|Returns|Sizing and fit|Product care' | split: '|'
 -%}
 
 <section class="atelier-faq color-{{ section.settings.color_scheme }} gradient">
@@ -169,7 +169,7 @@
       "type": "richtext",
       "id": "aside_text",
       "label": "Side text",
-      "default": "<p>Short answers about orders, fit, skincare and care. If your question is not here, send us a message.</p>"
+      "default": "<p>Short answers about orders, size, delivery and care. If your question is not here, send us a message.</p>"
     },
     {
       "type": "text",
@@ -196,7 +196,6 @@
             { "value": "orders", "label": "Orders and delivery" },
             { "value": "returns", "label": "Returns" },
             { "value": "fit", "label": "Sizing and fit" },
-            { "value": "skincare", "label": "Skincare" },
             { "value": "care", "label": "Product care" }
           ],
           "default": "orders"

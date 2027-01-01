@@ -5,8 +5,8 @@
       "settings": {
         "tone": "dark",
         "eyebrow": "Care guide",
-        "heading": "Keep the things you love in good shape.",
-        "text": "<p>Simple care for training fits, daily gear and the pieces you wear most.</p>"
+        "heading": "Keep the pieces you love in good shape.",
+        "text": "<p>Simple care for dresses, knits, lounge sets and accessories.</p>"
       }
     },
     "care_guide": {
@@ -21,6 +21,15 @@
             "tips": "Turn inside out before washing\nUse a mild, colour-safe detergent\nHang or lay flat to dry\nSteam or iron on a low setting"
           }
         },
+        "knitwear": {
+          "type": "care",
+          "settings": {
+            "tag": "Knits & lounge sets",
+            "title": "Keep knits soft and in shape",
+            "text": "<p>Ribbed knits and fleece sets hold their shape best when washed cold on a gentle cycle. Never wring them out.</p>",
+            "tips": "Wash inside out on a gentle cycle\nSkip the tumble dryer\nDry flat on a towel\nFold, do not hang, to store"
+          }
+        },
         "delicate": {
           "type": "care",
           "settings": {
@@ -30,31 +39,13 @@
             "tips": "Check the label before washing\nUse a mild detergent for delicates\nDo not wring or twist\nDry flat in the shade"
           }
         },
-        "bras": {
+        "accessories": {
           "type": "care",
           "settings": {
-            "tag": "Bras & panties",
-            "title": "Protect shape and stretch",
-            "text": "<p>Hand washing is kindest to elastic and lace. If you use a machine, close hooks, place pieces in a wash bag and choose a gentle, cool cycle.</p>",
-            "tips": "Close bra hooks before washing\nUse a mesh wash bag\nSkip fabric softener and bleach\nDry flat, away from direct heat"
-          }
-        },
-        "skincare": {
-          "type": "care",
-          "settings": {
-            "tag": "Skincare & body",
-            "title": "Store simply, use cleanly",
-            "text": "<p>Keep products in a cool, dry place, out of direct sunlight. Close the lid after each use and keep water out of jars and bottles.</p>",
-            "tips": "Use clean, dry hands\nClose lids straight after use\nKeep products away from direct sun\nCheck the label for the period after opening"
-          }
-        },
-        "care_items": {
-          "type": "care",
-          "settings": {
-            "tag": "Care items",
-            "title": "Use the right tool",
-            "text": "<p>Use each care item as its label directs. A wash bag, lint brush or fabric shaver helps everyday pieces look their best for longer.</p>",
-            "tips": "Read the item's own care label\nUse wash bags for delicates\nClean brushes and tools as directed\nReplace items when they show wear"
+            "tag": "Jewellery & hair clips",
+            "title": "Keep the shine for longer",
+            "text": "<p>Take jewellery off before a shower, a swim or exercise. Put hair clips in after styling, not before.</p>",
+            "tips": "Keep jewellery dry\nWipe with a soft cloth after wear\nStore pieces apart in a pouch\nKeep hair clips away from heat"
           }
         },
         "storage": {
@@ -62,18 +53,18 @@
           "settings": {
             "tag": "Storage & travel",
             "title": "Give pieces room to rest",
-            "text": "<p>Store clean, dry items loosely. Avoid pressing moulded bras under heavy clothes. For travel, use a separate pouch so hooks do not catch other pieces.</p>",
-            "tips": "Store bras flat or nested in a drawer\nKeep knitwear folded\nAir dresses after wearing\nUse a pouch for travel"
+            "text": "<p>Store clean, dry pieces loosely. Air dresses after wearing and keep jewellery in a separate pouch when you travel.</p>",
+            "tips": "Keep knitwear folded\nHang dresses on padded hangers\nAir pieces after wearing\nUse a pouch for jewellery and clips"
           }
         }
       },
-      "block_order": ["dresses", "delicate", "bras", "skincare", "care_items", "storage"],
+      "block_order": ["dresses", "knitwear", "delicate", "accessories", "storage"],
       "settings": {
         "color_scheme": "scheme-1",
         "eyebrow": "Care, step by step",
         "heading": "A little care goes a long way.",
-        "text": "<p>Check the care label on each item first. These notes are a helpful starting point, not a replacement for the label.</p>",
-        "note": "Care labels can differ between suppliers. If the label on your item gives different advice, follow the label."
+        "text": "<p>Check the care label on each piece first. These notes are a helpful starting point, not a replacement for the label.</p>",
+        "note": "Care labels can differ between makers. If the label on your piece gives different advice, follow the label."
       }
     },
     "callout": {
@@ -81,7 +72,7 @@
       "settings": {
         "color_scheme": "scheme-3",
         "eyebrow": "Still unsure?",
-        "heading": "Ask us about caring for your item.",
+        "heading": "Ask us about caring for your piece.",
         "text": "<p>Send us a message with the product name and we will point you to the right care advice.</p>",
         "open_drawer": false,
         "button_label": "Contact us",

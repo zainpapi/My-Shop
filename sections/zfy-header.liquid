@@ -14,8 +14,19 @@
     <a class="zfy-nav__link" href="{{ routes.all_products_collection_url }}">Shop all</a>
   </li>
   <li class="zfy-nav__item">
-    <a class="zfy-nav__link" href="{{ routes.collections_url }}">Collections</a>
+    <a class="zfy-nav__link" href="{{ routes.search_url }}?q=dress&amp;type=product">Dresses</a>
   </li>
+  <li class="zfy-nav__item">
+    <a class="zfy-nav__link" href="{{ routes.search_url }}?q=set&amp;type=product">Lounge sets</a>
+  </li>
+  <li class="zfy-nav__item">
+    <a class="zfy-nav__link" href="{{ routes.all_products_collection_url }}">Accessories</a>
+  </li>
+  {%- if pages['lookbook'] != blank -%}
+    <li class="zfy-nav__item">
+      <a class="zfy-nav__link" href="{{ pages['lookbook'].url }}">Lookbook</a>
+    </li>
+  {%- endif -%}
 {%- endcapture -%}
 
 <header
@@ -75,8 +86,11 @@
             alt: logo_text
         }}
       {%- else -%}
-        <span class="zfy-logo__mark" aria-hidden="true"></span>
-        <span class="zfy-logo__text">{{ logo_text | escape }}</span>
+        <span class="zfy-logo__mono" aria-hidden="true">Z</span>
+        <span class="zfy-logo__stack">
+          <span class="zfy-logo__text">{{ logo_text | escape }}</span>
+          <span class="zfy-logo__tag">zain for you</span>
+        </span>
       {%- endif -%}
     </a>
 
@@ -123,8 +137,11 @@
           | image_tag: loading: 'lazy', widths: '150,300', sizes: '150px', class: 'zfy-logo__img', alt: logo_text
         }}
       {%- else -%}
-        <span class="zfy-logo__mark" aria-hidden="true"></span>
-        <span class="zfy-logo__text">{{ logo_text | escape }}</span>
+        <span class="zfy-logo__mono" aria-hidden="true">Z</span>
+        <span class="zfy-logo__stack">
+          <span class="zfy-logo__text">{{ logo_text | escape }}</span>
+          <span class="zfy-logo__tag">zain for you</span>
+        </span>
       {%- endif -%}
     </a>
     <button type="button" class="zfy-iconbtn zfy-mobile__close" data-zfy-menu-close>
@@ -170,8 +187,19 @@
           <a class="zfy-mobile__link" href="{{ routes.all_products_collection_url }}">Shop all</a>
         </li>
         <li class="zfy-mobile__item">
-          <a class="zfy-mobile__link" href="{{ routes.collections_url }}">Collections</a>
+          <a class="zfy-mobile__link" href="{{ routes.search_url }}?q=dress&amp;type=product">Dresses</a>
         </li>
+        <li class="zfy-mobile__item">
+          <a class="zfy-mobile__link" href="{{ routes.search_url }}?q=set&amp;type=product">Lounge sets</a>
+        </li>
+        <li class="zfy-mobile__item">
+          <a class="zfy-mobile__link" href="{{ routes.all_products_collection_url }}">Accessories</a>
+        </li>
+        {%- if pages['lookbook'] != blank -%}
+          <li class="zfy-mobile__item">
+            <a class="zfy-mobile__link" href="{{ pages['lookbook'].url }}">Lookbook</a>
+          </li>
+        {%- endif -%}
       {%- endif -%}
     </ul>
   </nav>

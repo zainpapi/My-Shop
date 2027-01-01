@@ -2,7 +2,7 @@
   assign desktop_image = section.settings.desktop_image
   assign mobile_image = section.settings.mobile_image
   assign hero_image = desktop_image | default: mobile_image
-  assign heading = section.settings.heading | default: 'Built for your next session'
+  assign heading = section.settings.heading | default: 'Picked for you.'
   assign alt = section.settings.image_alt | default: heading | strip_html
   assign banner_blocks = section.blocks | where: 'type', 'banner'
 -%}
@@ -30,7 +30,16 @@
       }}
     </picture>
   {%- else -%}
-    <div class="zfy-stage__placeholder" aria-hidden="true"></div>
+    <div class="zfy-stage__media">
+      <img
+        src="{{ 'zforu-hero.jpg' | asset_url }}"
+        width="1392"
+        height="752"
+        alt="{{ alt | escape }}"
+        loading="eager"
+        fetchpriority="high"
+      >
+    </div>
   {%- endif -%}
 
   <div class="zfy-stage__inner">
@@ -112,7 +121,7 @@
       "type": "image_picker",
       "id": "desktop_image",
       "label": "Desktop image",
-      "info": "If empty, a built-in dark artwork shows."
+      "info": "If empty, the built-in ZFOR YOU hero photo shows."
     },
     {
       "type": "image_picker",
@@ -130,25 +139,25 @@
       "type": "text",
       "id": "eyebrow",
       "label": "Small text above heading",
-      "default": "New season"
+      "default": "zain for you"
     },
     {
       "type": "text",
       "id": "heading",
       "label": "Heading",
-      "default": "Built for your next session"
+      "default": "Picked for you."
     },
     {
       "type": "textarea",
       "id": "text",
       "label": "Text",
-      "default": "Training fits, daily care and gear that keeps up. Find your next favourite here."
+      "default": "Dresses, soft knits, lounge sets and little extras. A small, careful edit of pieces we would wear ourselves."
     },
     {
       "type": "text",
       "id": "primary_label",
       "label": "Primary button label",
-      "default": "Shop all"
+      "default": "Shop all pieces"
     },
     {
       "type": "url",
@@ -159,7 +168,7 @@
       "type": "text",
       "id": "secondary_label",
       "label": "Secondary button label",
-      "default": "See collections"
+      "default": "Our story"
     },
     {
       "type": "url",
@@ -210,11 +219,11 @@
       "blocks": [
         {
           "type": "banner",
-          "settings": { "title": "New drops", "text": "Fresh styles for the week.", "link": "shopify://collections/all", "link_label": "Shop now" }
+          "settings": { "title": "Dresses", "text": "Ribbed midi, mini and more.", "link": "/search?q=dress&type=product", "link_label": "Shop dresses" }
         },
         {
           "type": "banner",
-          "settings": { "title": "Every edit", "text": "Browse all collections.", "link": "shopify://collections", "link_label": "View collections" }
+          "settings": { "title": "Accessories", "text": "Hair clips, necklaces and ear cuffs.", "link": "shopify://collections/all", "link_label": "Shop accessories" }
         }
       ]
     }

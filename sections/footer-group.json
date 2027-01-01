@@ -14,7 +14,7 @@
         "menu_3": "",
         "newsletter_enable": true,
         "newsletter_heading": "Join the list",
-        "newsletter_text": "Early access to new drops, restocks and training notes.",
+        "newsletter_text": "New pieces, restocks and notes from Zain. No spam.",
         "newsletter_button": "Sign up",
         "social_instagram": "",
         "social_tiktok": "",
@@ -30,8 +30,8 @@
         "tab_1": {
           "type": "tab",
           "settings": {
-            "label": "New in",
-            "link": "shopify://collections/all"
+            "label": "Dresses",
+            "link": "/search?q=dress&type=product"
           }
         },
         "tab_2": {
@@ -135,54 +135,14 @@
       "settings": {
         "enabled": true,
         "side": "right",
-        "delay": 5,
+        "delay": 6,
         "dismiss_days": 7,
         "tag": "Just for you",
-        "heading": "Get 10% off your first order",
-        "text": "Join the list for early access to new drops, restocks and training notes.",
+        "heading": "New pieces, first look",
+        "text": "Leave your email and we will tell you when new pieces arrive. No spam.",
         "code": "",
-        "button_label": "Shop new drops",
+        "button_label": "Shop all pieces",
         "button_link": "shopify://collections/all"
-      }
-    },
-    "social_proof": {
-      "type": "zfy-social-proof",
-      "blocks": {
-        "sale_1": {
-          "type": "sale",
-          "settings": {
-            "title": "Someone in London",
-            "product_text": "Training Tee",
-            "time": "2 minutes ago"
-          }
-        },
-        "sale_2": {
-          "type": "sale",
-          "settings": {
-            "title": "Someone in Manchester",
-            "product_text": "Everyday Set",
-            "time": "6 minutes ago"
-          }
-        },
-        "sale_3": {
-          "type": "sale",
-          "settings": {
-            "title": "Someone in Dublin",
-            "product_text": "Core Shorts",
-            "time": "12 minutes ago"
-          }
-        }
-      },
-      "block_order": [
-        "sale_1",
-        "sale_2",
-        "sale_3"
-      ],
-      "settings": {
-        "enabled": true,
-        "position": "left",
-        "interval": 16,
-        "show_seconds": 7
       }
     }
   },
@@ -190,7 +150,6 @@
     "footer",
     "side_tabs",
     "floating_actions",
-    "side_popup",
-    "social_proof"
+    "side_popup"
   ]
 }

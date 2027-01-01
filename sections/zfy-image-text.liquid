@@ -1,6 +1,6 @@
 {%- liquid
   assign tone = section.settings.tone | default: 'light'
-  assign heading = section.settings.heading | default: 'Made to move with you'
+  assign heading = section.settings.heading | default: 'zain for you'
   assign alt = section.settings.image.alt | default: heading | strip_html
 -%}
 {{ 'zfy.css' | asset_url | stylesheet_tag }}
@@ -23,7 +23,13 @@
             alt: alt
         }}
       {%- else -%}
-        <span class="zfy-imagetext__placeholder" aria-hidden="true"></span>
+        <img
+          src="{{ 'zforu-story.png' | asset_url }}"
+          width="1184"
+          height="880"
+          alt="{{ alt | escape }}"
+          loading="lazy"
+        >
       {%- endif -%}
     </div>
 
@@ -54,16 +60,16 @@
       "type": "image_picker",
       "id": "image",
       "label": "Image",
-      "info": "If empty, a built-in dark artwork shows."
+      "info": "If empty, the built-in ZFOR YOU story photo shows."
     },
     {
       "type": "select",
       "id": "tone",
       "label": "Background",
       "options": [
-        { "value": "light", "label": "White" },
-        { "value": "subtle", "label": "Light grey" },
-        { "value": "dark", "label": "Black" }
+        { "value": "light", "label": "Cream" },
+        { "value": "subtle", "label": "Blush" },
+        { "value": "dark", "label": "Berry black" }
       ],
       "default": "subtle"
     },
@@ -77,19 +83,19 @@
       "type": "text",
       "id": "eyebrow",
       "label": "Small text above heading",
-      "default": "Our approach"
+      "default": "Our story"
     },
     {
       "type": "text",
       "id": "heading",
       "label": "Heading",
-      "default": "Made to move with you"
+      "default": "zain for you"
     },
     {
       "type": "textarea",
       "id": "text",
       "label": "Text",
-      "default": "We pick training fits, daily care and gear that work hard and last. Clear product details help you choose well."
+      "default": "ZFOR YOU is a small shop of pieces picked one by one, by Zain. Clear descriptions, honest details and simple help when you need it. No noise. Just things you will want to wear."
     },
     {
       "type": "text",

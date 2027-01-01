@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="ZFOR YOU icon">
+  <rect width="64" height="64" rx="14" fill="#8f3b58"/>
+  <text x="31" y="45" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="38" font-weight="700" fill="#fdf8f4">Z</text>
+  <path d="M48.6 11.6c-1.5-2.2-4.6-1.9-5.6.5-.9-2.4-4.1-2.7-5.6-.5-1.5 2.2.4 4.6 5.6 7.8 5.2-3.2 7.1-5.6 5.6-7.8z" fill="#f3d7c9"/>
+</svg>

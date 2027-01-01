@@ -1466,59 +1466,5 @@
         "label": "t:settings_schema.customer_accounts.settings.customer_account_menu.label"
       }
     ]
-  },
-  {
-    "name": "Size guide tables",
-    "settings": [
-      {
-        "type": "paragraph",
-        "content": "These tables appear on the size guide page and in the size guide drawer. Sizes can differ between suppliers, so update the tables when your supplier or size chart changes."
-      },
-      {
-        "type": "text",
-        "id": "fit_bra_cup_caption",
-        "label": "Bra cup table caption",
-        "default": "Difference between bust and band measurement"
-      },
-      {
-        "type": "textarea",
-        "id": "fit_bra_cup_table",
-        "label": "Bra cup table",
-        "default": "Difference (inches) | Cup\nLess than 1 | AA\n1 | A\n2 | B\n3 | C\n4 | D\n5 | DD/E\n6 | F\n7 | G\n8 or more | H",
-        "info": "One row per line. Separate columns with a vertical bar ( | ). The first line is the header row. Leave empty to hide this table."
-      },
-      {
-        "type": "text",
-        "id": "fit_sister_caption",
-        "label": "Sister size table caption",
-        "default": "Examples of sister sizes"
-      },
-      {
-        "type": "textarea",
-        "id": "fit_sister_table",
-        "label": "Sister size table",
-        "default": "Size | Sister sizes\n32B | 30C, 34A\n32D | 30DD/E, 34C\n34C | 32D, 36B\n36DD/E | 34F, 38D",
-        "info": "One row per line. Separate columns with a vertical bar ( | ). The first line is the header row. Leave empty to hide this table."
-      },
-      {
-        "type": "text",
-        "id": "fit_panty_caption",
-        "label": "Panty size table caption",
-        "default": "Panty size guide"
-      },
-      {
-        "type": "textarea",
-        "id": "fit_panty_table",
-        "label": "Panty size table",
-        "default": "Size | Waist (in) | Hip (in) | Waist (cm) | Hip (cm)\nXS | 24–25 | 34–35 | 61–64 | 86–89\nS | 26–27 | 36–37 | 66–69 | 91–94\nM | 28–29 | 38–39 | 71–74 | 97–99\nL | 30–32 | 40–42 | 76–81 | 102–107\nXL | 33–35 | 43–45 | 84–89 | 109–114\n2XL | 36–38 | 46–48 | 91–97 | 117–122",
-        "info": "One row per line. Separate columns with a vertical bar ( | ). The first line is the header row. Leave empty to hide this table."
-      },
-      {
-        "type": "textarea",
-        "id": "fit_table_note",
-        "label": "Note under the tables",
-        "default": "Size tables are a starting point. Sizes can differ between suppliers and styles. Check the product details for the style you are buying, or contact us before you order."
-      }
-    ]
   }
 ]

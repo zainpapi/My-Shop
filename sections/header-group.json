@@ -8,22 +8,22 @@
         "message_1": {
           "type": "message",
           "settings": {
-            "text": "Free shipping on orders over the store threshold",
-            "link": "shopify://pages/shipping-returns"
+            "text": "Picked for you, by Zain",
+            "link": "shopify://pages/about-us"
           }
         },
         "message_2": {
           "type": "message",
           "settings": {
-            "text": "New drops every week",
-            "link": "shopify://collections/all"
+            "text": "Find your size in the size guide",
+            "link": "shopify://pages/size-guide"
           }
         },
         "message_3": {
           "type": "message",
           "settings": {
-            "text": "Find your fit with the size guide",
-            "link": "shopify://pages/size-guide"
+            "text": "Questions? See shipping and returns",
+            "link": "shopify://pages/shipping-returns"
           }
         }
       },
@@ -37,7 +37,7 @@
       "settings": {
         "logo_text": "ZFOR YOU",
         "menu": "",
-        "transparent_home": true,
+        "transparent_home": false,
         "show_search": true,
         "show_account": true
       }

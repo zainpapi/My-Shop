@@ -3,7 +3,7 @@
   small product card with name, price and a link to the product page.
 {%- endcomment -%}
 {%- liquid
-  assign tone = section.settings.tone | default: 'dark'
+  assign tone = section.settings.tone | default: 'subtle'
   assign heading = section.settings.heading | default: 'Shop the look'
   assign image = section.settings.image
   assign image_alt = section.settings.image_alt | default: heading | strip_html
@@ -39,7 +39,13 @@
             alt: image_alt
         }}
       {%- else -%}
-        <span class="zfy-look__placeholder" aria-hidden="true"></span>
+        <img
+          src="{{ 'zforu-look.jpg' | asset_url }}"
+          width="880"
+          height="1184"
+          alt="{{ image_alt | escape }}"
+          loading="lazy"
+        >
       {%- endif -%}
 
       {%- for block in pin_blocks -%}
@@ -112,16 +118,17 @@
       "id": "tone",
       "label": "Background",
       "options": [
-        { "value": "light", "label": "White" },
-        { "value": "subtle", "label": "Light grey" },
-        { "value": "dark", "label": "Black" }
+        { "value": "light", "label": "Cream" },
+        { "value": "subtle", "label": "Blush" },
+        { "value": "dark", "label": "Berry black" }
       ],
-      "default": "dark"
+      "default": "subtle"
     },
     {
       "type": "image_picker",
       "id": "image",
-      "label": "Look image"
+      "label": "Look image",
+      "info": "If empty, the built-in ZFOR YOU look photo shows."
     },
     {
       "type": "text",

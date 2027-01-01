@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 84" role="img" aria-label="ZFOR YOU — zain for you">
+  <text x="150" y="38" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="38" font-weight="500" letter-spacing="8" fill="#2a1e23">ZFOR YOU</text>
+  <line x1="88" y1="55" x2="118" y2="55" stroke="#8f3b58" stroke-width="1"/>
+  <text x="150" y="60" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-size="16" letter-spacing="3" fill="#8f3b58">zain for you</text>
+  <line x1="182" y1="55" x2="212" y2="55" stroke="#8f3b58" stroke-width="1"/>
+</svg>

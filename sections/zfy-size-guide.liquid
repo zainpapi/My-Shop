@@ -1,0 +1,214 @@
+{%- comment -%}
+  ZFOR YOU size guide. A simple clothing size guide: how to measure,
+  a size chart in centimetres and a few notes. Each chart row and each
+  measuring step is a block, so the content is editable in the theme editor.
+{%- endcomment -%}
+{%- liquid
+  assign heading = section.settings.heading | default: 'Size guide'
+  assign step_blocks = section.blocks | where: 'type', 'step'
+  assign size_blocks = section.blocks | where: 'type', 'size'
+-%}
+{{ 'zfy.css' | asset_url | stylesheet_tag }}
+
+<section
+  class="zfy-size"
+  style="--zfy-pad-top: {{ section.settings.padding_top }}px; --zfy-pad-bottom: {{ section.settings.padding_bottom }}px;"
+  aria-label="{{ heading | escape }}"
+>
+  <div class="zfy-container">
+    {%- if section.settings.eyebrow != blank -%}
+      <p class="zfy-section__eyebrow">{{ section.settings.eyebrow | escape }}</p>
+    {%- endif -%}
+    <h2 class="zfy-section__title">{{ heading | escape }}</h2>
+    {%- if section.settings.intro != blank -%}
+      <div class="zfy-size__intro">{{ section.settings.intro }}</div>
+    {%- endif -%}
+
+    <div class="zfy-size__grid">
+      <div>
+        {%- if step_blocks.size > 0 -%}
+          <ol class="zfy-size__steps" role="list">
+            {%- for block in step_blocks -%}
+              <li class="zfy-size__step" {{ block.shopify_attributes }}>
+                <h3 class="zfy-size__step-title">{{ block.settings.title | escape }}</h3>
+                <p class="zfy-size__step-text">{{ block.settings.text | escape }}</p>
+              </li>
+            {%- endfor -%}
+          </ol>
+        {%- endif -%}
+        {%- if section.settings.note != blank -%}
+          <div class="zfy-size__note">{{ section.settings.note }}</div>
+        {%- endif -%}
+        {%- if section.settings.button_label != blank and section.settings.button_link != blank -%}
+          <div class="zfy-size__actions">
+            <a class="zfy-btn" href="{{ section.settings.button_link }}">{{ section.settings.button_label | escape }}</a>
+          </div>
+        {%- endif -%}
+      </div>
+
+      {%- if size_blocks.size > 0 -%}
+        <div class="zfy-size__tablewrap">
+          <table class="zfy-size__table">
+            <caption>{{ section.settings.chart_caption | default: 'Size chart (cm)' | escape }}</caption>
+            <thead>
+              <tr>
+                <th scope="col">Size</th>
+                <th scope="col">Bust</th>
+                <th scope="col">Waist</th>
+                <th scope="col">Hips</th>
+              </tr>
+            </thead>
+            <tbody>
+              {%- for block in size_blocks -%}
+                <tr {{ block.shopify_attributes }}>
+                  <th scope="row">{{ block.settings.size | escape }}</th>
+                  <td>{{ block.settings.bust | escape }}</td>
+                  <td>{{ block.settings.waist | escape }}</td>
+                  <td>{{ block.settings.hips | escape }}</td>
+                </tr>
+              {%- endfor -%}
+            </tbody>
+          </table>
+        </div>
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "ZFOR YOU size guide",
+  "class": "section-zfy-size-guide",
+  "disabled_on": {
+    "groups": ["header", "footer"]
+  },
+  "max_blocks": 12,
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Small text above heading",
+      "default": "Size and fit"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Find your size in a few quiet minutes."
+    },
+    {
+      "type": "richtext",
+      "id": "intro",
+      "label": "Intro text",
+      "default": "<p>Measure over light clothing. Keep the tape level and snug, but not tight. Use the chart as a starting point, then check the fit notes on the product page.</p>"
+    },
+    {
+      "type": "text",
+      "id": "chart_caption",
+      "label": "Chart caption",
+      "default": "Size chart (cm)"
+    },
+    {
+      "type": "richtext",
+      "id": "note",
+      "label": "Note under the steps",
+      "default": "<p><strong>Between two sizes?</strong> Size up for a looser fit. Hair clips, ear cuffs and necklaces come in one size unless the product page says otherwise.</p>"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button label",
+      "default": "Still unsure? Ask us"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Button link"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Top spacing",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Bottom spacing",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "default": 56
+    }
+  ],
+  "blocks": [
+    {
+      "type": "step",
+      "name": "Measuring step",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Bust"
+        },
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Text",
+          "default": "Measure around the fullest part of your chest, under the arms."
+        }
+      ]
+    },
+    {
+      "type": "size",
+      "name": "Size chart row",
+      "settings": [
+        {
+          "type": "text",
+          "id": "size",
+          "label": "Size",
+          "default": "M"
+        },
+        {
+          "type": "text",
+          "id": "bust",
+          "label": "Bust (cm)",
+          "default": "86-90"
+        },
+        {
+          "type": "text",
+          "id": "waist",
+          "label": "Waist (cm)",
+          "default": "66-70"
+        },
+        {
+          "type": "text",
+          "id": "hips",
+          "label": "Hips (cm)",
+          "default": "92-96"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "ZFOR YOU size guide",
+      "blocks": [
+        { "type": "step", "settings": { "title": "Bust", "text": "Measure around the fullest part of your chest, under the arms." } },
+        { "type": "step", "settings": { "title": "Waist", "text": "Measure around the narrowest part of your waist, just above the navel." } },
+        { "type": "step", "settings": { "title": "Hips", "text": "Measure around the fullest part of your hips and seat." } },
+        { "type": "size", "settings": { "size": "S", "bust": "82-86", "waist": "62-66", "hips": "88-92" } },
+        { "type": "size", "settings": { "size": "M", "bust": "86-90", "waist": "66-70", "hips": "92-96" } },
+        { "type": "size", "settings": { "size": "L", "bust": "90-95", "waist": "70-76", "hips": "96-101" } },
+        { "type": "size", "settings": { "size": "XL", "bust": "95-101", "waist": "76-82", "hips": "101-107" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

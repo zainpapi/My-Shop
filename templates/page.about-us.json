@@ -5,8 +5,8 @@
       "settings": {
         "tone": "dark",
         "eyebrow": "About",
-        "heading": "Built for your next session.",
-        "text": "<p>Training fits, daily care and gear that keeps up. This is the ZFOR YOU story.</p>"
+        "heading": "zain for you.",
+        "text": "<p>ZFOR YOU is a small shop of women's fashion and accessories, picked one piece at a time by Zain.</p>"
       }
     },
     "story": {
@@ -14,15 +14,15 @@
       "settings": {
         "color_scheme": "scheme-1",
         "layout": "image-left",
-        "monogram": "A",
-        "eyebrow": "Our approach",
-        "heading": "Choose fewer things. Choose them well.",
-        "text": "<p>We bring together dresses, care items, daily skincare, body care, clothing and intimates in one place. Each category is simple to browse, with clear details to help you choose well.</p><p>No noise, no pressure and no made-up claims. Just useful product information, simple routines and fit help when you need it.</p>",
-        "quote": "Care in the details, from fabric notes to fit help.",
-        "primary_label": "Shop dresses",
-        "primary_link": "shopify://collections/dresses",
-        "secondary_label": "Read the care guide",
-        "secondary_link": "shopify://pages/care-guide"
+        "monogram": "Z",
+        "eyebrow": "Our story",
+        "heading": "Picked for you, by Zain.",
+        "text": "<p>ZFOR YOU started with a simple idea: you should not have to dig through a huge shop to find something you love. So we keep the edit small. Dresses, soft knits, lounge sets and a few finishing pieces. Each one is chosen and checked before it joins the shop.</p><p>No noise, no pressure and no made-up claims. Just clear product details, honest photos and simple help when you need it.</p>",
+        "quote": "A small shop, picked with care. For you.",
+        "primary_label": "Shop all pieces",
+        "primary_link": "shopify://collections/all",
+        "secondary_label": "Read the FAQ",
+        "secondary_link": "shopify://pages/faqs"
       }
     },
     "values": {
@@ -31,38 +31,38 @@
         "chosen": {
           "type": "value",
           "settings": {
-            "title": "Chosen with care",
-            "text": "<p>Dresses, care items and daily essentials, picked for simple routines and repeat wear.</p>"
+            "title": "Picked with care",
+            "text": "<p>Every piece is chosen one by one. If we would not wear it, it does not go in the shop.</p>"
           }
         },
         "fit": {
           "type": "value",
           "settings": {
             "title": "Fit help, not guesswork",
-            "text": "<p>Size tables, fit notes and a bra size guide help you choose before you buy.</p>"
+            "text": "<p>A clear size guide and simple fit notes help you choose before you buy.</p>"
           }
         },
         "shipping": {
           "type": "value",
           "settings": {
             "title": "Clear shipping times",
-            "text": "<p>Product pages show estimated processing and delivery times, with a note that they are not guarantees.</p>"
+            "text": "<p>Our shipping and returns pages show processing and delivery times in plain words. Times are estimates, not guarantees.</p>"
           }
         },
         "help": {
           "type": "value",
           "settings": {
             "title": "Help when you need it",
-            "text": "<p>Send us a message about an order, a product or a size. Your question goes to our email inbox.</p>"
+            "text": "<p>Send us a message about an order, a piece or a size. Your question comes straight to our inbox.</p>"
           }
         }
       },
       "block_order": ["chosen", "fit", "shipping", "help"],
       "settings": {
         "color_scheme": "scheme-2",
-        "eyebrow": "The Atelier way",
+        "eyebrow": "The ZFOR YOU way",
         "heading": "What we care about.",
-        "text": "<p>Four simple ideas shape how we choose and describe every item.</p>"
+        "text": "<p>Four simple ideas shape how we pick and describe every piece.</p>"
       }
     },
     "fit_callout": {
@@ -70,27 +70,28 @@
       "blocks": {
         "note_1": {
           "type": "note",
-          "settings": { "text": "Start with two measurements." }
+          "settings": { "text": "Measure over light clothes." }
         },
         "note_2": {
           "type": "note",
-          "settings": { "text": "Check the fit notes before you choose." }
+          "settings": { "text": "Compare with the size chart." }
         },
         "note_3": {
           "type": "note",
-          "settings": { "text": "Ask us if you are still unsure." }
+          "settings": { "text": "Ask us if you are unsure." }
         }
       },
       "block_order": ["note_1", "note_2", "note_3"],
       "settings": {
         "color_scheme": "scheme-3",
         "eyebrow": "Size and fit",
-        "heading": "Fit help, without the guesswork.",
-        "text": "<p>Our fit guide explains how to measure, how to check a bra and how to compare panty sizes. It takes a few quiet minutes.</p>",
-        "open_drawer": true,
+        "heading": "Find your size with ease.",
+        "text": "<p>Our size guide explains how to measure your bust, waist and hips, with a simple chart in centimetres.</p>",
+        "open_drawer": false,
         "button_label": "Open the size guide",
-        "secondary_label": "Read the full fit guide",
-        "secondary_link": "shopify://pages/size-guide"
+        "button_link": "shopify://pages/size-guide",
+        "secondary_label": "Shipping and returns",
+        "secondary_link": "shopify://pages/shipping-returns"
       }
     }
   },

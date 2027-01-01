@@ -88,6 +88,35 @@
       },
       "block_order": ["processing", "delivery", "tracking"]
     },
+    "fit_callout": {
+      "type": "atelier-fit-callout",
+      "blocks": {
+        "note_1": {
+          "type": "note",
+          "settings": { "text": "Measure over light clothes." }
+        },
+        "note_2": {
+          "type": "note",
+          "settings": { "text": "Compare with the size chart." }
+        },
+        "note_3": {
+          "type": "note",
+          "settings": { "text": "Ask us if you are unsure." }
+        }
+      },
+      "block_order": ["note_1", "note_2", "note_3"],
+      "settings": {
+        "color_scheme": "scheme-2",
+        "eyebrow": "Size and fit",
+        "heading": "Find your size with ease.",
+        "text": "<p>Our size guide shows how to measure your bust, waist and hips, with a simple chart in centimetres.</p>",
+        "open_drawer": false,
+        "button_label": "Open the size guide",
+        "button_link": "shopify://pages/size-guide",
+        "secondary_label": "Care guide",
+        "secondary_link": "shopify://pages/care-guide"
+      }
+    },
     "related-products": {
       "type": "related-products",
       "settings": {
@@ -114,5 +143,5 @@
       }
     }
   },
-  "order": ["main", "disclosures", "shipping_returns", "related-products", "sticky_buy"]
+  "order": ["main", "disclosures", "fit_callout", "shipping_returns", "related-products", "sticky_buy"]
 }

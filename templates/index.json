@@ -2,35 +2,15 @@
   "sections": {
     "hero": {
       "type": "zfy-hero-stage",
-      "blocks": {
-        "banner_1": {
-          "type": "banner",
-          "settings": {
-            "title": "New drops",
-            "text": "Fresh styles for the week.",
-            "link": "shopify://collections/all",
-            "link_label": "Shop now"
-          }
-        },
-        "banner_2": {
-          "type": "banner",
-          "settings": {
-            "title": "Every edit",
-            "text": "Browse all collections.",
-            "link": "shopify://collections",
-            "link_label": "View collections"
-          }
-        }
-      },
-      "block_order": ["banner_1", "banner_2"],
       "settings": {
-        "eyebrow": "New season",
-        "heading": "Built for your next session",
-        "text": "Training fits, daily care and gear that keeps up. Find your next favourite here.",
-        "primary_label": "Shop all",
+        "image_alt": "Woman in a blush ribbed midi dress with a side slit, standing by a cream wall",
+        "eyebrow": "zain for you",
+        "heading": "Picked for you.",
+        "text": "Dresses, soft knits, lounge sets and little extras. A small, careful edit of pieces we would wear ourselves.",
+        "primary_label": "Shop all pieces",
         "primary_link": "shopify://collections/all",
-        "secondary_label": "See collections",
-        "secondary_link": "shopify://collections"
+        "secondary_label": "Our story",
+        "secondary_link": "shopify://pages/about-us"
       }
     },
     "marquee": {
@@ -39,35 +19,36 @@
         "m_1": {
           "type": "item",
           "settings": {
-            "text": "New drops every week"
+            "text": "zain for you",
+            "link": "shopify://pages/about-us"
           }
         },
         "m_2": {
           "type": "item",
           "settings": {
-            "text": "Train hard. Rest well.",
+            "text": "Shop all pieces",
             "link": "shopify://collections/all"
           }
         },
         "m_3": {
           "type": "item",
           "settings": {
-            "text": "Free shipping over the store threshold",
-            "link": "shopify://pages/shipping-returns"
+            "text": "Find your size",
+            "link": "shopify://pages/size-guide"
           }
         },
         "m_4": {
           "type": "item",
           "settings": {
-            "text": "Find your fit with the size guide",
-            "link": "shopify://pages/size-guide"
+            "text": "Shipping and returns",
+            "link": "shopify://pages/shipping-returns"
           }
         }
       },
       "block_order": ["m_1", "m_2", "m_3", "m_4"],
       "settings": {
         "tone": "accent",
-        "speed": 40,
+        "speed": 45,
         "aria_label": "Highlights"
       }
     },
@@ -77,77 +58,81 @@
         "tile_1": {
           "type": "tile",
           "settings": {
-            "title": "Tops",
-            "text": "Tees and tanks.",
-            "link": "shopify://collections/all",
-            "link_label": "Shop tops"
+            "asset_image": "zforu-cat-dresses.jpg",
+            "title": "Dresses",
+            "text": "Ribbed midi, mini and more.",
+            "link": "/search?q=dress&type=product",
+            "link_label": "Shop dresses"
           }
         },
         "tile_2": {
           "type": "tile",
           "settings": {
-            "title": "Bottoms",
-            "text": "Shorts and leggings.",
-            "link": "shopify://collections/all",
-            "link_label": "Shop bottoms"
+            "asset_image": "zforu-cat-tops.jpg",
+            "title": "Tops & knits",
+            "text": "Soft ribbed crop tops.",
+            "link": "/search?q=top&type=product",
+            "link_label": "Shop tops"
           }
         },
         "tile_3": {
           "type": "tile",
           "settings": {
-            "title": "Accessories",
-            "text": "Gear that keeps up.",
-            "link": "shopify://collections/all",
-            "link_label": "Shop gear"
+            "asset_image": "zforu-cat-sets.jpg",
+            "title": "Lounge & sets",
+            "text": "Fleece sets and tracksuits.",
+            "link": "/search?q=set&type=product",
+            "link_label": "Shop sets"
           }
         },
         "tile_4": {
           "type": "tile",
           "settings": {
-            "title": "Sets",
-            "text": "Ready-to-go fits.",
+            "asset_image": "zforu-cat-accessories.jpg",
+            "title": "Accessories",
+            "text": "Hair clips, necklaces and ear cuffs.",
             "link": "shopify://collections/all",
-            "link_label": "Shop sets"
+            "link_label": "Shop accessories"
           }
         },
         "goal_1": {
           "type": "goal",
           "settings": {
-            "title": "Training",
-            "link": "shopify://collections/all"
+            "title": "Dresses",
+            "link": "/search?q=dress&type=product"
           }
         },
         "goal_2": {
           "type": "goal",
           "settings": {
-            "title": "Everyday",
-            "link": "shopify://collections/all"
+            "title": "Lounge sets",
+            "link": "/search?q=set&type=product"
           }
         },
         "goal_3": {
           "type": "goal",
           "settings": {
-            "title": "New in",
-            "link": "shopify://collections/all"
+            "title": "Tops & knits",
+            "link": "/search?q=top&type=product"
           }
         },
         "goal_4": {
           "type": "goal",
           "settings": {
-            "title": "Best sellers",
-            "link": "shopify://collections/all"
+            "title": "Size guide",
+            "link": "shopify://pages/size-guide"
           }
         }
       },
       "block_order": ["tile_1", "tile_2", "tile_3", "tile_4", "goal_1", "goal_2", "goal_3", "goal_4"],
       "settings": {
         "tone": "light",
-        "eyebrow": "Find your fit",
+        "eyebrow": "zain for you",
         "heading": "Shop by category",
-        "intro": "Tops, bottoms, accessories and sets. Pick a lane and go.",
-        "view_all_label": "View all collections",
-        "view_all_link": "shopify://collections",
-        "goals_heading": "Shop by goal",
+        "intro": "A small edit for your wardrobe. Pick a category to start.",
+        "view_all_label": "View all pieces",
+        "view_all_link": "shopify://collections/all",
+        "goals_heading": "Browse by piece",
         "padding_top": 40,
         "padding_bottom": 24
       }
@@ -156,8 +141,8 @@
       "type": "zfy-product-carousel",
       "settings": {
         "tone": "light",
-        "eyebrow": "Shop the edit",
-        "heading": "Best of ZFOR YOU",
+        "eyebrow": "The edit",
+        "heading": "All pieces",
         "collection": "all",
         "products_to_show": 10,
         "quick_add": true,
@@ -167,63 +152,43 @@
         "padding_bottom": 24
       }
     },
-    "editorial_edit": {
-      "type": "zfy-editorial-carousel",
+    "shop_look": {
+      "type": "zfy-shop-look",
       "blocks": {
-        "card_1": {
-          "type": "card",
+        "pin_1": {
+          "type": "pin",
           "settings": {
-            "aspect": "4-5",
-            "tone": "slate",
-            "title": "New drops",
-            "text": "Fresh styles for the week.",
-            "link": "shopify://collections/all",
-            "link_label": "Shop now"
+            "product": "elegant-ribbed-midi-dress-with-side-slit",
+            "x": 50,
+            "y": 66
           }
         },
-        "card_2": {
-          "type": "card",
+        "pin_2": {
+          "type": "pin",
           "settings": {
-            "aspect": "4-5",
-            "tone": "volt",
-            "title": "Shop all",
-            "text": "Find your next favourite.",
-            "link": "shopify://collections/all",
-            "link_label": "Shop now"
+            "product": "adjustable-heart-o-ring-punk-rock-cuban-chain-necklace-lariat-y-style-necklace-with-key-heart-lock-pendant",
+            "x": 47,
+            "y": 21
           }
         },
-        "card_3": {
-          "type": "card",
+        "pin_3": {
+          "type": "pin",
           "settings": {
-            "aspect": "4-5",
-            "tone": "sand",
-            "title": "Collections",
-            "text": "Browse every edit.",
-            "link": "shopify://collections",
-            "link_label": "View collections"
-          }
-        },
-        "card_4": {
-          "type": "card",
-          "settings": {
-            "aspect": "4-5",
-            "tone": "clay",
-            "title": "Size guide",
-            "text": "Find your best fit.",
-            "link": "shopify://pages/size-guide",
-            "link_label": "Open the guide"
+            "product": "silver-color-pearl-ear-cuff-vintage-crystal-zircon-ear-clip-no-piercing-required-fashion-jewelry-for-women",
+            "x": 58,
+            "y": 9
           }
         }
       },
-      "block_order": ["card_1", "card_2", "card_3", "card_4"],
+      "block_order": ["pin_1", "pin_2", "pin_3"],
       "settings": {
         "tone": "subtle",
-        "eyebrow": "Your edit",
-        "heading": "Shop by mood",
-        "view_all_label": "Shop all",
-        "view_all_link": "shopify://collections",
+        "image_alt": "Woman in a blush ribbed midi dress with a gold heart necklace, pearl ear cuff and a claw hair clip",
+        "eyebrow": "Style notes",
+        "heading": "Shop the look",
+        "text": "Tap a pin to see the piece and the price.",
         "padding_top": 40,
-        "padding_bottom": 24
+        "padding_bottom": 40
       }
     },
     "image_text": {
@@ -231,9 +196,9 @@
       "settings": {
         "tone": "subtle",
         "reverse": false,
-        "eyebrow": "Our approach",
-        "heading": "Made to move with you",
-        "text": "We pick training fits, daily care and gear that work hard and last. Clear product details help you choose well.",
+        "eyebrow": "Our story",
+        "heading": "zain for you",
+        "text": "ZFOR YOU is a small shop of pieces picked one by one, by Zain. Clear descriptions, honest details and simple help when you need it. No noise. Just things you will want to wear.",
         "button_label": "Our story",
         "link": "shopify://pages/about-us",
         "padding_top": 40,
@@ -250,7 +215,7 @@
             "aspect": "5-4",
             "tone": "sand",
             "title": "Size guide",
-            "text": "Find your best fit before you buy.",
+            "text": "Find your size before you buy.",
             "link": "shopify://pages/size-guide",
             "link_label": "Open the guide"
           }
@@ -262,7 +227,7 @@
             "aspect": "5-4",
             "tone": "clay",
             "title": "Care guide",
-            "text": "Simple habits that keep gear in good shape.",
+            "text": "Simple care that keeps pieces looking new.",
             "link": "shopify://pages/care-guide",
             "link_label": "Read the guide"
           }
@@ -274,7 +239,7 @@
             "aspect": "5-4",
             "tone": "slate",
             "title": "Shipping & returns",
-            "text": "Check times and options.",
+            "text": "Times and steps, in plain words.",
             "link": "shopify://pages/shipping-returns",
             "link_label": "Read more"
           }
@@ -303,34 +268,6 @@
         "padding_bottom": 24
       }
     },
-    "shop_look": {
-      "type": "zfy-shop-look",
-      "blocks": {
-        "pin_1": {
-          "type": "pin",
-          "settings": {
-            "x": 40,
-            "y": 45
-          }
-        },
-        "pin_2": {
-          "type": "pin",
-          "settings": {
-            "x": 64,
-            "y": 65
-          }
-        }
-      },
-      "block_order": ["pin_1", "pin_2"],
-      "settings": {
-        "tone": "dark",
-        "eyebrow": "Style notes",
-        "heading": "Shop the look",
-        "text": "Tap a pin to see the product and the price.",
-        "padding_top": 40,
-        "padding_bottom": 40
-      }
-    },
     "seo_links": {
       "type": "zfy-seo-links",
       "blocks": {
@@ -346,7 +283,7 @@
           "type": "link",
           "settings": {
             "title": "Care guide",
-            "text": "Keep your gear in good shape.",
+            "text": "Keep your pieces looking new.",
             "link": "shopify://pages/care-guide"
           }
         },
@@ -382,7 +319,6 @@
     "marquee",
     "category_tiles",
     "product_carousel",
-    "editorial_edit",
     "shop_look",
     "image_text",
     "editorial_guides",
