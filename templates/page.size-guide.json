@@ -33,6 +33,20 @@
             "text": "Measure around the fullest part of your hips and seat."
           }
         },
+        "step_own": {
+          "type": "step",
+          "settings": {
+            "title": "Compare with a piece you own",
+            "text": "Lay a piece that fits you well flat. Measure across the chest and the waist, then double those numbers. Compare the result with the bust and waist on this chart."
+          }
+        },
+        "step_stretch": {
+          "type": "step",
+          "settings": {
+            "title": "Check stretch and fit notes",
+            "text": "Ribbed and jersey pieces stretch a little. Woven pieces, such as satin or linen, usually have no stretch. Each product page lists the fit, stretch and any model measurements when that information is available."
+          }
+        },
         "size_s": {
           "type": "size",
           "settings": { "size": "S", "bust": "82-86", "waist": "62-66", "hips": "88-92" }
@@ -50,13 +64,13 @@
           "settings": { "size": "XL", "bust": "95-101", "waist": "76-82", "hips": "101-107" }
         }
       },
-      "block_order": ["step_bust", "step_waist", "step_hips", "size_s", "size_m", "size_l", "size_xl"],
+      "block_order": ["step_bust", "step_waist", "step_hips", "step_own", "step_stretch", "size_s", "size_m", "size_l", "size_xl"],
       "settings": {
         "eyebrow": "Size and fit",
         "heading": "Find your size in a few quiet minutes.",
         "intro": "<p>Measure over light clothing. Keep the tape level and snug, but not tight. Use the chart as a starting point, then check the fit notes on the product page.</p>",
         "chart_caption": "Size chart (cm)",
-        "note": "<p><strong>Between two sizes?</strong> Size up for a looser fit. Hair clips, ear cuffs and necklaces come in one size unless the product page says otherwise.</p>",
+        "note": "<p><strong>Between two sizes?</strong> Size up for a looser fit. Hair clips, ear cuffs and necklaces come in one size unless the product page says otherwise.</p><p><strong>A note on this chart:</strong> it is a general guide, not a fit promise. Always check the fit notes on the product page first. If you are still unsure, send me your measurements and I will help.</p>",
         "button_label": "Still unsure? Ask us",
         "button_link": "shopify://pages/contact",
         "padding_top": 40,

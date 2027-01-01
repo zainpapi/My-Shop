@@ -5,8 +5,8 @@
       "settings": {
         "tone": "dark",
         "eyebrow": "About",
-        "heading": "zain for you.",
-        "text": "<p>ZFOR YOU is a small shop of women's fashion and accessories, picked one piece at a time by Zain.</p>"
+        "heading": "Zain For You.",
+        "text": "<p>I am Zain. ZFU (Zain For You) is my small shop of women's fashion and accessories. I pick every piece myself.</p>"
       }
     },
     "story": {
@@ -15,9 +15,9 @@
         "color_scheme": "scheme-1",
         "layout": "image-left",
         "monogram": "Z",
-        "eyebrow": "Our story",
+        "eyebrow": "My story",
         "heading": "Picked for you, by Zain.",
-        "text": "<p>ZFOR YOU started with a simple idea: you should not have to dig through a huge shop to find something you love. So we keep the edit small. Dresses, soft knits, lounge sets and a few finishing pieces. Each one is chosen and checked before it joins the shop.</p><p>No noise, no pressure and no made-up claims. Just clear product details, honest photos and simple help when you need it.</p>",
+        "text": "<p>I started ZFU with a simple idea: you should not have to dig through a huge shop to find something you love. So I keep my edit small. Dresses, soft knits, lounge sets and a few finishing pieces. I choose and check each one before it joins the shop.</p><p>No noise, no pressure and no made-up claims. Just clear product details, honest photos and simple help when you need it.</p>",
         "quote": "A small shop, picked with care. For you.",
         "primary_label": "Shop all pieces",
         "primary_link": "shopify://collections/all",
@@ -32,37 +32,37 @@
           "type": "value",
           "settings": {
             "title": "Picked with care",
-            "text": "<p>Every piece is chosen one by one. If we would not wear it, it does not go in the shop.</p>"
+            "text": "<p>I choose every piece one by one. If I would not wear it, it does not go in the shop.</p>"
           }
         },
         "fit": {
           "type": "value",
           "settings": {
             "title": "Fit help, not guesswork",
-            "text": "<p>A clear size guide and simple fit notes help you choose before you buy.</p>"
+            "text": "<p>I keep a clear size guide and add fit notes to each piece so you can choose with confidence.</p>"
           }
         },
         "shipping": {
           "type": "value",
           "settings": {
             "title": "Clear shipping times",
-            "text": "<p>Our shipping and returns pages show processing and delivery times in plain words. Times are estimates, not guarantees.</p>"
+            "text": "<p>My shipping and returns pages show processing and delivery times in plain words. Times are estimates, not guarantees.</p>"
           }
         },
         "help": {
           "type": "value",
           "settings": {
             "title": "Help when you need it",
-            "text": "<p>Send us a message about an order, a piece or a size. Your question comes straight to our inbox.</p>"
+            "text": "<p>Send me a message about an order, a piece or a size. Your question comes straight to me.</p>"
           }
         }
       },
       "block_order": ["chosen", "fit", "shipping", "help"],
       "settings": {
         "color_scheme": "scheme-2",
-        "eyebrow": "The ZFOR YOU way",
-        "heading": "What we care about.",
-        "text": "<p>Four simple ideas shape how we pick and describe every piece.</p>"
+        "eyebrow": "The ZFU way",
+        "heading": "What I care about.",
+        "text": "<p>Four simple ideas shape how I pick and describe every piece.</p>"
       }
     },
     "fit_callout": {
@@ -78,7 +78,7 @@
         },
         "note_3": {
           "type": "note",
-          "settings": { "text": "Ask us if you are unsure." }
+          "settings": { "text": "Ask me if you are unsure." }
         }
       },
       "block_order": ["note_1", "note_2", "note_3"],
@@ -86,7 +86,7 @@
         "color_scheme": "scheme-3",
         "eyebrow": "Size and fit",
         "heading": "Find your size with ease.",
-        "text": "<p>Our size guide explains how to measure your bust, waist and hips, with a simple chart in centimetres.</p>",
+        "text": "<p>My size guide explains how to measure your bust, waist and hips, with a simple chart in centimetres, plus notes on stretch and fit.</p>",
         "open_drawer": false,
         "button_label": "Open the size guide",
         "button_link": "shopify://pages/size-guide",

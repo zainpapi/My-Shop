@@ -1,5 +1,5 @@
 {%- comment -%}
-  ZFOR YOU shop the look. A large image with product pins. A pin opens a
+  ZFU shop the look. A large image with product pins. A pin opens a
   small product card with name, price and a link to the product page.
 {%- endcomment -%}
 {%- liquid
@@ -98,15 +98,29 @@
       {%- endfor -%}
     </div>
 
+    {%- if section.settings.button_label != blank and section.settings.link != blank -%}
+      <div class="zfy-look__actions">
+        <a class="zfy-btn zfy-btn--outline" href="{{ section.settings.link }}">{{ section.settings.button_label | escape }}</a>
+      </div>
+    {%- endif -%}
+
+    {%- assign shown_pins = 0 -%}
+    {%- for block in pin_blocks -%}
+      {%- if block.settings.product != blank -%}
+        {%- assign shown_pins = shown_pins | plus: 1 -%}
+      {%- endif -%}
+    {%- endfor -%}
     {%- if pin_blocks.size == 0 and request.design_mode -%}
       <p class="zfy-section__note">Add pin blocks and choose a product for each one.</p>
+    {%- elsif shown_pins == 0 and request.design_mode == false -%}
+      <p class="zfy-section__note">The pieces in this look will be linked here as soon as they are in the shop.</p>
     {%- endif -%}
   </div>
 </section>
 
 {% schema %}
 {
-  "name": "ZFOR YOU shop the look",
+  "name": "ZFU shop the look",
   "class": "section-zfy-shop-look",
   "disabled_on": {
     "groups": ["header", "footer"]
@@ -128,7 +142,7 @@
       "type": "image_picker",
       "id": "image",
       "label": "Look image",
-      "info": "If empty, the built-in ZFOR YOU look photo shows."
+      "info": "If empty, the built-in ZFU look photo shows."
     },
     {
       "type": "text",
@@ -153,6 +167,17 @@
       "id": "text",
       "label": "Short text",
       "default": "Tap a pin to see the product and the price."
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button label",
+      "default": "Shop all pieces"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Button link"
     },
     {
       "type": "range",
@@ -210,7 +235,7 @@
   ],
   "presets": [
     {
-      "name": "ZFOR YOU shop the look",
+      "name": "ZFU shop the look",
       "blocks": [
         { "type": "pin", "settings": { "x": 40, "y": 45 } },
         { "type": "pin", "settings": { "x": 64, "y": 65 } }

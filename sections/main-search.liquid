@@ -142,6 +142,10 @@
         {%- endunless -%}
         {%- if search.results_count == 0 and search.filters == empty -%}
           <p role="status">{{ 'templates.search.no_results' | t: terms: search.terms }}</p>
+          <p class="zfy-search-help">
+            Try a shorter word, or browse <a href="{{ routes.all_products_collection_url }}">all pieces</a>.
+            {%- if pages['faqs'] != blank %} Need help? Read the <a href="{{ pages['faqs'].url }}">FAQ</a>{%- if pages.contact != blank %} or <a href="{{ pages.contact.url }}">contact us</a>{% endif -%}.{% endif -%}
+          </p>
         {%- endif -%}
       {%- endif -%}
     </div>

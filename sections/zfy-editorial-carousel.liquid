@@ -119,7 +119,7 @@
 
 {% schema %}
 {
-  "name": "ZFOR YOU edit carousel",
+  "name": "ZFU edit carousel",
   "class": "section-zfy-editorial",
   "disabled_on": {
     "groups": ["header", "footer"]
@@ -203,6 +203,12 @@
           "label": "Image"
         },
         {
+          "type": "text",
+          "id": "asset_image",
+          "label": "Built-in photo file name",
+          "info": "Used when no image is chosen. For example zforu-look.jpg."
+        },
+        {
           "type": "select",
           "id": "aspect",
           "label": "Image shape",
@@ -255,7 +261,7 @@
   ],
   "presets": [
     {
-      "name": "ZFOR YOU edit carousel",
+      "name": "ZFU edit carousel",
       "blocks": [
         {
           "type": "card",

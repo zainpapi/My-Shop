@@ -1,4 +1,4 @@
-/* ZFOR YOU pull-cord lamp.
+/* ZFU pull-cord lamp.
    A small pendulum simulation: the lamp hangs from the ceiling point, the
    cord can be pulled down with a stretchy spring, and on release the lamp
    keeps swinging while the cord snaps back. A long pull (or a click or

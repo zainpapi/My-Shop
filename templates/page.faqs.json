@@ -28,6 +28,30 @@
             "answer": "<p>Available shipping methods and costs are shown at checkout. Shipping times vary by piece and destination. See the shipping times below for details.</p>"
           }
         },
+        "orders_payment": {
+          "type": "question",
+          "settings": {
+            "category": "orders",
+            "question": "Which payment methods can I use?",
+            "answer": "<p>The payment methods that work for your country are shown at checkout. They can include credit and debit cards, and other options such as digital wallets when they are enabled for your region.</p>"
+          }
+        },
+        "orders_change": {
+          "type": "question",
+          "settings": {
+            "category": "orders",
+            "question": "Can I change or cancel my order?",
+            "answer": "<p>Send me a message as soon as possible with your order number. If the order has not been dispatched yet, I will tell you if a change or a cancellation is still possible. Once it has shipped, the return steps apply.</p>"
+          }
+        },
+        "orders_contact": {
+          "type": "question",
+          "settings": {
+            "category": "orders",
+            "question": "How do I contact support?",
+            "answer": "<p>Use the <a href=\"/pages/contact\">contact page</a> and include your order number when your question is about an order. I read every message myself and reply by email.</p>"
+          }
+        },
         "returns_start": {
           "type": "question",
           "settings": {
@@ -41,7 +65,15 @@
           "settings": {
             "category": "returns",
             "question": "My order arrived damaged. What should I do?",
-            "answer": "<p>Send us a message with your order number and a photo of the item and packaging. We will look into it and explain the next step.</p>"
+            "answer": "<p>Send me a message with your order number and a photo of the item and packaging. I will look into it and explain the next step.</p>"
+          }
+        },
+        "returns_exchange": {
+          "type": "question",
+          "settings": {
+            "category": "returns",
+            "question": "Can I exchange an item for another size?",
+            "answer": "<p>Contact me before sending anything back and tell me the size you need. I will confirm if it is in stock and share the next steps. More detail is on the <a href=\"/pages/shipping-returns\">shipping and returns page</a>.</p>"
           }
         },
         "fit_size": {
@@ -88,8 +120,12 @@
       "block_order": [
         "orders_track",
         "orders_shipping",
+        "orders_payment",
+        "orders_change",
+        "orders_contact",
         "returns_start",
         "returns_damaged",
+        "returns_exchange",
         "fit_size",
         "fit_between",
         "fit_accessories",
@@ -102,7 +138,7 @@
         "eyebrow": "Questions, answered",
         "heading": "Find the answer you need.",
         "aside_heading": "Browse by topic",
-        "aside_text": "<p>Short answers about orders, size, delivery and care. If your question is not here, send us a message.</p>",
+        "aside_text": "<p>Short answers about orders, size, delivery and care. If your question is not here, send me a message.</p>",
         "aside_link_label": "Contact us",
         "aside_link": "shopify://pages/contact"
       }

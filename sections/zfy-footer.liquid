@@ -17,8 +17,10 @@
             {%- endfor -%}
           {%- else -%}
             <li><a href="{{ routes.all_products_collection_url }}">Shop all</a></li>
-            <li><a href="{{ routes.collections_url }}">Collections</a></li>
-            <li><a href="{{ routes.search_url }}">Search</a></li>
+            <li><a href="{{ routes.search_url }}?q=dress&amp;type=product">Dresses</a></li>
+            <li><a href="{{ routes.search_url }}?q=top&amp;type=product">Tops &amp; knits</a></li>
+            <li><a href="{{ routes.search_url }}?q=set&amp;type=product">Lounge &amp; sets</a></li>
+            <li><a href="{{ routes.all_products_collection_url }}">Accessories</a></li>
           {%- endif -%}
         </ul>
       </details>
@@ -35,9 +37,10 @@
               <li><a href="{{ link.url }}">{{ link.title | escape }}</a></li>
             {%- endfor -%}
           {%- else -%}
-            {%- if pages['about-us'] != blank -%}<li><a href="{{ pages['about-us'].url }}">About ZFOR YOU</a></li>{%- endif -%}
             {%- if pages['faqs'] != blank -%}<li><a href="{{ pages['faqs'].url }}">FAQ</a></li>{%- endif -%}
             {%- if pages['size-guide'] != blank -%}<li><a href="{{ pages['size-guide'].url }}">Size guide</a></li>{%- endif -%}
+            {%- if pages['shipping-returns'] != blank -%}<li><a href="{{ pages['shipping-returns'].url }}">Shipping &amp; returns</a></li>{%- endif -%}
+            {%- if pages['care-guide'] != blank -%}<li><a href="{{ pages['care-guide'].url }}">Care guide</a></li>{%- endif -%}
             {%- if pages.contact != blank -%}<li><a href="{{ pages.contact.url }}">Contact</a></li>{%- endif -%}
           {%- endif -%}
         </ul>
@@ -46,7 +49,7 @@
       {%- comment -%} Column 3 {%- endcomment -%}
       <details class="zfy-footer__col zfy-footer__col--3" open>
         <summary>
-          <span>{{ section.settings.heading_3 | default: 'Explore' | escape }}</span>
+          <span>{{ section.settings.heading_3 | default: 'About' | escape }}</span>
           {%- render 'zfy-icons', icon: 'chevron-down' -%}
         </summary>
         <ul class="zfy-footer__links" role="list">
@@ -55,10 +58,9 @@
               <li><a href="{{ link.url }}">{{ link.title | escape }}</a></li>
             {%- endfor -%}
           {%- else -%}
-            {%- if pages['care-guide'] != blank -%}<li><a href="{{ pages['care-guide'].url }}">Care guide</a></li>{%- endif -%}
+            {%- if pages['about-us'] != blank -%}<li><a href="{{ pages['about-us'].url }}">About Zain</a></li>{%- endif -%}
             {%- if pages['lookbook'] != blank -%}<li><a href="{{ pages['lookbook'].url }}">Lookbook</a></li>{%- endif -%}
-            {%- if pages['shipping-returns'] != blank -%}<li><a href="{{ pages['shipping-returns'].url }}">Shipping &amp; returns</a></li>{%- endif -%}
-            {%- if pages['about-us'] != blank -%}<li><a href="{{ pages['about-us'].url }}">Our story</a></li>{%- endif -%}
+            <li><a href="{{ routes.search_url }}">Search</a></li>
           {%- endif -%}
         </ul>
       </details>
@@ -142,14 +144,14 @@
     {%- endif %}
 
     <div class="zfy-footer__copy">
-      <p>&copy; {{ 'now' | date: '%Y' }} {{ section.settings.brand_text | default: 'ZFOR YOU' | escape }}</p>
+      <p>&copy; {{ 'now' | date: '%Y' }} {{ section.settings.brand_text | default: 'ZFU' | escape }}</p>
     </div>
   </div>
 </footer>
 
 {% schema %}
 {
-  "name": "ZFOR YOU footer",
+  "name": "ZFU footer",
   "class": "section-zfy-footer",
   "enabled_on": {
     "groups": ["footer"]
@@ -159,7 +161,7 @@
       "type": "text",
       "id": "brand_text",
       "label": "Brand text",
-      "default": "ZFOR YOU"
+      "default": "ZFU — Zain For You"
     },
     {
       "type": "header",
@@ -187,19 +189,19 @@
       "type": "link_list",
       "id": "menu_2",
       "label": "Column 2 menu",
-      "info": "If empty, existing pages show: About, FAQ, Size guide, Contact."
+      "info": "If empty, existing pages show: FAQ, Size guide, Shipping and returns, Care guide, Contact."
     },
     {
       "type": "text",
       "id": "heading_3",
       "label": "Column 3 heading",
-      "default": "Explore"
+      "default": "About"
     },
     {
       "type": "link_list",
       "id": "menu_3",
       "label": "Column 3 menu",
-      "info": "If empty, existing pages show: Care guide, Shipping and returns, Our story."
+      "info": "If empty, existing pages show: About Zain, Lookbook, Search."
     },
     {
       "type": "header",

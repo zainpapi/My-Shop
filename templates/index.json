@@ -4,57 +4,30 @@
       "type": "zfy-hero-stage",
       "settings": {
         "image_alt": "Woman in a blush ribbed midi dress with a side slit, standing by a cream wall",
-        "eyebrow": "zain for you",
-        "heading": "Picked for you.",
-        "text": "Dresses, soft knits, lounge sets and little extras. A small, careful edit of pieces we would wear ourselves.",
-        "primary_label": "Shop the look",
-        "primary_link": "shopify://pages/lookbook",
-        "secondary_label": "Our story",
-        "secondary_link": "shopify://pages/about-us"
+        "eyebrow": "ZFU | Zain For You",
+        "heading": "Your style. Your story.",
+        "text": "Dresses, soft knits, lounge sets and little extras. A small edit picked one by one by Zain.",
+        "primary_label": "Shop the edit",
+        "primary_link": "shopify://collections/all"
       }
     },
-    "marquee": {
-      "type": "zfy-marquee",
-      "blocks": {
-        "m_1": {
-          "type": "item",
-          "settings": {
-            "text": "zain for you",
-            "link": "shopify://pages/about-us"
-          }
-        },
-        "m_2": {
-          "type": "item",
-          "settings": {
-            "text": "Shop all pieces",
-            "link": "shopify://collections/all"
-          }
-        },
-        "m_3": {
-          "type": "item",
-          "settings": {
-            "text": "Find your size",
-            "link": "shopify://pages/size-guide"
-          }
-        },
-        "m_4": {
-          "type": "item",
-          "settings": {
-            "text": "Shipping and returns",
-            "link": "shopify://pages/shipping-returns"
-          }
-        }
-      },
-      "block_order": [
-        "m_1",
-        "m_2",
-        "m_3",
-        "m_4"
-      ],
+    "product_carousel": {
+      "type": "zfy-product-carousel",
       "settings": {
-        "tone": "accent",
-        "speed": 45,
-        "aria_label": "Highlights"
+        "tone": "light",
+        "eyebrow": "New arrivals",
+        "heading": "Just in",
+        "collection": "all",
+        "products_to_show": 10,
+        "quick_add": true,
+        "view_all_label": "View all",
+        "view_all_link": "shopify://collections/all",
+        "empty_heading": "New pieces are on the way.",
+        "empty_text": "Pieces are being picked and photographed now. Join the ZFU Club in the footer and I will tell you as soon as they arrive.",
+        "empty_link_label": "Read my story",
+        "empty_link": "shopify://pages/about-us",
+        "padding_top": 48,
+        "padding_bottom": 24
       }
     },
     "category_tiles": {
@@ -141,31 +114,12 @@
       ],
       "settings": {
         "tone": "light",
-        "eyebrow": "zain for you",
+        "eyebrow": "Shop by category",
         "heading": "Shop by category",
-        "intro": "A small edit for your wardrobe. Pick a category to start.",
+        "intro": "Pick a category to start. Every piece is chosen one by one.",
         "view_all_label": "View all pieces",
         "view_all_link": "shopify://collections/all",
         "goals_heading": "Browse by piece",
-        "padding_top": 40,
-        "padding_bottom": 24
-      }
-    },
-    "product_carousel": {
-      "type": "zfy-product-carousel",
-      "settings": {
-        "tone": "light",
-        "eyebrow": "The edit",
-        "heading": "All pieces",
-        "collection": "all",
-        "products_to_show": 10,
-        "quick_add": true,
-        "view_all_label": "View all",
-        "view_all_link": "shopify://collections/all",
-        "empty_heading": "New pieces are on the way.",
-        "empty_text": "Pieces are being picked and photographed now. Join the list in the footer and we will tell you as soon as they arrive.",
-        "empty_link_label": "Our story",
-        "empty_link": "shopify://pages/about-us",
         "padding_top": 40,
         "padding_bottom": 24
       }
@@ -206,9 +160,11 @@
       "settings": {
         "tone": "subtle",
         "image_alt": "Woman in a blush ribbed midi dress with a gold heart necklace, pearl ear cuff and a claw hair clip",
-        "eyebrow": "Style notes",
-        "heading": "Shop the look",
-        "text": "The pieces in this look, one tap away.",
+        "eyebrow": "The ZFU Edit",
+        "heading": "Picked by Zain this season",
+        "text": "A blush ribbed midi, a gold heart necklace and a pearl ear cuff. Soft pieces that work together for a day look and a dinner look.",
+        "button_label": "Open the lookbook",
+        "button_link": "shopify://pages/lookbook",
         "padding_top": 40,
         "padding_bottom": 40
       }
@@ -218,10 +174,10 @@
       "settings": {
         "tone": "subtle",
         "reverse": false,
-        "eyebrow": "Our story",
-        "heading": "zain for you",
-        "text": "ZFOR YOU is a small shop of pieces picked one by one, by Zain. Clear descriptions, honest details and simple help when you need it. No noise. Just things you will want to wear.",
-        "button_label": "Our story",
+        "eyebrow": "Why ZFU",
+        "heading": "Picked by Zain, for you.",
+        "text": "I am Zain. ZFU means Zain For You: a small shop where I pick every piece myself. Clear details, honest photos, fit notes and a real answer when you send a message. No noise. Just pieces I would wear myself.",
+        "button_label": "Read my story",
         "link": "shopify://pages/about-us",
         "padding_top": 40,
         "padding_bottom": 40
@@ -233,49 +189,49 @@
         "guide_1": {
           "type": "card",
           "settings": {
-            "tab": "Guides",
-            "aspect": "5-4",
+            "aspect": "4-5",
+            "asset_image": "zforu-look.jpg",
             "tone": "sand",
-            "title": "Size guide",
-            "text": "Find your size before you buy.",
-            "link": "shopify://pages/size-guide",
-            "link_label": "Open the guide"
+            "title": "One look, three pieces",
+            "text": "A blush midi dress, a gold heart necklace and a pearl ear cuff. See how they sit together and why each one made the edit.",
+            "link": "shopify://pages/lookbook",
+            "link_label": "Open the lookbook"
           }
         },
         "guide_2": {
           "type": "card",
           "settings": {
-            "tab": "Guides",
-            "aspect": "5-4",
+            "aspect": "4-5",
+            "asset_image": "zforu-cat-dresses.jpg",
             "tone": "clay",
-            "title": "Care guide",
-            "text": "Simple care that keeps pieces looking new.",
-            "link": "shopify://pages/care-guide",
-            "link_label": "Read the guide"
+            "title": "The dress edit",
+            "text": "Ribbed midi and mini dresses with a soft hand and a clean line. Start with one and style it up or down.",
+            "link": "/search?q=dress&type=product",
+            "link_label": "Shop dresses"
           }
         },
         "guide_3": {
           "type": "card",
           "settings": {
-            "tab": "Help",
-            "aspect": "5-4",
+            "aspect": "4-5",
+            "asset_image": "zforu-cat-sets.jpg",
             "tone": "slate",
-            "title": "Shipping & returns",
-            "text": "Times and steps, in plain words.",
-            "link": "shopify://pages/shipping-returns",
-            "link_label": "Read more"
+            "title": "Lounge, but put together",
+            "text": "Fleece sets and tracksuits that feel as good at home as they look on a quick coffee run.",
+            "link": "/search?q=set&type=product",
+            "link_label": "Shop lounge & sets"
           }
         },
         "guide_4": {
           "type": "card",
           "settings": {
-            "tab": "Help",
-            "aspect": "5-4",
+            "aspect": "4-5",
+            "asset_image": "zforu-cat-accessories.jpg",
             "tone": "ink",
-            "title": "FAQ",
-            "text": "Answers to common questions.",
-            "link": "shopify://pages/faqs",
-            "link_label": "Read the FAQ"
+            "title": "Finishing touches",
+            "text": "Hair clips, necklaces and ear cuffs. Small pieces that change the mood of an outfit.",
+            "link": "shopify://collections/all",
+            "link_label": "Shop accessories"
           }
         }
       },
@@ -287,73 +243,22 @@
       ],
       "settings": {
         "tone": "light",
-        "eyebrow": "Help and info",
-        "heading": "Guides and answers",
-        "view_all_label": "Contact us",
-        "view_all_link": "shopify://pages/contact",
+        "eyebrow": "Style inspiration",
+        "heading": "The ZFU Edit",
+        "description": "<p>A few ways to wear the pieces, with notes on why each one made the edit.</p>",
+        "view_all_label": "See the full lookbook",
+        "view_all_link": "shopify://pages/lookbook",
         "padding_top": 40,
-        "padding_bottom": 24
-      }
-    },
-    "seo_links": {
-      "type": "zfy-seo-links",
-      "blocks": {
-        "link_1": {
-          "type": "link",
-          "settings": {
-            "title": "Size guide",
-            "text": "Find your best fit.",
-            "link": "shopify://pages/size-guide"
-          }
-        },
-        "link_2": {
-          "type": "link",
-          "settings": {
-            "title": "Care guide",
-            "text": "Keep your pieces looking new.",
-            "link": "shopify://pages/care-guide"
-          }
-        },
-        "link_3": {
-          "type": "link",
-          "settings": {
-            "title": "Shipping & returns",
-            "text": "Times and options.",
-            "link": "shopify://pages/shipping-returns"
-          }
-        },
-        "link_4": {
-          "type": "link",
-          "settings": {
-            "title": "FAQ",
-            "text": "Answers to common questions.",
-            "link": "shopify://pages/faqs"
-          }
-        }
-      },
-      "block_order": [
-        "link_1",
-        "link_2",
-        "link_3",
-        "link_4"
-      ],
-      "settings": {
-        "tone": "light",
-        "eyebrow": "Help and info",
-        "heading": "Find what you need",
-        "padding_top": 40,
-        "padding_bottom": 40
+        "padding_bottom": 56
       }
     }
   },
   "order": [
     "hero",
-    "marquee",
-    "category_tiles",
     "product_carousel",
+    "category_tiles",
     "shop_look",
     "image_text",
-    "editorial_guides",
-    "seo_links"
+    "editorial_guides"
   ]
 }

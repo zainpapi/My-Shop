@@ -1,5 +1,5 @@
 {%- doc -%}
-  ZFOR YOU editorial card. Shows an image crop or a built-in CSS artwork tile.
+  ZFU editorial card. Shows an image crop or a built-in CSS artwork tile.
 
   @param {block} block - A block of type "card"
   @param {boolean} [lazy] - Lazy-load the image. Defaults to true
@@ -11,7 +11,7 @@
   endif
   assign aspect = block.settings.aspect | default: '4-5'
   assign tone = block.settings.tone | default: 'slate'
-  assign heading = block.settings.title | default: 'ZFOR YOU'
+  assign heading = block.settings.title | default: 'ZFU'
   assign alt = block.settings.image.alt | default: heading | strip_html
   assign card_link = block.settings.link
 -%}
@@ -31,6 +31,14 @@
           sizes: '(min-width: 768px) 25vw, 50vw',
           alt: alt
       }}
+    {%- elsif block.settings.asset_image != blank -%}
+      <img
+        src="{{ block.settings.asset_image | asset_url }}"
+        alt="{{ alt | escape }}"
+        loading="{% if lazy_load %}lazy{% else %}eager{% endif %}"
+        width="800"
+        height="1000"
+      >
     {%- else -%}
       <span class="zfy-editorial__placeholder zfy-editorial__placeholder--{{ tone }}">{{ heading | escape }}</span>
     {%- endif -%}

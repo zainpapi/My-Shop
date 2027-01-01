@@ -1,5 +1,5 @@
 {%- comment -%}
-  ZFOR YOU pull-cord lamp. A pendant lamp hangs in the top left corner.
+  ZFU pull-cord lamp. A pendant lamp hangs in the top left corner.
   Drag the cord down and let go to pull it: the lamp swings, its warm light
   goes out and the site switches to dark mode. Pull again to switch back.
   The choice is saved in the browser.
@@ -12,7 +12,7 @@
       <defs>
         <linearGradient id="zfyLampShade" x1="0" y1="0" x2="0" y2="1">
           <stop offset="0" stop-color="#b25a79"/>
-          <stop offset="0.55" stop-color="#8f3b58"/>
+          <stop offset="0.55" stop-color="#57283b"/>
           <stop offset="1" stop-color="#5f2238"/>
         </linearGradient>
         <radialGradient id="zfyLampRim" cx="0.5" cy="0.5" r="0.5">
@@ -43,12 +43,12 @@
       class="zfy-lamp__pull"
       data-lamp-pull
       aria-pressed="false"
-      aria-label="Pull the lamp cord to switch dark mode"
+      aria-label="Switch between light and dark mode"
     >
       <span class="zfy-lamp__cord" aria-hidden="true"></span>
       <span class="zfy-lamp__bead" data-lamp-bead aria-hidden="true"></span>
     </button>
   </div>
-  <p class="zfy-lamp__hint" aria-hidden="true">Pull the cord</p>
+  <p class="zfy-lamp__hint" aria-hidden="true">Dark mode</p>
 </div>
 <script src="{{ 'zfy-lamp.js' | asset_url }}" defer></script>

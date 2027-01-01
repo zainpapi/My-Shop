@@ -1,4 +1,4 @@
-/* ZFOR YOU interactions: header, mega menu, mobile and search menus,
+/* ZFU interactions: header, mega menu, mobile and search menus,
    USP bar, carousels, tabs, reveal, shop-the-look, side pop-up, floating
    actions and social proof. No dependencies. */
 

@@ -6,7 +6,7 @@
         "tone": "dark",
         "eyebrow": "Lookbook",
         "heading": "The lookbook.",
-        "text": "<p>One look, a few pieces. Tap a pin to see each piece.</p>"
+        "text": "<p>Outfit ideas, styling notes and the pieces that go into each look. Pick a note to see what is in it and where to shop it.</p>"
       }
     },
     "shop_look": {
@@ -41,9 +41,87 @@
       "settings": {
         "tone": "light",
         "image_alt": "Woman in a blush ribbed midi dress with a gold heart necklace, pearl ear cuff and a claw hair clip",
-        "eyebrow": "Style notes",
-        "heading": "Shop the look",
-        "text": "The pieces in this look, one tap away.",
+        "eyebrow": "Look 01",
+        "heading": "The blush midi edit",
+        "text": "A ribbed midi dress in soft blush, a gold heart necklace and a pearl ear cuff. The dress is the base. The necklace and ear cuff add a little light near the face.",
+        "padding_top": 40,
+        "padding_bottom": 24
+      }
+    },
+    "looks": {
+      "type": "zfy-editorial-carousel",
+      "blocks": {
+        "look_1": {
+          "type": "card",
+          "settings": {
+            "aspect": "4-5",
+            "asset_image": "zforu-cat-dresses.jpg",
+            "tone": "clay",
+            "title": "Everyday dress",
+            "text": "Styling note: keep the shoes simple and add a claw clip. A ribbed midi works for a day out and for dinner.",
+            "link": "/search?q=dress&type=product",
+            "link_label": "Shop dresses"
+          }
+        },
+        "look_2": {
+          "type": "card",
+          "settings": {
+            "aspect": "4-5",
+            "asset_image": "zforu-cat-tops.jpg",
+            "tone": "sand",
+            "title": "Soft layers",
+            "text": "Styling note: a ribbed crop top under an open shirt or knit. Match with a neutral bottom so the texture stands out.",
+            "link": "/search?q=top&type=product",
+            "link_label": "Shop tops & knits"
+          }
+        },
+        "look_3": {
+          "type": "card",
+          "settings": {
+            "aspect": "4-5",
+            "asset_image": "zforu-cat-sets.jpg",
+            "tone": "slate",
+            "title": "Lounge, but put together",
+            "text": "Styling note: wear the set together for a soft, matching look, or split the pieces with jeans and a plain tee.",
+            "link": "/search?q=set&type=product",
+            "link_label": "Shop lounge & sets"
+          }
+        },
+        "look_4": {
+          "type": "card",
+          "settings": {
+            "aspect": "4-5",
+            "asset_image": "zforu-cat-accessories.jpg",
+            "tone": "ink",
+            "title": "Finishing touches",
+            "text": "Styling note: mix one metal tone and keep it. A heart necklace and a pearl ear cuff pair well with a bare neckline.",
+            "link": "shopify://collections/all",
+            "link_label": "Shop accessories"
+          }
+        }
+      },
+      "block_order": ["look_1", "look_2", "look_3", "look_4"],
+      "settings": {
+        "tone": "subtle",
+        "eyebrow": "Style inspiration",
+        "heading": "More looks to try",
+        "description": "<p>Short notes on colour, layers and accessories. Pick a look and see where to start.</p>",
+        "view_all_label": "Shop all pieces",
+        "view_all_link": "shopify://collections/all",
+        "padding_top": 24,
+        "padding_bottom": 24
+      }
+    },
+    "mood": {
+      "type": "zfy-image-text",
+      "settings": {
+        "tone": "light",
+        "reverse": true,
+        "eyebrow": "Styling notes",
+        "heading": "Build looks from what you own.",
+        "text": "Start with one piece you love. Pick a colour from it and repeat that colour in a small accent: a necklace, an ear cuff or a clip. Then choose a bottom that lets the piece lead.",
+        "button_label": "Ask me for styling help",
+        "link": "shopify://pages/contact",
         "padding_top": 40,
         "padding_bottom": 40
       }
@@ -62,25 +140,25 @@
         "link_2": {
           "type": "link",
           "settings": {
-            "title": "Dresses",
-            "text": "Shop every dress.",
-            "link": "/search?q=dress&type=product"
+            "title": "Care guide",
+            "text": "Keep your pieces looking new.",
+            "link": "shopify://pages/care-guide"
           }
         },
         "link_3": {
           "type": "link",
           "settings": {
-            "title": "Accessories",
-            "text": "Hair clips, necklaces and ear cuffs.",
-            "link": "shopify://collections/all"
+            "title": "FAQ",
+            "text": "Answers to common questions.",
+            "link": "shopify://pages/faqs"
           }
         },
         "link_4": {
           "type": "link",
           "settings": {
-            "title": "Care guide",
-            "text": "Keep your pieces looking new.",
-            "link": "shopify://pages/care-guide"
+            "title": "Contact",
+            "text": "Ask Zain about a piece or a size.",
+            "link": "shopify://pages/contact"
           }
         }
       },
@@ -88,11 +166,11 @@
       "settings": {
         "tone": "subtle",
         "eyebrow": "Keep browsing",
-        "heading": "Find your piece",
+        "heading": "Before you choose",
         "padding_top": 24,
         "padding_bottom": 48
       }
     }
   },
-  "order": ["page_hero", "shop_look", "seo_links"]
+  "order": ["page_hero", "shop_look", "looks", "mood", "seo_links"]
 }

@@ -1,5 +1,5 @@
 /* ==========================================================================
-   ZFOR YOU theme layer. Loaded after Dawn base and Atelier styles.
+   ZFU theme layer. Loaded after Dawn base and Atelier styles.
    1. Tokens        2. Shared helpers   3. USP bar        4. Header
    5. Mega menu     6. Mobile menu      7. Footer         8. Hero stage
    9. Product card 10. Product carousel 11. Editorial     12. Image-text
@@ -9,15 +9,15 @@
 /* 1. Tokens ---------------------------------------------------------------- */
 :root {
   /* Colour */
-  --zfy-surface-default: #fdfaf7;
-  --zfy-surface-subtle: #f7efe9;
+  --zfy-surface-default: #f5efe5;
+  --zfy-surface-subtle: #f1e7db;
   --zfy-surface-subdued: #eadcd3;
-  --zfy-surface-inverse: #2a1e23;
-  --zfy-accent: #8f3b58;
+  --zfy-surface-inverse: #292326;
+  --zfy-accent: #57283b;
   --zfy-accent-ink: #fff8f4;
   --zfy-border: #eadcd3;
-  --zfy-border-strong: #2a1e23;
-  --zfy-text: #2e2228;
+  --zfy-border-strong: #292326;
+  --zfy-text: #292326;
   --zfy-text-muted: #7c6970;
   --zfy-text-disabled: #b3a3a8;
   --zfy-text-inverse: #fff8f4;
@@ -749,7 +749,7 @@ body.zfy {
   overflow: hidden;
   color: #ffffff;
   text-decoration: none;
-  background: linear-gradient(135deg, #3a2a31, #2a1e23);
+  background: linear-gradient(135deg, #3a2a31, #292326);
 }
 
 .zfy-mega__tile img {
@@ -1261,7 +1261,7 @@ body.zfy {
   overflow: hidden;
   background:
     radial-gradient(60% 80% at 78% 22%, rgba(143, 59, 88, 0.32), transparent 62%),
-    linear-gradient(135deg, #2a1e23 0%, #3a2a31 45%, #2a1e23 100%);
+    linear-gradient(135deg, #292326 0%, #3a2a31 45%, #292326 100%);
 }
 
 .zfy-stage__placeholder::before {
@@ -1359,7 +1359,7 @@ body.zfy {
   overflow: hidden;
   color: #ffffff;
   text-decoration: none;
-  background: linear-gradient(135deg, #3a2a31, #2a1e23);
+  background: linear-gradient(135deg, #3a2a31, #292326);
 }
 
 .zfy-banner img {
@@ -1822,7 +1822,7 @@ body.zfy {
 .zfy-editorial__placeholder--slate {
   background:
     radial-gradient(80% 70% at 80% 15%, rgba(255, 255, 255, 0.16), transparent 60%),
-    linear-gradient(150deg, #3a2a31, #2a1e23);
+    linear-gradient(150deg, #3a2a31, #292326);
 }
 
 .zfy-editorial__placeholder--volt {
@@ -1835,7 +1835,7 @@ body.zfy {
   background:
     radial-gradient(70% 60% at 80% 20%, rgba(255, 255, 255, 0.28), transparent 60%),
     linear-gradient(150deg, #cdbfa8, #8a7a5f);
-  color: #2a1e23;
+  color: #292326;
 }
 
 .zfy-editorial__placeholder--clay {
@@ -2026,7 +2026,7 @@ body.zfy {
   inset: 0;
   background:
     radial-gradient(70% 70% at 75% 20%, rgba(143, 59, 88, 0.4), transparent 60%),
-    linear-gradient(140deg, #3a2a31, #2a1e23);
+    linear-gradient(140deg, #3a2a31, #292326);
 }
 
 .zfy-imagetext__placeholder::after {
@@ -2393,7 +2393,7 @@ body.zfy {
 .zfy-tile__placeholder {
   background:
     radial-gradient(70% 70% at 75% 20%, rgba(143, 59, 88, 0.32), transparent 60%),
-    linear-gradient(140deg, #3a2a31, #2a1e23);
+    linear-gradient(140deg, #3a2a31, #292326);
 }
 
 .zfy-tile:hover img {
@@ -2544,7 +2544,7 @@ body.zfy {
 .zfy-look__placeholder {
   background:
     radial-gradient(70% 70% at 75% 20%, rgba(143, 59, 88, 0.35), transparent 60%),
-    linear-gradient(140deg, #3a2a31, #2a1e23);
+    linear-gradient(140deg, #3a2a31, #292326);
 }
 
 .zfy-look__pin {
@@ -3288,7 +3288,7 @@ body.zfy {
 }
 
 /* ==========================================================================
-   26. ZFOR YOU brand refresh: warm boutique palette, serif display, light hero
+   26. ZFU brand refresh: warm boutique palette, serif display, light hero
    ========================================================================== */
 .zfy-section__title,
 .zfy-stage__heading,
@@ -3903,7 +3903,7 @@ html.zfy-dark {
   --zfy-surface-subtle: #211820;
   --zfy-surface-subdued: #32242b;
   --zfy-surface-inverse: #f6ece5;
-  --zfy-accent: #e9a4b5;
+  --zfy-accent: #e6bfc4;
   --zfy-accent-ink: #241419;
   --zfy-border: #3a2a31;
   --zfy-border-strong: #f6ece5;
@@ -4246,4 +4246,22 @@ body,
   to {
     transform: translate3d(14%, 10%, 0) scale(1.15);
   }
+}
+/* 33. Audit brief additions ------------------------------------------------ */
+.zfy-look__actions {
+  display: flex;
+  margin-top: 2.4rem;
+}
+
+.zfy-search-help {
+  max-width: 60rem;
+  margin: 1.2rem auto 0;
+  text-align: center;
+  color: rgba(var(--color-foreground), 0.75);
+}
+
+.zfy-search-help a {
+  color: rgb(var(--color-foreground));
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
 }

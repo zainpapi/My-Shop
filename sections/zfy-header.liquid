@@ -1,6 +1,6 @@
 {%- liquid
   assign menu = section.settings.menu
-  assign logo_text = section.settings.logo_text | default: 'ZFOR YOU'
+  assign logo_text = section.settings.logo_text | default: 'ZFU'
   assign zfy_over = false
   if section.settings.transparent_home and request.page_type == 'index'
     assign zfy_over = true
@@ -265,7 +265,7 @@
 
 {% schema %}
 {
-  "name": "ZFOR YOU header",
+  "name": "ZFU header",
   "class": "section-zfy-header",
   "enabled_on": {
     "groups": ["header"]
@@ -275,7 +275,7 @@
       "type": "text",
       "id": "logo_text",
       "label": "Logo text",
-      "default": "ZFOR YOU"
+      "default": "ZFU"
     },
     {
       "type": "image_picker",
