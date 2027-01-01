@@ -3590,3 +3590,37 @@ body.zfy {
   gap: 1.2rem;
   margin-top: 2.4rem;
 }
+
+/* 27. Empty product carousel: a calm note before products are added */
+.zfy-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1.2rem;
+  padding: 4rem 2.4rem;
+  border: 1px solid var(--zfy-border);
+  background: var(--zfy-surface-subtle);
+}
+
+@media (min-width: 768px) {
+  .zfy-empty {
+    padding: 5.6rem 4.8rem;
+  }
+}
+
+.zfy-empty__title {
+  margin: 0;
+  font: var(--zfy-title);
+  color: var(--zfy-text);
+}
+
+.zfy-empty__text {
+  max-width: 52rem;
+  margin: 0;
+  font: 400 1.5rem / 1.6 var(--zfy-font-body);
+  color: var(--zfy-text-muted);
+}
+
+.zfy-empty .zfy-btn {
+  margin-top: 0.8rem;
+}

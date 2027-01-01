@@ -6,7 +6,7 @@
         "tone": "dark",
         "eyebrow": "Lookbook",
         "heading": "The lookbook.",
-        "text": "<p>One look, a few pieces. Tap a pin to shop each piece.</p>"
+        "text": "<p>One look, a few pieces. Tap a pin to see each piece.</p>"
       }
     },
     "shop_look": {
@@ -43,7 +43,7 @@
         "image_alt": "Woman in a blush ribbed midi dress with a gold heart necklace, pearl ear cuff and a claw hair clip",
         "eyebrow": "Style notes",
         "heading": "Shop the look",
-        "text": "Tap a pin to see the piece and the price.",
+        "text": "The pieces in this look, one tap away.",
         "padding_top": 40,
         "padding_bottom": 40
       }

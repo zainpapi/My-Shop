@@ -7,8 +7,8 @@
         "eyebrow": "zain for you",
         "heading": "Picked for you.",
         "text": "Dresses, soft knits, lounge sets and little extras. A small, careful edit of pieces we would wear ourselves.",
-        "primary_label": "Shop all pieces",
-        "primary_link": "shopify://collections/all",
+        "primary_label": "Shop the look",
+        "primary_link": "shopify://pages/lookbook",
         "secondary_label": "Our story",
         "secondary_link": "shopify://pages/about-us"
       }
@@ -148,6 +148,10 @@
         "quick_add": true,
         "view_all_label": "View all",
         "view_all_link": "shopify://collections/all",
+        "empty_heading": "New pieces are on the way.",
+        "empty_text": "Pieces are being picked and photographed now. Join the list in the footer and we will tell you as soon as they arrive.",
+        "empty_link_label": "Our story",
+        "empty_link": "shopify://pages/about-us",
         "padding_top": 40,
         "padding_bottom": 24
       }
@@ -186,7 +190,7 @@
         "image_alt": "Woman in a blush ribbed midi dress with a gold heart necklace, pearl ear cuff and a claw hair clip",
         "eyebrow": "Style notes",
         "heading": "Shop the look",
-        "text": "Tap a pin to see the piece and the price.",
+        "text": "The pieces in this look, one tap away.",
         "padding_top": 40,
         "padding_bottom": 40
       }

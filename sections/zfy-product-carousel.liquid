@@ -57,6 +57,16 @@
       <p class="zfy-section__note">
         No products to show. Choose a collection with products in the theme editor, or add products to this collection.
       </p>
+    {%- else -%}
+      <div class="zfy-empty" role="status">
+        <p class="zfy-empty__title">{{ section.settings.empty_heading | default: 'New pieces are on the way.' | escape }}</p>
+        {%- if section.settings.empty_text != blank -%}
+          <p class="zfy-empty__text">{{ section.settings.empty_text | escape }}</p>
+        {%- endif -%}
+        {%- if section.settings.empty_link_label != blank and section.settings.empty_link != blank -%}
+          <a class="zfy-btn" href="{{ section.settings.empty_link }}">{{ section.settings.empty_link_label | escape }}</a>
+        {%- endif -%}
+      </div>
     {%- endif -%}
   </div>
 </section>
@@ -74,9 +84,9 @@
       "id": "tone",
       "label": "Background",
       "options": [
-        { "value": "light", "label": "White" },
-        { "value": "subtle", "label": "Light grey" },
-        { "value": "dark", "label": "Black" }
+        { "value": "light", "label": "Cream" },
+        { "value": "subtle", "label": "Blush" },
+        { "value": "dark", "label": "Berry black" }
       ],
       "default": "light"
     },
@@ -124,6 +134,34 @@
       "id": "view_all_link",
       "label": "View all link",
       "info": "If empty, the collection link is used."
+    },
+    {
+      "type": "header",
+      "content": "Message while the shop has no products"
+    },
+    {
+      "type": "text",
+      "id": "empty_heading",
+      "label": "Empty message heading",
+      "default": "New pieces are on the way."
+    },
+    {
+      "type": "textarea",
+      "id": "empty_text",
+      "label": "Empty message text",
+      "default": "Pieces are being picked and photographed now. Join the list in the footer and we will tell you as soon as they arrive."
+    },
+    {
+      "type": "text",
+      "id": "empty_link_label",
+      "label": "Empty message button label",
+      "default": "Our story"
+    },
+    {
+      "type": "url",
+      "id": "empty_link",
+      "label": "Empty message button link",
+      "info": "If empty, the button is hidden."
     },
     {
       "type": "range",
