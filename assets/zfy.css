@@ -3322,19 +3322,6 @@ body.zfy {
   gap: 1rem;
 }
 
-.zfy-logo__mono {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  flex: none;
-  width: 3.4rem;
-  height: 3.4rem;
-  border-radius: 0.9rem;
-  background: var(--zfy-accent);
-  color: #fff8f4;
-  font: 700 2rem / 1 var(--zfy-font-display);
-}
-
 .zfy-logo__stack {
   display: flex;
   flex-direction: column;
@@ -3752,24 +3739,31 @@ body.zfy {
   text-transform: none;
 }
 
-/* 29. Brand logo lockup: heart instead of the O, SVG monogram ------------- */
-.zfy-logo__mono {
+/* 29. Brand logo: supplied ZFU logo image (crown, ZFU, bag, tagline) ------ */
+.zfy-logo__img {
   display: block;
-  flex: none;
-  width: 3.6rem;
-  height: 3.6rem;
-  border-radius: 0;
-  background: none;
-  padding: 0;
+  width: auto;
+  height: 4.4rem;
+  max-height: none;
+  object-fit: contain;
 }
 
-.zfy-logo__heart {
-  display: inline-block;
-  width: 0.74em;
-  height: 0.74em;
-  margin: 0 0.04em;
-  vertical-align: -0.04em;
-  fill: var(--zfy-accent);
+.zfy-mobile__logo .zfy-logo__img {
+  height: 3.6rem;
+}
+
+/* Over the home photo and in dark mode, the dark logo sits on a soft cream plate. */
+.zfy-header--over:not(.is-stuck) .zfy-logo__img,
+html.zfy-dark .zfy-logo__img {
+  box-sizing: border-box;
+  height: 5.2rem;
+  padding: 0.4rem 0.8rem;
+  border-radius: 1rem;
+  background: rgba(251, 242, 230, 0.94);
+}
+
+html.zfy-dark .zfy-mobile__logo .zfy-logo__img {
+  height: 4.4rem;
 }
 
 /* 30. Lamp and dark mode -------------------------------------------------- */
@@ -4156,18 +4150,15 @@ body,
     gap: 0.7rem;
   }
 
-  .zfy-logo__mono {
-    width: 3rem;
-    height: 3rem;
+  .zfy-logo__img {
+    height: 3.4rem;
   }
 
-  .zfy-logo__text {
-    font-size: 1.6rem;
-    letter-spacing: 0.12em;
-  }
-
-  .zfy-logo__tag {
-    display: none;
+  .zfy-header--over:not(.is-stuck) .zfy-logo__img,
+  html.zfy-dark .zfy-logo__img {
+    height: 4.2rem;
+    padding: 0.3rem 0.6rem;
+    border-radius: 0.8rem;
   }
 
   .zfy-header__actions .zfy-iconbtn {
