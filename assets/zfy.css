@@ -2527,7 +2527,9 @@ body.zfy {
 /* 17. Shop the look -------------------------------------------------------- */
 .zfy-look__stage {
   position: relative;
-  aspect-ratio: 4 / 5;
+  width: min(100%, 62rem);
+  aspect-ratio: 880 / 1184;
+  margin-inline: auto;
   overflow: hidden;
   background: var(--zfy-surface-subtle);
 }
@@ -2650,11 +2652,15 @@ body.zfy {
   height: 1.6rem;
 }
 
+/* The look photo is portrait. Keep the whole photo in view on every screen. */
 @media (min-width: 1024px) {
   .zfy-look__stage {
-    aspect-ratio: 16 / 9;
-    max-height: 80rem;
+    width: min(100%, 62rem, calc(78vh * 880 / 1184));
   }
+}
+
+.zfy-look .zfy-section__note {
+  text-align: center;
 }
 
 /* 18. Side pop-up ---------------------------------------------------------- */
@@ -3044,12 +3050,23 @@ body.zfy {
 }
 
 /* 22. Page hero ------------------------------------------------------------ */
+/* The page title sits to the right of the hanging lamp in the corner. */
 .zfy-pagehero {
   position: relative;
   overflow: hidden;
   padding: 6.4rem 0 4.8rem;
   background: var(--zfy-surface-inverse);
   color: var(--zfy-text-inverse);
+}
+
+.zfy-pagehero > .zfy-container {
+  padding-left: calc(var(--zfy-page-margin) + 7.6rem);
+}
+
+@media (min-width: 1024px) {
+  .zfy-pagehero > .zfy-container {
+    padding-left: calc(var(--zfy-page-margin) + 9rem);
+  }
 }
 
 .zfy-pagehero--light {
@@ -3381,7 +3398,14 @@ body.zfy {
 
 .zfy-stage__copy {
   max-width: 52rem;
+  padding-left: 7.6rem;
   color: var(--zfy-text);
+}
+
+@media (min-width: 1024px) {
+  .zfy-stage__copy {
+    padding-left: 9rem;
+  }
 }
 
 .zfy-stage__eyebrow {
@@ -3774,6 +3798,8 @@ html.zfy-dark .zfy-mobile__logo .zfy-logo__img {
   z-index: 240;
   width: 11rem;
   pointer-events: none;
+  transform: scale(0.8);
+  transform-origin: 0 0;
 }
 
 .zfy-lamp__rig {
@@ -4068,8 +4094,9 @@ body,
 
 @media (max-width: 749px) {
   .zfy-lamp {
-    left: 0.4rem;
+    left: 0.2rem;
     width: 8.4rem;
+    transform: scale(0.86);
   }
 
   .zfy-lamp__rig {
