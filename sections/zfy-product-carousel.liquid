@@ -34,14 +34,6 @@
         {%- if section.settings.view_all_label != blank and view_all_link != blank -%}
           <a class="zfy-section__viewall" href="{{ view_all_link }}">{{ section.settings.view_all_label | escape }}</a>
         {%- endif -%}
-        {%- if zfy_products.size > 2 -%}
-          <button type="button" class="zfy-carousel-btn zfy-carousel-btn--prev" data-zfy-prev aria-label="Previous products">
-            {%- render 'zfy-icons', icon: 'arrow-right' -%}
-          </button>
-          <button type="button" class="zfy-carousel-btn" data-zfy-next aria-label="Next products">
-            {%- render 'zfy-icons', icon: 'arrow-right' -%}
-          </button>
-        {%- endif -%}
       </div>
     </div>
 
@@ -53,6 +45,16 @@
           </div>
         {%- endfor -%}
       </div>
+      {%- if zfy_products.size > 2 -%}
+        <div class="zfy-section__arrows">
+          <button type="button" class="zfy-carousel-btn zfy-carousel-btn--prev" data-zfy-prev aria-label="Previous products">
+            {%- render 'zfy-icons', icon: 'arrow-right' -%}
+          </button>
+          <button type="button" class="zfy-carousel-btn" data-zfy-next aria-label="Next products">
+            {%- render 'zfy-icons', icon: 'arrow-right' -%}
+          </button>
+        </div>
+      {%- endif -%}
     {%- elsif request.design_mode -%}
       <p class="zfy-section__note">
         No products to show. Choose a collection with products in the theme editor, or add products to this collection.

@@ -42,7 +42,7 @@
         <p class="zfy-imagetext__text">{{ section.settings.text | escape | newline_to_br }}</p>
       {%- endif -%}
       {%- if section.settings.button_label != blank and section.settings.link != blank -%}
-        <a class="zfy-btn" href="{{ section.settings.link }}">{{ section.settings.button_label | escape }}</a>
+        <a class="zfy-btn zfy-btn--ghost-light" href="{{ section.settings.link }}">{{ section.settings.button_label | escape }}</a>
       {%- endif -%}
     </div>
   </div>

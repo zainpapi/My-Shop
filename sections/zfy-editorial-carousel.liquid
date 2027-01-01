@@ -39,14 +39,6 @@
         {%- if section.settings.view_all_label != blank and section.settings.view_all_link != blank -%}
           <a class="zfy-section__viewall" href="{{ section.settings.view_all_link }}">{{ section.settings.view_all_label | escape }}</a>
         {%- endif -%}
-        <div class="zfy-section__arrows">
-          <button type="button" class="zfy-carousel-btn zfy-carousel-btn--prev" data-zfy-prev aria-label="Previous cards">
-            {%- render 'zfy-icons', icon: 'arrow-right' -%}
-          </button>
-          <button type="button" class="zfy-carousel-btn" data-zfy-next aria-label="Next cards">
-            {%- render 'zfy-icons', icon: 'arrow-right' -%}
-          </button>
-        </div>
       </div>
     </div>
 
@@ -110,6 +102,17 @@
       {%- endif -%}
     {%- elsif request.design_mode -%}
       <p class="zfy-section__note">Add card blocks in the theme editor.</p>
+    {%- endif -%}
+
+    {%- if section.blocks.size > 0 -%}
+      <div class="zfy-section__arrows">
+        <button type="button" class="zfy-carousel-btn zfy-carousel-btn--prev" data-zfy-prev aria-label="Previous cards">
+          {%- render 'zfy-icons', icon: 'arrow-right' -%}
+        </button>
+        <button type="button" class="zfy-carousel-btn" data-zfy-next aria-label="Next cards">
+          {%- render 'zfy-icons', icon: 'arrow-right' -%}
+        </button>
+      </div>
     {%- endif -%}
   </div>
 </section>

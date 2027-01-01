@@ -45,7 +45,12 @@
           }
         }
       },
-      "block_order": ["m_1", "m_2", "m_3", "m_4"],
+      "block_order": [
+        "m_1",
+        "m_2",
+        "m_3",
+        "m_4"
+      ],
       "settings": {
         "tone": "accent",
         "speed": 45,
@@ -72,7 +77,7 @@
             "title": "Tops & knits",
             "text": "Soft ribbed crop tops.",
             "link": "/search?q=top&type=product",
-            "link_label": "Shop tops"
+            "link_label": "Shop tops & knits"
           }
         },
         "tile_3": {
@@ -82,7 +87,7 @@
             "title": "Lounge & sets",
             "text": "Fleece sets and tracksuits.",
             "link": "/search?q=set&type=product",
-            "link_label": "Shop sets"
+            "link_label": "Shop lounge & sets"
           }
         },
         "tile_4": {
@@ -105,26 +110,35 @@
         "goal_2": {
           "type": "goal",
           "settings": {
-            "title": "Lounge sets",
-            "link": "/search?q=set&type=product"
+            "title": "Tops & knits",
+            "link": "/search?q=top&type=product"
           }
         },
         "goal_3": {
           "type": "goal",
           "settings": {
-            "title": "Tops & knits",
-            "link": "/search?q=top&type=product"
+            "title": "Lounge & sets",
+            "link": "/search?q=set&type=product"
           }
         },
         "goal_4": {
           "type": "goal",
           "settings": {
-            "title": "Size guide",
-            "link": "shopify://pages/size-guide"
+            "title": "Accessories",
+            "link": "shopify://collections/all"
           }
         }
       },
-      "block_order": ["tile_1", "tile_2", "tile_3", "tile_4", "goal_1", "goal_2", "goal_3", "goal_4"],
+      "block_order": [
+        "tile_1",
+        "tile_2",
+        "tile_3",
+        "tile_4",
+        "goal_1",
+        "goal_2",
+        "goal_3",
+        "goal_4"
+      ],
       "settings": {
         "tone": "light",
         "eyebrow": "zain for you",
@@ -184,7 +198,11 @@
           }
         }
       },
-      "block_order": ["pin_1", "pin_2", "pin_3"],
+      "block_order": [
+        "pin_1",
+        "pin_2",
+        "pin_3"
+      ],
       "settings": {
         "tone": "subtle",
         "image_alt": "Woman in a blush ribbed midi dress with a gold heart necklace, pearl ear cuff and a claw hair clip",
@@ -261,7 +279,12 @@
           }
         }
       },
-      "block_order": ["guide_1", "guide_2", "guide_3", "guide_4"],
+      "block_order": [
+        "guide_1",
+        "guide_2",
+        "guide_3",
+        "guide_4"
+      ],
       "settings": {
         "tone": "light",
         "eyebrow": "Help and info",
@@ -308,7 +331,12 @@
           }
         }
       },
-      "block_order": ["link_1", "link_2", "link_3", "link_4"],
+      "block_order": [
+        "link_1",
+        "link_2",
+        "link_3",
+        "link_4"
+      ],
       "settings": {
         "tone": "light",
         "eyebrow": "Help and info",

@@ -24,58 +24,6 @@
         "show_policy": true
       }
     },
-    "side_tabs": {
-      "type": "zfy-side-tabs",
-      "blocks": {
-        "tab_1": {
-          "type": "tab",
-          "settings": {
-            "label": "Dresses",
-            "link": "/search?q=dress&type=product"
-          }
-        },
-        "tab_2": {
-          "type": "tab",
-          "settings": {
-            "label": "Shop all",
-            "link": "shopify://collections/all"
-          }
-        },
-        "tab_3": {
-          "type": "tab",
-          "settings": {
-            "label": "Lookbook",
-            "link": "shopify://pages/lookbook"
-          }
-        },
-        "tab_4": {
-          "type": "tab",
-          "settings": {
-            "label": "Size guide",
-            "link": "shopify://pages/size-guide"
-          }
-        },
-        "tab_5": {
-          "type": "tab",
-          "settings": {
-            "label": "Help",
-            "link": "shopify://pages/faqs"
-          }
-        }
-      },
-      "block_order": [
-        "tab_1",
-        "tab_2",
-        "tab_3",
-        "tab_4",
-        "tab_5"
-      ],
-      "settings": {
-        "enabled": true,
-        "position": "left",
-        "aria_label": "Quick links"
-      }
-    },
     "floating_actions": {
       "type": "zfy-floating-actions",
       "blocks": {
@@ -148,7 +96,6 @@
   },
   "order": [
     "footer",
-    "side_tabs",
     "floating_actions",
     "side_popup"
   ]

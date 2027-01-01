@@ -3332,7 +3332,7 @@ body.zfy {
   border-radius: 0.9rem;
   background: var(--zfy-accent);
   color: #fff8f4;
-  font: 700 2rem / 1 Georgia, 'Times New Roman', serif;
+  font: 700 2rem / 1 var(--zfy-font-display);
 }
 
 .zfy-logo__stack {
@@ -3623,4 +3623,131 @@ body.zfy {
 
 .zfy-empty .zfy-btn {
   margin-top: 0.8rem;
+}
+
+/* 28. Usability review fixes ------------------------------------------------ */
+/* 2. One font system: Playfair Display for headings, Inter for body text. */
+:root {
+  --font-body-family: var(--zfy-font-body);
+  --font-heading-family: var(--zfy-font-display);
+}
+
+/* 3, 13. Two button looks: solid (primary) and outline (secondary). */
+.zfy-btn--outline {
+  border-color: currentColor;
+  background: transparent;
+  color: inherit;
+}
+
+.zfy-btn--ghost-light {
+  border-color: currentColor;
+  background: transparent;
+  color: inherit;
+}
+
+.zfy-btn--outline:hover,
+.zfy-btn--ghost-light:hover {
+  border-color: var(--zfy-surface-inverse);
+  background: var(--zfy-surface-inverse);
+  color: var(--zfy-text-inverse);
+}
+
+/* 7, 14, 17. Tabs look like tabs: text labels with an underline for the active tab. */
+.zfy-tabs {
+  gap: 0 2.4rem;
+  margin-bottom: 2.4rem;
+  border-bottom: 1px solid var(--zfy-border);
+}
+
+.zfy-tab,
+.zfy-tab:hover {
+  min-height: 4.4rem;
+  padding: 1.2rem 0.2rem;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--zfy-text-muted);
+  box-shadow: inset 0 -2px 0 transparent;
+}
+
+.zfy-tab:hover {
+  color: var(--zfy-text);
+}
+
+.zfy-tab[aria-selected='true'] {
+  border: 0;
+  background: transparent;
+  color: var(--zfy-text);
+  box-shadow: inset 0 -2px 0 var(--zfy-accent);
+}
+
+.zfy-tab:focus-visible {
+  outline: 2px solid var(--zfy-accent);
+  outline-offset: 2px;
+}
+
+.zfy-section--dark .zfy-tab,
+.zfy-section--dark .zfy-tab:hover {
+  border: 0;
+  color: rgba(255, 255, 255, 0.75);
+}
+
+.zfy-section--dark .zfy-tab[aria-selected='true'] {
+  border: 0;
+  background: transparent;
+  color: #ffffff;
+  box-shadow: inset 0 -2px 0 var(--zfy-accent);
+}
+
+/* 8. Carousel arrows sit right under the cards they control. */
+.zfy-editorial .zfy-section__arrows {
+  justify-content: flex-end;
+  gap: 0.8rem;
+  margin-top: 1.2rem;
+}
+
+.zfy-product-carousel .zfy-section__arrows {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.8rem;
+  margin-top: 1.2rem;
+}
+
+/* 9, 18. Footer newsletter heading matches the other footer heads and is readable. */
+.zfy-footer .zfy-footer__heading {
+  margin: 0 0 1.2rem;
+  font: var(--zfy-meta-bold);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--zfy-text-inverse);
+}
+
+.zfy-footer h2 {
+  color: var(--zfy-text-inverse);
+}
+
+/* 19. Newsletter field keeps the same left edge as the heading and text. */
+.zfy-newsletter {
+  max-width: 48rem;
+  margin: 0;
+  padding: 0;
+}
+
+.zfy-newsletter__field {
+  width: 100%;
+  margin: 0;
+}
+
+/* 10. USP bar uses sentence case. */
+.zfy-usp {
+  font: var(--zfy-meta-bold);
+  letter-spacing: 0.02em;
+  text-transform: none;
+}
+
+/* 11. Tile call-to-action text uses sentence case. */
+.zfy-tile__cta {
+  font-size: 1.3rem;
+  letter-spacing: 0;
+  text-transform: none;
 }
