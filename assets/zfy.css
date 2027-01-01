@@ -3050,7 +3050,6 @@ body.zfy {
 }
 
 /* 22. Page hero ------------------------------------------------------------ */
-/* The page title sits to the right of the hanging lamp in the corner. */
 .zfy-pagehero {
   position: relative;
   overflow: hidden;
@@ -3059,15 +3058,6 @@ body.zfy {
   color: var(--zfy-text-inverse);
 }
 
-.zfy-pagehero > .zfy-container {
-  padding-left: calc(var(--zfy-page-margin) + 7.6rem);
-}
-
-@media (min-width: 1024px) {
-  .zfy-pagehero > .zfy-container {
-    padding-left: calc(var(--zfy-page-margin) + 9rem);
-  }
-}
 
 .zfy-pagehero--light {
   background: var(--zfy-surface-subtle);
@@ -3398,14 +3388,7 @@ body.zfy {
 
 .zfy-stage__copy {
   max-width: 52rem;
-  padding-left: 7.6rem;
   color: var(--zfy-text);
-}
-
-@media (min-width: 1024px) {
-  .zfy-stage__copy {
-    padding-left: 9rem;
-  }
 }
 
 .zfy-stage__eyebrow {
@@ -3776,361 +3759,13 @@ body.zfy {
   height: 3.6rem;
 }
 
-/* Over the home photo and in dark mode, the dark logo sits on a soft cream plate. */
-.zfy-header--over:not(.is-stuck) .zfy-logo__img,
-html.zfy-dark .zfy-logo__img {
+/* Over the home photo, the dark logo sits on a soft cream plate. */
+.zfy-header--over:not(.is-stuck) .zfy-logo__img {
   box-sizing: border-box;
   height: 5.2rem;
   padding: 0.4rem 0.8rem;
   border-radius: 1rem;
   background: rgba(251, 242, 230, 0.94);
-}
-
-html.zfy-dark .zfy-mobile__logo .zfy-logo__img {
-  height: 4.4rem;
-}
-
-/* 30. Lamp and dark mode -------------------------------------------------- */
-.zfy-lamp {
-  position: fixed;
-  top: calc(var(--zfy-usp-h) + var(--zfy-header-h));
-  left: 1.6rem;
-  z-index: 240;
-  width: 11rem;
-  pointer-events: none;
-  transform: scale(0.8);
-  transform-origin: 0 0;
-}
-
-.zfy-lamp__rig {
-  position: relative;
-  width: 11rem;
-  height: 28rem;
-  transform-origin: 50% 0;
-  transform: rotate(0rad);
-  will-change: transform;
-}
-
-.zfy-lamp__shade {
-  display: block;
-  width: 11rem;
-  height: 13.75rem;
-  overflow: visible;
-}
-
-.zfy-lamp__halo,
-.zfy-lamp__cone {
-  position: absolute;
-  pointer-events: none;
-  transition: opacity 0.5s ease;
-}
-
-.zfy-lamp__halo {
-  top: 10.5rem;
-  left: 50%;
-  width: 34rem;
-  height: 34rem;
-  margin: -8rem 0 0 -17rem;
-  border-radius: 50%;
-  background: radial-gradient(closest-side, rgba(255, 214, 150, 0.5), rgba(255, 214, 150, 0.16) 45%, transparent 72%);
-  filter: blur(6px);
-}
-
-.zfy-lamp__cone {
-  top: 12rem;
-  left: 50%;
-  width: 30rem;
-  height: 36rem;
-  margin-left: -15rem;
-  background: linear-gradient(180deg, rgba(255, 220, 160, 0.34), rgba(255, 220, 160, 0.08) 55%, transparent);
-  clip-path: polygon(44% 0, 56% 0, 100% 100%, 0 100%);
-  filter: blur(10px);
-}
-
-.zfy-lamp__glow,
-.zfy-lamp__rimglow,
-.zfy-lamp__bulb {
-  transition: opacity 0.5s ease;
-}
-
-.zfy-lamp__glow {
-  opacity: 0.7;
-}
-
-.zfy-lamp__pull {
-  position: absolute;
-  top: 8.5rem;
-  left: 75%;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  height: calc(5.2rem + var(--zfy-pull, 0px));
-  padding: 0 0.8rem;
-  border: 0;
-  background: transparent;
-  cursor: grab;
-  pointer-events: auto;
-  touch-action: none;
-  -webkit-tap-highlight-color: transparent;
-}
-
-.zfy-lamp__pull:active {
-  cursor: grabbing;
-}
-
-.zfy-lamp__cord {
-  flex: 1 1 auto;
-  width: 0.15rem;
-  min-height: 2.2rem;
-  border-radius: 1px;
-  background: linear-gradient(180deg, #6b4a3a, #b98a5e);
-}
-
-.zfy-lamp__bead {
-  flex: none;
-  width: 1.05rem;
-  height: 1.45rem;
-  border-radius: 50%;
-  background: radial-gradient(circle at 35% 30%, #ffe6bd, #b8824a 70%, #7a5230);
-  box-shadow: 0 0.2rem 0.4rem rgba(42, 30, 35, 0.35);
-}
-
-.zfy-lamp__pull:focus-visible {
-  outline: none;
-}
-
-.zfy-lamp__pull:focus-visible .zfy-lamp__bead {
-  outline: 2px solid var(--zfy-accent);
-  outline-offset: 3px;
-}
-
-.zfy-lamp__hint {
-  position: absolute;
-  top: 27.4rem;
-  left: -2.4rem;
-  width: 16rem;
-  margin: 0;
-  text-align: center;
-  font: var(--zfy-meta);
-  color: var(--zfy-text-muted);
-  opacity: 0;
-  transition: opacity 0.3s ease;
-}
-
-.zfy-lamp:hover .zfy-lamp__hint,
-.zfy-lamp:focus-within .zfy-lamp__hint {
-  opacity: 1;
-}
-
-/* Dark mode: the lamp light is out and the room turns dark */
-html.zfy-dark {
-  color-scheme: dark;
-  --zfy-surface-default: #171114;
-  --zfy-surface-subtle: #211820;
-  --zfy-surface-subdued: #32242b;
-  --zfy-surface-inverse: #f6ece5;
-  --zfy-accent: #e6bfc4;
-  --zfy-accent-ink: #241419;
-  --zfy-border: #3a2a31;
-  --zfy-border-strong: #f6ece5;
-  --zfy-text: #f4e9e3;
-  --zfy-text-muted: #bda8af;
-  --zfy-text-disabled: #6e5d64;
-  --zfy-text-inverse: #241419;
-  --zfy-sale: #ff8a9a;
-}
-
-html.zfy-dark body {
-  background-color: #171114;
-  color: #f4e9e3;
-}
-
-html.zfy-dark .zfy-header {
-  background: #171114;
-  color: #f4e9e3;
-}
-
-html.zfy-dark .zfy-footer,
-html.zfy-dark .zfy-section--dark,
-html.zfy-dark .zfy-pagehero {
-  background: #0e0a0c;
-  color: #f4e9e3;
-}
-
-html.zfy-dark .zfy-footer .zfy-footer__heading,
-html.zfy-dark .zfy-footer h2 {
-  color: #f6ece5;
-}
-
-html.zfy-dark .zfy-pagehero__eyebrow {
-  color: #e7c7b8;
-}
-
-html.zfy-dark .zfy-pagehero__text {
-  color: rgba(244, 233, 227, 0.78);
-}
-
-html.zfy-dark .zfy-stage {
-  background: #171114;
-}
-
-html.zfy-dark .zfy-stage::after {
-  background: linear-gradient(
-    90deg,
-    rgba(23, 17, 20, 0.97) 0%,
-    rgba(23, 17, 20, 0.9) 34%,
-    rgba(23, 17, 20, 0.3) 54%,
-    rgba(23, 17, 20, 0) 72%
-  );
-}
-
-html.zfy-dark .zfy-lamp__halo,
-html.zfy-dark .zfy-lamp__cone {
-  opacity: 0;
-}
-
-html.zfy-dark .zfy-lamp__glow {
-  opacity: 0.05;
-}
-
-html.zfy-dark .zfy-lamp__rimglow {
-  opacity: 0.16;
-}
-
-html.zfy-dark .zfy-lamp__bulb {
-  opacity: 0.22;
-}
-
-/* Dawn colour schemes turn dark with the page */
-html.zfy-dark .color-scheme-1,
-html.zfy-dark .color-scheme-2 {
-  --color-background: 23, 17, 20;
-  --gradient-background: #171114;
-  --color-foreground: 244, 233, 227;
-  --color-background-contrast: 58, 42, 49;
-  --color-shadow: 0, 0, 0;
-  --color-button: 233, 164, 181;
-  --color-button-text: 36, 20, 25;
-  --color-secondary-button: 23, 17, 20;
-  --color-secondary-button-text: 244, 233, 227;
-  --color-link: 244, 233, 227;
-  --color-badge-foreground: 244, 233, 227;
-  --color-badge-background: 23, 17, 20;
-  --color-badge-border: 244, 233, 227;
-}
-
-html.zfy-dark .color-scheme-5 {
-  --color-background: 30, 23, 27;
-  --gradient-background: #1e171b;
-  --color-foreground: 244, 233, 227;
-  --color-button: 233, 164, 181;
-  --color-button-text: 36, 20, 25;
-  --color-secondary-button: 30, 23, 27;
-  --color-secondary-button-text: 244, 233, 227;
-  --color-link: 244, 233, 227;
-}
-
-html.zfy-dark .gradient {
-  background: var(--gradient-background);
-}
-
-html.zfy-dark .zfy-float__panel {
-  background: var(--zfy-surface-default);
-}
-
-body,
-.zfy-section,
-.zfy-header,
-.zfy-footer,
-.zfy-pagehero,
-.zfy-stage,
-.zfy-imagetext {
-  transition:
-    background-color 0.5s ease,
-    color 0.5s ease;
-}
-
-@media (max-width: 1023px) {
-  html.zfy-dark .zfy-stage::after {
-    background: linear-gradient(
-      0deg,
-      rgba(23, 17, 20, 0.97) 0%,
-      rgba(23, 17, 20, 0.9) 40%,
-      rgba(23, 17, 20, 0) 72%
-    );
-  }
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .zfy-lamp__halo {
-    animation: zfy-lamp-breathe 5.5s ease-in-out infinite alternate;
-  }
-}
-
-.zfy-lamp.is-switching .zfy-lamp__bulb {
-  animation: zfy-lamp-flicker 0.65s linear;
-}
-
-@keyframes zfy-lamp-breathe {
-  from {
-    opacity: 0.82;
-    transform: scale(1);
-  }
-  to {
-    opacity: 1;
-    transform: scale(1.04);
-  }
-}
-
-@keyframes zfy-lamp-flicker {
-  0% { opacity: 1; }
-  15% { opacity: 0.25; }
-  30% { opacity: 1; }
-  45% { opacity: 0.4; }
-  60% { opacity: 1; }
-  75% { opacity: 0.55; }
-  100% { opacity: 1; }
-}
-
-@media (max-width: 749px) {
-  .zfy-lamp {
-    left: 0.2rem;
-    width: 8.4rem;
-    transform: scale(0.86);
-  }
-
-  .zfy-lamp__rig {
-    width: 8.4rem;
-    height: 24rem;
-  }
-
-  .zfy-lamp__shade {
-    width: 8.4rem;
-    height: 10.5rem;
-  }
-
-  .zfy-lamp__pull {
-    top: 6.5rem;
-    height: calc(4.2rem + var(--zfy-pull, 0px));
-  }
-
-  .zfy-lamp__hint {
-    display: none;
-  }
-
-  .zfy-lamp__halo {
-    top: 8rem;
-    width: 24rem;
-    height: 24rem;
-    margin: -6rem 0 0 -12rem;
-  }
-
-  .zfy-lamp__cone {
-    top: 9rem;
-    width: 20rem;
-    height: 26rem;
-    margin-left: -10rem;
-  }
 }
 
 /* 31. Responsive polish for small phones and tablets ---------------------- */
@@ -4181,8 +3816,7 @@ body,
     height: 3.4rem;
   }
 
-  .zfy-header--over:not(.is-stuck) .zfy-logo__img,
-  html.zfy-dark .zfy-logo__img {
+  .zfy-header--over:not(.is-stuck) .zfy-logo__img {
     height: 4.2rem;
     padding: 0.3rem 0.6rem;
     border-radius: 0.8rem;
