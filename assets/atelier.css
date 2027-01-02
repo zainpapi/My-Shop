@@ -3126,6 +3126,14 @@ body .product__media-list .product__media-item {
   margin-bottom: 1rem;
 }
 
+/* Show each product photo on its own full-width row. */
+@media screen and (min-width: 750px) {
+  body .product--stacked .product__media-list .product__media-item {
+    width: 100%;
+    max-width: 100%;
+  }
+}
+
 body .product__media img,
 body .product__media video,
 body .product__media iframe {
