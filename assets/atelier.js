@@ -182,11 +182,109 @@ function initStickyBuy() {
   });
 }
 
+const GALLERY_SLIDE_START = 2;
+
+function galleryArrowSvg(direction) {
+  const path = direction === 'prev' ? 'M15 5l-7 7 7 7' : 'M9 5l7 7-7 7';
+  return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="${path}"/></svg>`;
+}
+
+function buildGalleryNav() {
+  const nav = document.createElement('div');
+  nav.className = 'zfy-gallery-nav';
+  nav.innerHTML =
+    `<button type="button" class="zfy-gallery-btn zfy-gallery-btn--prev" aria-label="Previous photo">${galleryArrowSvg('prev')}</button>` +
+    '<span class="zfy-gallery-count" aria-hidden="true"></span>' +
+    `<button type="button" class="zfy-gallery-btn zfy-gallery-btn--next" aria-label="Next photo">${galleryArrowSvg('next')}</button>`;
+  return nav;
+}
+
+function showGallerySlide(list, slide, focusSelector) {
+  const slides = Array.from(list.querySelectorAll(':scope > .product__media-item.zfy-slide'));
+  slides.forEach((item) => item.classList.toggle('is-zfy-active', item === slide));
+  if (slide.dataset.mediaId) list.dataset.zfyGalleryActive = slide.dataset.mediaId;
+  if (focusSelector) slide.querySelector(focusSelector)?.focus({ preventScroll: true });
+}
+
+function stepGallerySlide(list, current, direction, focusButton) {
+  const slides = Array.from(list.querySelectorAll(':scope > .product__media-item.zfy-slide'));
+  if (slides.length < 2) return;
+  const index = slides.indexOf(current);
+  const next = slides[(index + direction + slides.length) % slides.length];
+  if (!next) return;
+  showGallerySlide(
+    list,
+    next,
+    focusButton ? `.zfy-gallery-btn--${direction < 0 ? 'prev' : 'next'}` : null
+  );
+}
+
+function setupGalleryList(list) {
+  const items = Array.from(list.children).filter((el) => el.matches('.product__media-item'));
+  const total = items.length;
+
+  // Items that are no longer photo 3 or later go back to a normal stacked row.
+  items.forEach((item, index) => {
+    if (index >= GALLERY_SLIDE_START) return;
+    item.classList.remove('zfy-slide', 'is-zfy-active');
+    item.querySelectorAll('.zfy-gallery-nav').forEach((nav) => nav.remove());
+  });
+
+  const slides = items.slice(GALLERY_SLIDE_START);
+
+  if (slides.length < 2) {
+    slides.forEach((slide) => {
+      slide.classList.remove('zfy-slide', 'is-zfy-active');
+      slide.querySelectorAll('.zfy-gallery-nav').forEach((nav) => nav.remove());
+    });
+    delete list.dataset.zfyGalleryActive;
+    return;
+  }
+
+  slides.forEach((slide, index) => {
+    slide.classList.add('zfy-slide');
+    const container = slide.querySelector('.product-media-container') || slide;
+    let nav = container.querySelector(':scope > .zfy-gallery-nav');
+    if (!nav) {
+      nav = buildGalleryNav();
+      container.append(nav);
+    }
+    nav.querySelector('.zfy-gallery-count').textContent = `${GALLERY_SLIDE_START + index + 1} / ${total}`;
+  });
+
+  const active = slides.find((slide) => slide.dataset.mediaId === list.dataset.zfyGalleryActive);
+  showGallerySlide(list, active || slides[0]);
+}
+
+function initGalleryCarousel() {
+  const lists = document.querySelectorAll('.product--stacked .product__media-list');
+  lists.forEach((list) => {
+    setupGalleryList(list);
+    if (list.dataset.zfyGalleryBound === 'true') return;
+    list.dataset.zfyGalleryBound = 'true';
+
+    list.addEventListener('click', (event) => {
+      const button = event.target.closest('.zfy-gallery-btn');
+      if (!button || !list.contains(button)) return;
+      event.preventDefault();
+      const slide = button.closest('.product__media-item');
+      const direction = button.classList.contains('zfy-gallery-btn--next') ? 1 : -1;
+      // Move focus to the arrow on the new slide only for keyboard users.
+      stepGallerySlide(list, slide, direction, event.detail === 0);
+    });
+
+    // Variant changes can add, remove or reorder the photos.
+    const observer = new MutationObserver(() => setupGalleryList(list));
+    observer.observe(list, { childList: true });
+  });
+}
+
 function init() {
   initReveal();
   initSizeGuideDrawer();
   initFitCalculators();
   initStickyBuy();
+  initGalleryCarousel();
 }
 
 if (document.readyState === 'loading') {
@@ -194,3 +292,5 @@ if (document.readyState === 'loading') {
 } else {
   init();
 }
+
+document.addEventListener('shopify:section:load', initGalleryCarousel);

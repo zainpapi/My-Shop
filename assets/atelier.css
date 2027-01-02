@@ -3132,6 +3132,90 @@ body .product__media-list .product__media-item {
     width: 100%;
     max-width: 100%;
   }
+
+  /* Photo 1 and 2 stack full width. Photo 3 onward become a slide with arrows. */
+  body .product--stacked .product__media-list .product__media-item.zfy-slide {
+    display: none;
+  }
+
+  body .product--stacked .product__media-list .product__media-item.zfy-slide.is-zfy-active {
+    display: block;
+  }
+}
+
+body .product__media-item.zfy-slide .product-media-container {
+  position: relative;
+}
+
+body .product__media-list .zfy-gallery-nav {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  pointer-events: none;
+}
+
+body .product__media-list .zfy-gallery-btn {
+  position: absolute;
+  top: 50%;
+  display: grid;
+  place-items: center;
+  width: 4.4rem;
+  height: 4.4rem;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--atelier-plum);
+  color: #fff;
+  cursor: pointer;
+  pointer-events: auto;
+  transform: translateY(-50%);
+  box-shadow: 0 0.6rem 1.8rem rgba(41, 35, 38, 0.25);
+  transition: background-color 0.2s var(--atelier-ease), transform 0.2s var(--atelier-ease);
+}
+
+body .product__media-list .zfy-gallery-btn--prev {
+  left: 1.4rem;
+}
+
+body .product__media-list .zfy-gallery-btn--next {
+  right: 1.4rem;
+}
+
+body .product__media-list .zfy-gallery-btn:hover {
+  background: var(--atelier-mulberry);
+  transform: translateY(-50%) scale(1.06);
+}
+
+body .product__media-list .zfy-gallery-btn:focus-visible {
+  outline: 0.2rem solid var(--atelier-mulberry);
+  outline-offset: 0.3rem;
+}
+
+body .product__media-list .zfy-gallery-btn svg {
+  width: 1.8rem;
+  height: 1.8rem;
+}
+
+body .product__media-list .zfy-gallery-count {
+  position: absolute;
+  bottom: 1.4rem;
+  left: 50%;
+  padding: 0.4rem 1.2rem;
+  border-radius: var(--atelier-pill);
+  background: rgba(255, 255, 255, 0.92);
+  color: var(--atelier-plum);
+  font-size: 1.2rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  line-height: 1.6;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+@media screen and (max-width: 749px) {
+  body .product__media-list .zfy-gallery-nav {
+    display: none;
+  }
 }
 
 body .product__media img,
