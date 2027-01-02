@@ -194,9 +194,27 @@
                   </p>
                 {%- when 'description' -%}
                   {%- if product.description != blank -%}
-                    <div class="product__description rte quick-add-hidden" {{ block.shopify_attributes }}>
-                      {{ product.description }}
-                    </div>
+                    {%- comment -%}
+                      Photos from the description are moved to the product gallery.
+                      Show only the description text here.
+                    {%- endcomment -%}
+                    {%- assign desc_html = product.description | replace: '<IMG', '<img' -%}
+                    {%- capture desc_text -%}
+                      {%- assign desc_chunks = desc_html | split: '<img' -%}
+                      {%- for chunk in desc_chunks -%}
+                        {%- if forloop.first -%}
+                          {{ chunk }}
+                        {%- else -%}
+                          {{ chunk | split: '>' | slice: 1, 1000 | join: '>' }}
+                        {%- endif -%}
+                      {%- endfor -%}
+                    {%- endcapture -%}
+                    {%- assign desc_plain = desc_text | strip_html | strip -%}
+                    {%- if desc_plain != blank -%}
+                      <div class="product__description rte quick-add-hidden" {{ block.shopify_attributes }}>
+                        {{ desc_text }}
+                      </div>
+                    {%- endif -%}
                   {%- endif -%}
                 {%- when 'sku' -%}
                   <p

@@ -202,7 +202,11 @@ function buildGalleryNav() {
 function showGallerySlide(list, slide, focusSelector) {
   const slides = Array.from(list.querySelectorAll(':scope > .product__media-item.zfy-slide'));
   slides.forEach((item) => item.classList.toggle('is-zfy-active', item === slide));
-  if (slide.dataset.mediaId) list.dataset.zfyGalleryActive = slide.dataset.mediaId;
+  if (slide.dataset.mediaId) {
+    list.dataset.zfyGalleryActive = slide.dataset.mediaId;
+  } else {
+    delete list.dataset.zfyGalleryActive;
+  }
   if (focusSelector) slide.querySelector(focusSelector)?.focus({ preventScroll: true });
 }
 
@@ -252,7 +256,9 @@ function setupGalleryList(list) {
     nav.querySelector('.zfy-gallery-count').textContent = `${GALLERY_SLIDE_START + index + 1} / ${total}`;
   });
 
-  const active = slides.find((slide) => slide.dataset.mediaId === list.dataset.zfyGalleryActive);
+  // Slides without a media id (description photos) must never match an empty active id.
+  const activeId = list.dataset.zfyGalleryActive;
+  const active = activeId ? slides.find((slide) => slide.dataset.mediaId === activeId) : null;
   showGallerySlide(list, active || slides[0]);
 }
 

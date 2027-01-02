@@ -124,6 +124,41 @@
           </li>
         {%- endunless -%}
       {%- endfor -%}
+      {%- comment -%}
+        Add photos that were inside the product description to the gallery,
+        so every product photo shows in the same viewer.
+      {%- endcomment -%}
+      {%- assign desc_html = product.description | replace: '<IMG', '<img' -%}
+      {%- if desc_html contains '<img' -%}
+        {%- assign desc_chunks = desc_html | split: '<img' -%}
+        {%- for chunk in desc_chunks offset: 1 -%}
+          {%- assign tag_clean = chunk | split: '>' | first | replace: 'data-src=', 'data-xsrc=' | replace: "src='", 'src="' -%}
+          {%- assign img_src = '' -%}
+          {%- if tag_clean contains 'src="' -%}
+            {%- assign img_src = tag_clean | split: 'src="' | last | split: '"' | first -%}
+          {%- endif -%}
+          {%- if img_src == blank or img_src contains 'data:' -%}
+            {%- continue -%}
+          {%- endif -%}
+          <li
+            id="Slide-{{ section.id }}-desc-{{ forloop.index }}"
+            class="product__media-item grid__item slider__slide zfy-desc-media"
+          >
+            <div class="product-media-container media-type-image media-fit-contain global-media-settings gradient">
+              <div class="product__media media media--transparent">
+                <img
+                  src="{{ img_src | escape }}"
+                  alt="{{ product.title | escape }} - photo"
+                  width="1200"
+                  height="1500"
+                  loading="lazy"
+                  decoding="async"
+                >
+              </div>
+            </div>
+          </li>
+        {%- endfor -%}
+      {%- endif -%}
     </ul>
     <div class="slider-buttons quick-add-hidden{% if hide_mobile_slider %} small-hide{% endif %}">
       <button
