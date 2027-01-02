@@ -9,12 +9,41 @@
     assign heading = page.title | default: 'Page'
   endif
   assign eyebrow = section.settings.eyebrow
+  assign show_photo = false
+  if section.settings.show_image and tone == 'dark'
+    assign show_photo = true
+  endif
 -%}
 {{ 'zfy.css' | asset_url | stylesheet_tag }}
 <section
-  class="zfy-pagehero{% if tone != 'dark' %} zfy-pagehero--{{ tone }}{% endif %}"
+  class="zfy-pagehero{% if tone != 'dark' %} zfy-pagehero--{{ tone }}{% endif %}{% if show_photo %} zfy-pagehero--photo{% endif %}"
   aria-label="{{ heading | escape }}"
 >
+  {%- if show_photo -%}
+    <div class="zfy-pagehero__media">
+      {%- if section.settings.image != blank -%}
+        {{
+          section.settings.image
+          | image_url: width: 2400
+          | image_tag:
+            loading: 'eager',
+            fetchpriority: 'high',
+            widths: '750,1100,1500,1800,2200,2400',
+            sizes: '100vw',
+            alt: ''
+        }}
+      {%- else -%}
+        <img
+          src="{{ 'zforu-hero.jpg' | asset_url }}"
+          width="1392"
+          height="752"
+          alt=""
+          loading="eager"
+          fetchpriority="high"
+        >
+      {%- endif -%}
+    </div>
+  {%- endif -%}
   <div class="zfy-container">
     {%- if eyebrow != blank -%}
       <p class="zfy-pagehero__eyebrow">{{ eyebrow | escape }}</p>
@@ -44,6 +73,19 @@
         { "value": "accent", "label": "Berry" }
       ],
       "default": "dark"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_image",
+      "label": "Show the ZFU photo behind the title",
+      "info": "Uses the landing page photo. Only shows on the Berry black background.",
+      "default": true
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Background image",
+      "info": "If empty, the built-in ZFU landing photo is used."
     },
     {
       "type": "text",

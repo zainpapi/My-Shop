@@ -18,13 +18,14 @@
             alt: image_alt
         }}
       {%- else -%}
-        <div class="atelier-editorial__placeholder" role="img" aria-label="{{ image_alt | default: 'Decorative monogram' | escape }}">
-          <span class="atelier-editorial__orb" aria-hidden="true"></span>
-          <span class="atelier-editorial__monogram" aria-hidden="true">{{ first_letter | upcase }}</span>
-          {%- if request.design_mode -%}
-            <span class="atelier-editorial__placeholder-note">Choose a photo in the theme editor</span>
-          {%- endif -%}
-        </div>
+        <img
+          class="atelier-editorial__image atelier-editorial__image--default"
+          src="{{ 'zforu-hero.jpg' | asset_url }}"
+          width="1392"
+          height="752"
+          alt="{{ image_alt | default: 'ZFU look photo' | escape }}"
+          loading="lazy"
+        >
       {%- endif -%}
     </div>
 

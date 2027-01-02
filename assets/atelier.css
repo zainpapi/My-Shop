@@ -907,6 +907,10 @@ body .search-modal__close-button {
   border-radius: var(--atelier-radius);
 }
 
+.atelier-editorial__image--default {
+  object-position: 76% center;
+}
+
 .atelier-editorial__placeholder {
   position: relative;
   overflow: hidden;

@@ -131,24 +131,24 @@
           "type": "pin",
           "settings": {
             "product": "elegant-ribbed-midi-dress-with-side-slit",
-            "x": 50,
-            "y": 66
+            "x": 74,
+            "y": 60
           }
         },
         "pin_2": {
           "type": "pin",
           "settings": {
             "product": "adjustable-heart-o-ring-punk-rock-cuban-chain-necklace-lariat-y-style-necklace-with-key-heart-lock-pendant",
-            "x": 47,
-            "y": 21
+            "x": 77,
+            "y": 27
           }
         },
         "pin_3": {
           "type": "pin",
           "settings": {
             "product": "silver-color-pearl-ear-cuff-vintage-crystal-zircon-ear-clip-no-piercing-required-fashion-jewelry-for-women",
-            "x": 58,
-            "y": 9
+            "x": 78,
+            "y": 14
           }
         }
       },

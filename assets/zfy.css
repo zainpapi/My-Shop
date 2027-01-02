@@ -2525,13 +2525,47 @@ body.zfy {
 }
 
 /* 17. Shop the look -------------------------------------------------------- */
+.zfy-look__grid {
+  display: grid;
+  gap: 2.4rem;
+}
+
+.zfy-look__panel {
+  min-width: 0;
+  max-width: 46rem;
+}
+
+.zfy-look__panel .zfy-section__intro {
+  font-size: 1.5rem;
+  line-height: 1.6;
+}
+
+.zfy-look__media {
+  min-width: 0;
+}
+
 .zfy-look__stage {
   position: relative;
-  width: min(100%, 62rem);
-  aspect-ratio: 880 / 1184;
-  margin-inline: auto;
+  width: 100%;
+  aspect-ratio: 1392 / 752;
   overflow: hidden;
   background: var(--zfy-surface-subtle);
+}
+
+@media (min-width: 1024px) {
+  .zfy-look__grid {
+    grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+    align-items: center;
+    gap: clamp(3.2rem, 5vw, 6.4rem);
+  }
+
+  .zfy-look__media {
+    order: 1;
+  }
+
+  .zfy-look__panel {
+    order: 2;
+  }
 }
 
 .zfy-look__stage > img,
@@ -2652,16 +2686,7 @@ body.zfy {
   height: 1.6rem;
 }
 
-/* The look photo is portrait. Keep the whole photo in view on every screen. */
-@media (min-width: 1024px) {
-  .zfy-look__stage {
-    width: min(100%, 62rem, calc(78vh * 880 / 1184));
-  }
-}
-
-.zfy-look .zfy-section__note {
-  text-align: center;
-}
+/* The look photo uses the landing photo ratio. Keep the whole photo in view. */
 
 /* 18. Side pop-up ---------------------------------------------------------- */
 .zfy-sidepop {
@@ -3082,7 +3107,7 @@ body.zfy {
   color: var(--zfy-text-muted);
 }
 
-.zfy-pagehero__heading {
+.zfy-pagehero .zfy-pagehero__heading {
   max-width: 90rem;
   margin: 0;
   font: var(--zfy-display);
@@ -3106,9 +3131,67 @@ body.zfy {
   color: var(--zfy-text-muted);
 }
 
+.zfy-pagehero--photo {
+  display: flex;
+  align-items: center;
+  min-height: 34rem;
+  background: var(--zfy-surface-inverse);
+  color: var(--zfy-text-inverse);
+}
+
+.zfy-pagehero--photo::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    rgba(41, 35, 38, 0.88) 0%,
+    rgba(41, 35, 38, 0.72) 32%,
+    rgba(41, 35, 38, 0.14) 58%,
+    rgba(41, 35, 38, 0) 76%
+  );
+  pointer-events: none;
+}
+
+.zfy-pagehero__media {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.zfy-pagehero__media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 72% 0%;
+}
+
+.zfy-pagehero--photo > .zfy-container {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+}
+
+@media (max-width: 749px) {
+  .zfy-pagehero--photo::after {
+    background: linear-gradient(
+      0deg,
+      rgba(41, 35, 38, 0.92) 0%,
+      rgba(41, 35, 38, 0.78) 46%,
+      rgba(41, 35, 38, 0.2) 78%,
+      rgba(41, 35, 38, 0) 100%
+    );
+  }
+}
+
 @media (min-width: 1024px) {
   .zfy-pagehero {
     padding: 8rem 0 6.4rem;
+  }
+
+  .zfy-pagehero--photo {
+    min-height: 44rem;
   }
 }
 

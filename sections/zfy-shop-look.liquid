@@ -1,6 +1,7 @@
 {%- comment -%}
-  ZFU shop the look. A large image with product pins. A pin opens a
-  small product card with name, price and a link to the product page.
+  ZFU shop the look. A wide photo with product pins and a text panel
+  beside it. A pin opens a small product card with name, price and a
+  link to the product page.
 {%- endcomment -%}
 {%- liquid
   assign tone = section.settings.tone | default: 'subtle'
@@ -15,8 +16,8 @@
   aria-label="{{ heading | escape }}"
 >
   <div class="zfy-container" data-zfy-look data-zfy-reveal="fade">
-    <div class="zfy-section__head">
-      <div>
+    <div class="zfy-look__grid">
+      <div class="zfy-look__panel">
         {%- if section.settings.eyebrow != blank -%}
           <p class="zfy-section__eyebrow">{{ section.settings.eyebrow | escape }}</p>
         {%- endif -%}
@@ -24,97 +25,98 @@
         {%- if section.settings.text != blank -%}
           <p class="zfy-section__intro">{{ section.settings.text | escape }}</p>
         {%- endif -%}
-      </div>
-    </div>
-
-    <div class="zfy-look__stage">
-      {%- if image != blank -%}
-        {{
-          image
-          | image_url: width: 2400
-          | image_tag:
-            loading: 'lazy',
-            widths: '600,900,1200,1600,2000,2400',
-            sizes: '100vw',
-            alt: image_alt
-        }}
-      {%- else -%}
-        <img
-          src="{{ 'zforu-look.jpg' | asset_url }}"
-          width="880"
-          height="1184"
-          alt="{{ image_alt | escape }}"
-          loading="lazy"
-        >
-      {%- endif -%}
-
-      {%- for block in pin_blocks -%}
-        {%- assign pin_product = block.settings.product -%}
-        {%- if pin_product != blank -%}
-          {%- assign pop_id = 'zfy-look-pop-' | append: block.id -%}
-          <button
-            type="button"
-            class="zfy-look__pin"
-            data-zfy-pin
-            aria-controls="{{ pop_id }}"
-            aria-expanded="false"
-            style="--x: {{ block.settings.x }}%; --y: {{ block.settings.y }}%;"
-            {{ block.shopify_attributes }}
-          >
-            {%- render 'zfy-icons', icon: 'plus' -%}
-            <span class="visually-hidden">Show {{ pin_product.title | escape }}</span>
-          </button>
-          <div class="zfy-look__pop" id="{{ pop_id }}" hidden>
-            {%- if pin_product.featured_image != blank -%}
-              {{
-                pin_product.featured_image
-                | image_url: width: 240
-                | image_tag:
-                  loading: 'lazy',
-                  widths: '120,180,240',
-                  sizes: '80px',
-                  alt: pin_product.featured_image.alt | default: pin_product.title | strip_html
-              }}
-            {%- endif -%}
-            <div class="zfy-look__popbody">
-              <p class="zfy-look__poptitle">{{ pin_product.title | escape }}</p>
-              <span class="zfy-look__popprice">
-                {%- if pin_product.price_varies -%}
-                  From {{ pin_product.price_min | money }}
-                {%- else -%}
-                  {{ pin_product.price | money }}
-                {%- endif -%}
-              </span>
-              <a class="zfy-look__poplink" href="{{ pin_product.url }}">View product</a>
-            </div>
-            <button type="button" class="zfy-look__popclose" data-zfy-pop-close>
-              {%- render 'zfy-icons', icon: 'close' -%}
-              <span class="visually-hidden">Close product card</span>
-            </button>
+        {%- if section.settings.button_label != blank and section.settings.link != blank -%}
+          <div class="zfy-look__actions">
+            <a class="zfy-btn zfy-btn--outline" href="{{ section.settings.link }}">{{ section.settings.button_label | escape }}</a>
           </div>
-        {%- elsif request.design_mode -%}
-          <p class="zfy-section__note" {{ block.shopify_attributes }}>Choose a product for this pin.</p>
         {%- endif -%}
-      {%- endfor -%}
-    </div>
 
-    {%- if section.settings.button_label != blank and section.settings.link != blank -%}
-      <div class="zfy-look__actions">
-        <a class="zfy-btn zfy-btn--outline" href="{{ section.settings.link }}">{{ section.settings.button_label | escape }}</a>
+        {%- assign shown_pins = 0 -%}
+        {%- for block in pin_blocks -%}
+          {%- if block.settings.product != blank -%}
+            {%- assign shown_pins = shown_pins | plus: 1 -%}
+          {%- endif -%}
+        {%- endfor -%}
+        {%- if pin_blocks.size == 0 and request.design_mode -%}
+          <p class="zfy-section__note">Add pin blocks and choose a product for each one.</p>
+        {%- elsif shown_pins == 0 and request.design_mode == false -%}
+          <p class="zfy-section__note">The pieces in this look will be linked here as soon as they are in the shop.</p>
+        {%- endif -%}
       </div>
-    {%- endif -%}
 
-    {%- assign shown_pins = 0 -%}
-    {%- for block in pin_blocks -%}
-      {%- if block.settings.product != blank -%}
-        {%- assign shown_pins = shown_pins | plus: 1 -%}
-      {%- endif -%}
-    {%- endfor -%}
-    {%- if pin_blocks.size == 0 and request.design_mode -%}
-      <p class="zfy-section__note">Add pin blocks and choose a product for each one.</p>
-    {%- elsif shown_pins == 0 and request.design_mode == false -%}
-      <p class="zfy-section__note">The pieces in this look will be linked here as soon as they are in the shop.</p>
-    {%- endif -%}
+      <div class="zfy-look__media">
+        <div class="zfy-look__stage">
+          {%- if image != blank -%}
+            {{
+              image
+              | image_url: width: 2400
+              | image_tag:
+                loading: 'lazy',
+                widths: '600,900,1200,1600,2000,2400',
+                sizes: '(min-width: 1024px) 60vw, 100vw',
+                alt: image_alt
+            }}
+          {%- else -%}
+            <img
+              src="{{ 'zforu-hero.jpg' | asset_url }}"
+              width="1392"
+              height="752"
+              alt="{{ image_alt | escape }}"
+              loading="lazy"
+            >
+          {%- endif -%}
+
+          {%- for block in pin_blocks -%}
+            {%- assign pin_product = block.settings.product -%}
+            {%- if pin_product != blank -%}
+              {%- assign pop_id = 'zfy-look-pop-' | append: block.id -%}
+              <button
+                type="button"
+                class="zfy-look__pin"
+                data-zfy-pin
+                aria-controls="{{ pop_id }}"
+                aria-expanded="false"
+                style="--x: {{ block.settings.x }}%; --y: {{ block.settings.y }}%;"
+                {{ block.shopify_attributes }}
+              >
+                {%- render 'zfy-icons', icon: 'plus' -%}
+                <span class="visually-hidden">Show {{ pin_product.title | escape }}</span>
+              </button>
+              <div class="zfy-look__pop" id="{{ pop_id }}" hidden>
+                {%- if pin_product.featured_image != blank -%}
+                  {{
+                    pin_product.featured_image
+                    | image_url: width: 240
+                    | image_tag:
+                      loading: 'lazy',
+                      widths: '120,180,240',
+                      sizes: '80px',
+                      alt: pin_product.featured_image.alt | default: pin_product.title | strip_html
+                  }}
+                {%- endif -%}
+                <div class="zfy-look__popbody">
+                  <p class="zfy-look__poptitle">{{ pin_product.title | escape }}</p>
+                  <span class="zfy-look__popprice">
+                    {%- if pin_product.price_varies -%}
+                      From {{ pin_product.price_min | money }}
+                    {%- else -%}
+                      {{ pin_product.price | money }}
+                    {%- endif -%}
+                  </span>
+                  <a class="zfy-look__poplink" href="{{ pin_product.url }}">View product</a>
+                </div>
+                <button type="button" class="zfy-look__popclose" data-zfy-pop-close>
+                  {%- render 'zfy-icons', icon: 'close' -%}
+                  <span class="visually-hidden">Close product card</span>
+                </button>
+              </div>
+            {%- elsif request.design_mode -%}
+              <p class="zfy-section__note" {{ block.shopify_attributes }}>Choose a product for this pin.</p>
+            {%- endif -%}
+          {%- endfor -%}
+        </div>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -142,7 +144,7 @@
       "type": "image_picker",
       "id": "image",
       "label": "Look image",
-      "info": "If empty, the built-in ZFU look photo shows."
+      "info": "If empty, the built-in ZFU landing photo shows."
     },
     {
       "type": "text",
